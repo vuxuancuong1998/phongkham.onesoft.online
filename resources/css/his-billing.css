@@ -1,0 +1,99 @@
+/* Billing-specific overrides extending his-examination.css */
+.his-exam-source .bl-quick-method {
+    width: auto;
+    min-width: 9rem;
+}
+
+.his-exam-source .bl-table-scroll {
+    max-height: 56vh;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.his-exam-source .bl-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.his-exam-source .bl-table th.is-num,
+.his-exam-source .bl-table td.is-num {
+    text-align: right;
+}
+
+.his-exam-source .bl-cell-wrap {
+    white-space: normal !important;
+    min-width: 240px;
+}
+
+.his-exam-source .bl-source-row td {
+    background: #e0f2fe;
+    padding: 6px 10px;
+    border-bottom: 1px solid #c3d6ee;
+}
+
+.his-exam-source .bl-source-row:hover td {
+    background: #e0f2fe;
+}
+
+.his-exam-source .bl-group-row td {
+    background: #f8fbff;
+    padding: 5px 10px;
+    border-bottom: 1px solid #e8edf3;
+}
+
+.his-exam-source .bl-group-row:hover td {
+    background: #f8fbff;
+}
+
+.his-exam-source .bl-tree-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    background: transparent;
+    color: #172033;
+    font-weight: 700;
+    font-size: 0.95em;
+    cursor: pointer;
+    padding: 0;
+}
+
+.his-exam-source .bl-tree-toggle--sub {
+    padding-left: 1rem;
+    color: #004f9e;
+}
+
+.his-exam-source .bl-summary-label {
+    text-align: right;
+    font-weight: 700;
+    color: #172033;
+}
+
+.his-exam-source .bl-summary-value {
+    font-weight: 700;
+    color: #d92626;
+}
+
+.his-exam-source .bl-summary-grand .bl-summary-label {
+    color: #d92626;
+}
+
+.his-exam-source .bl-footer-total strong {
+    color: #d92626;
+    font-weight: 700;
+}
+
+@media (max-width: 640px) {
+    .his-exam-source .his-section-bar {
+        flex-wrap: wrap;
+    }
+
+    .his-exam-source .his-section-bar__actions {
+        width: 100%;
+    }
+
+    .his-exam-source .bl-quick-method {
+        flex: 1 1 auto;
+    }
+}

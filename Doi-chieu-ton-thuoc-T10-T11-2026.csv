@@ -1,0 +1,215 @@
+﻿Mã nội bộ,Tên thuốc,ĐVT,Kết quả,SL cuối T10 Kho lẻ CS1,SL đầu T11 Toàn viện,Chênh SL T11 trừ T10,Trị giá cuối T10 Kho lẻ CS1,Trị giá đầu T11 Toàn viện,Chênh trị giá T11 trừ T10,Dòng HMIS,Dòng Toàn viện
+YHCT_0296,Quanliver,Viên,Chênh số lượng,16,6016,6000,26880,10106880,10080000,"75, 76",137
+YHCT_0294,Quaneuron,Viên,Chênh số lượng,2470,5482,3012,7365540,16347324,8981784,34,136
+YHCT_0270,Omeprazol,Viên,Chênh số lượng,1037,2762,1725,154513,411538,257025,153,117
+YHCT_0038,Ampelop,Viên,Chênh số lượng,2164,3824,1660,2765592,4887072,2121480,63,123
+YHCT_0126,Đại Tràng -HD,Viên,Chênh số lượng,1758,3218,1460,1758000,3218000,1460000,65,146
+YHCT_0330,Statinagi 20,Viên,Chênh số lượng,573,1947,1374,68760,233640,164880,147,86
+YHCT_0411,Vitamin 3B extra,Viên,Chênh số lượng,647,1926,1279,679350,2022300,1342950,"26, 27",50
+YHCT_0053,Bổ gan tiêu độc Livsin-94,Viên,Chênh số lượng,510,1694,1184,918000,3049200,2131200,"69, 70",124
+YHCT_0087,Chorlatcyn,Viên,Chênh số lượng,345,1455,1110,862155,3636045,2773890,71,125
+YHCT_0083,Celecoxib,Viên,Chênh số lượng,472,1472,1000,158120,493120,335000,138,66
+YHCT_0112,Debomin,Viên,Chênh số lượng,426,1402,976,1107600,3645200,2537600,20,45
+YHCT_0254,Mimosa viên an thần,Viên,Chênh số lượng,618,1475,857,648900,1548750,899850,"32, 33",134
+YHCT_0113,Desmodin Kim tiền thảo,Viên,Chênh số lượng,1118,1838,720,883220,1452020,568800,"72, 73",126
+YHCT_0235,Lovastatin DWP 10mg,Viên,Chênh số lượng,136,856,720,171360,1078560,907200,146,85
+YHCT_0304,Sadapron 100,Viên,Chênh số lượng,581,1301,720,1016750,2276750,1260000,186,75
+YHCT_0101,Crocin 200 mg,Viên,Chênh số lượng,450,1074,624,3410550,8139846,4729296,160,14
+YHCT_0002,Acantan 16,Viên,Chênh số lượng,0,600,600,0,356400,356400,199,94
+YHCT_0164,Glucosamin,Viên,Chênh số lượng,84,684,600,18060,147060,129000,117,63
+YHCT_0252,Mezapentin 600,Viên,Chênh số lượng,0,600,600,0,1121400,1121400,"79, 80",56
+YHCT_0405,Viên nang sâm nhung HT,Viên,Chênh số lượng,230,755,525,963700,3163450,2199750,37,144
+YHCT_0049,Bipp Zinc powder,Gói,Chênh số lượng,424,850,426,377360,756500,379140,190,163
+YHCT_0143,Enterobella,Viên,Chênh số lượng,76,448,372,178600,1052800,874200,191,164
+YHCT_0177,Hapacol Caplet 500,Viên,Chênh số lượng,325,697,372,63050,135218,72168,139,67
+YHCT_0178,Hasan-C 500,Viên,Chênh số lượng,118,471,353,165200,659400,494200,22,47
+YHCT_0309,Savi Candesartan 8,Viên,Chênh số lượng,2574,2884,310,7979400,8940400,961000,203,92
+YHCT_0189,HOẠT HUYẾT THÔNG MẠCH K/H,Gói,Chênh số lượng,2,283,281,8200,1160300,1152100,45,130
+YHCT_0016,Agiclari 500,Viên,Chênh số lượng,200,480,280,386000,926400,540400,164,22
+YHCT_0216,Khu phong hóa thấp Xuân Quang,Chai,Chênh số lượng,433,693,260,20567500,32917500,12350000,53,132
+YHCT_0291,Qbiphadol 500mg,Viên,Chênh số lượng,27,267,240,14580,144180,129600,142,70
+YHCT_0353,Traflon - 500,Viên,Chênh số lượng,27,263,236,18360,178840,160480,196,168
+YHCT_0327,Spas- Agi,Viên,Chênh số lượng,82,314,232,12054,46158,34104,105,101
+YHCT_0349,Tisore - Khu phong hóa thấp Xuân Quang,Viên,Chênh số lượng,8,232,224,24280,704120,679840,55,142
+YHCT_0157,Flavital 500,Viên,Chênh số lượng,128,326,198,345600,880200,534600,31,129
+YHCT_0142,Enpovid E400,Viên,Chênh số lượng,60,250,190,27000,112500,85500,21,46
+YHCT_0344,Thuốc ho Astemix,Chai,Chênh số lượng,0,187,187,0,5497800,5497800,41,140
+YHCT_0080,Cefuroxime 500mg,Viên,Chênh số lượng,58,233,175,119016,478116,359100,159,18
+YHCT_0154,Fezidat,Viên,Chênh số lượng,300,450,150,182700,274050,91350,114,105
+YHCT_0138,Độc hoạt tang ký sinh TW3,Viên,Chênh số lượng,36,162,126,21168,95256,74088,60,148
+YHCT_0162,Glizym-M,Viên,Chênh số lượng,214,314,100,701920,1029920,328000,15,41
+YHCT_0048,Betagen 24,Viên,Chênh số lượng,50,146,96,114450,334194,219744,173,120
+YHCT_0179,Hismedan,Viên,Chênh số lượng,102,196,94,14280,27440,13160,125,81
+YHCT_0007,Acyclovir 400mg,Viên,Chênh số lượng,100,180,80,63000,113400,50400,121,107
+YHCT_0277,Paracetamol 250mg,Gói,Chênh số lượng,100,180,80,31000,55800,24800,141,69
+YHCT_0311,SaVi Etoricoxib 30,Viên,Chênh số lượng,322,398,76,1288000,1592000,304000,143,71
+YHCT_0023,Agimoti,Viên,Chênh số lượng,0,60,60,0,56700,56700,108,103
+YHCT_0240,Mebikol 16,Viên,Chênh số lượng,269,329,60,165435,202335,36900,11,38
+YHCT_0037,"Amoxicilin/Acid clavulanic 250/31,25",Gói,Chênh số lượng,62,120,58,64604,125040,60436,156,13
+YHCT_0032,Ambroxol,Viên,Chênh số lượng,128,179,51,12544,17542,4998,"132, 133",113
+YHCT_0067,Captopril Stella 25mg,Viên,Chênh số lượng,93,143,50,58590,90090,31500,200,89
+YHCT_0233,Loperamid 2mg,Viên,Chênh số lượng,50,100,50,6400,12800,6400,193,166
+YHCT_0430,Qbixomuc 200,Gói,Chênh số lượng,34,84,50,0,0,0,134,115
+YHCT_0418,Xương khớp nhất nhất,Viên,Chênh số lượng,2,50,48,8800,220000,211200,"57, 58, 59",145
+YHCT_0123,Dưỡng cốt HSM,Gói,Chênh số lượng,1,40,39,1845,73800,71955,52,128
+YHCT_0175,Haisamin,Viên,Chênh số lượng,18,50,32,68040,189000,120960,"46, 47",131
+YHCT_0076,Cefixime 100mg,Gói,Chênh số lượng,64,95,31,63808,94715,30907,157,15
+YHCT_0242,Mediphylamin,Viên,Chênh số lượng,3,34,31,5700,64600,58900,"48, 49",133
+YHCT_0406,Vina-AD,Viên,Chênh số lượng,100,130,30,57600,74880,17280,25,49
+YHCT_0314,Schaaf,Viên,Chênh số lượng,50,72,22,215000,309600,94600,204,93
+YHCT_0021,Agimol 150,Gói,Chênh số lượng,1,21,20,264,5544,5280,137,65
+YHCT_0090,Ciprofloxacin,Viên,Chênh số lượng,42,62,20,37758,55738,17980,167,25
+YHCT_0206,Kavasdin 5,Viên,Chênh số lượng,755,775,20,94375,96875,2500,201,90
+YHCT_0339,Thanh phế thủy,Ống,Chênh số lượng,42,62,20,216972,320292,103320,40,139
+YHCT_0409,Vinzix,Viên,Chênh số lượng,25,45,20,2175,3915,1740,95,78
+YHCT_0250,Meza-Calci D3,Viên,Chênh số lượng,490,508,18,329280,341376,12096,"23, 24",48
+YHCT_0333,Tadimax,Viên,Chênh số lượng,46,64,18,158700,220800,62100,64,138
+YHCT_0271,Oresol hương cam,Gói,Chênh số lượng,60,76,16,102000,129200,27200,180,36
+YHCT_0260,"Natri clorid 0,9%",Lọ,Chênh số lượng,13,26,13,17485,34970,17485,183,160
+YHCT_0010,Adrenalin,Ống,Chênh số lượng,15,25,10,18000,30000,12000,"83, 84",58
+YHCT_0205,Kamoxazol,Viên,Chênh số lượng,96,106,10,65088,71868,6780,170,27
+YHCT_0286,Povidon iodin 10%,Chai,Chênh số lượng,10,20,10,101000,202000,101000,98,154
+YHCT_0407,Vinzix,Ống,Chênh số lượng,11,20,9,6490,11800,5310,"93, 94",79
+YHCT_0267,Nước cất tiêm,Ống,Chênh số lượng,12,20,8,8232,13720,5488,150,29
+YHCT_0245,"Meloxicam 15 mg/1,5 ml",Ống,Chênh số lượng,31,37,6,57970,69190,11220,140,68
+YHCT_0280,Pdsolone-40mg,Lọ,Chênh số lượng,7,13,6,194523,361257,166734,12,39
+YHCT_0008,Acyclovir 5%,Tuýp,Chênh số lượng,5,10,5,16000,32000,16000,122,108
+YHCT_0158,Fucipa,Tuýp,Chênh số lượng,5,10,5,67500,135000,67500,101,156
+YHCT_0226,Lactated Ringer's,Chai,Chênh số lượng,5,10,5,33100,66200,33100,176,32
+YHCT_0258,"Natri clorid 0,9%",Chai,Chênh số lượng,5,10,5,30750,61500,30750,177,33
+YHCT_0273,Paparin,Ống,Chênh số lượng,5,10,5,12500,25000,12500,104,100
+YHCT_0423,Hadumedrol,Ống,Chênh số lượng,5,10,5,5250,10500,5250,87,61
+YHCT_0422,Buto-Asma,Bình xịt,Chênh số lượng,4,8,4,234000,468000,234000,129,111
+YHCT_0214,Kezolgen 2%,Tuýp,Chênh số lượng,7,10,3,25900,37000,11100,111,10
+YHCT_0223,Klamentin 250/31.25,Gói,Chênh số lượng,4,7,3,16800,29400,12600,161,19
+YHCT_0413,Vitamin B12,Ống,Chênh số lượng,5,4,-1,2750,2200,-550,28,51
+YHCT_0378,Vị thuốc cổ truyền Độc hoạt,Gram,Chỉ có trong Toàn viện T11,,15183,,,2295669.6,,,239
+YHCT_0075,Câu kỷ tử chích rượu,Gram,Chỉ có trong Toàn viện T11,,13582,,,5290868.1,,,177
+YHCT_0428,Oxy dược dụng,lit,Chỉ có trong Toàn viện T11,,10942,,,317318,,,257
+YHCT_0416,Xích thược phiến,Gram,Chỉ có trong Toàn viện T11,,10842,,,4119960,,,242
+YHCT_0316,Sinh địa,Gram,Chỉ có trong Toàn viện T11,,10202,,,1856406.93,,,210
+YHCT_0045,Bạch truật sao cám mật ong,Gram,Chỉ có trong Toàn viện T11,,10086,,,5040982.8,,,172
+YHCT_0125,Đại táo,Gram,Chỉ có trong Toàn viện T11,,10071,,,1027242,,,247
+YHCT_0137,Đỗ trọng chích muối ăn,Gram,Chỉ có trong Toàn viện T11,,9716,,,1407848.4,,,249
+YHCT_0183,Hoài sơn sao cám,Gram,Chỉ có trong Toàn viện T11,,9128,,,1386862.68,,,181
+YHCT_0232,Long nhãn,Gram,Chỉ có trong Toàn viện T11,,8880,,,2042400,,,199
+YHCT_0337,Tần giao,Gram,Chỉ có trong Toàn viện T11,,8616,,,3980592,,,219
+YHCT_0402,Vị thuốc cổ truyền Tục đoạn,Gram,Chỉ có trong Toàn viện T11,,8546,,,2261271.6,,,236
+YHCT_0368,Vị thuốc cổ truyền Bạch chỉ,Gram,Chỉ có trong Toàn viện T11,,8270,,,1823535,,,222
+YHCT_0135,Đinh lăng phiến,Gram,Chỉ có trong Toàn viện T11,,7954,,,1193100,,,245
+YHCT_0173,Hà thủ ô đỏ chế,Gram,Chỉ có trong Toàn viện T11,,7863,,,2427308.1,,,187
+YHCT_0064,Cam thảo chế,Gram,Chỉ có trong Toàn viện T11,,6896,,,1245417.6,,,174
+YHCT_0343,Thổ phục linh,Gram,Chỉ có trong Toàn viện T11,,6774,,,953101.8,,,217
+YHCT_0211,Kê huyết đằng,Gram,Chỉ có trong Toàn viện T11,,6733,,,548604.84,,,195
+YHCT_0400,Vị thuốc cổ truyền Trần bì sao vàng,Gram,Chỉ có trong Toàn viện T11,,6600,,,574200,,,233
+YHCT_0361,Uy linh tiên,Gram,Chỉ có trong Toàn viện T11,,6270,,,3094245,,,220
+YHCT_0131,Đảng sâm (đảng sâm sao),Gram,Chỉ có trong Toàn viện T11,,6257,,,3803943.15,,,248
+YHCT_0306,Sài hồ,Gram,Chỉ có trong Toàn viện T11,,6168,,,4440867.48,,,212
+YHCT_0217,Khương hoàng,Gram,Chỉ có trong Toàn viện T11,,6102,,,549088.47,,,191
+YHCT_0366,Vị thuốc cổ truyền Bá tử nhân sao vàng,Gram,Chỉ có trong Toàn viện T11,,6080,,,4256000,,,221
+YHCT_0299,Quế chi,Gram,Chỉ có trong Toàn viện T11,,5750,,,431077.5,,,207
+YHCT_0203,Ích mẫu,Gram,Chỉ có trong Toàn viện T11,,5694,,,501072,,,243
+YHCT_0220,Khương hoạt,Gram,Chỉ có trong Toàn viện T11,,5660,,,7523838,,,192
+YHCT_0043,Bạch thược chế,Gram,Chỉ có trong Toàn viện T11,,5366,,,2067788.1,,,171
+YHCT_0262,Ngũ gia bì chân chim,Gram,Chỉ có trong Toàn viện T11,,5304,,,541008,,,204
+YHCT_0195,Hương phụ chế,Gram,Chỉ có trong Toàn viện T11,,5226,,,506922,,,189
+YHCT_0396,Vị thuốc cổ truyền Thảo quyết minh sao cháy,Gram,Chỉ có trong Toàn viện T11,,5160,,,422604,,,231
+YHCT_0040,Ba kích chế,Gram,Chỉ có trong Toàn viện T11,,4918,,,3491780,,,170
+YHCT_0222,Kim ngân hoa,Gram,Chỉ có trong Toàn viện T11,,4852,,,3061854.6,,,193
+YHCT_0193,Hồng hoa,Gram,Chỉ có trong Toàn viện T11,,4414,,,2891125.86,,,190
+YHCT_0133,Đào nhân sao vàng bỏ vỏ,Gram,Chỉ có trong Toàn viện T11,,4342,,,2571332.4,,,246
+YHCT_0429,Oxy dược dụng,lit,Chỉ có trong Toàn viện T11,,4108,,,115024,,,258
+YHCT_0427,Oxy dược dụng,lit,Chỉ có trong Toàn viện T11,,4000,,,280000,,,256
+YHCT_0230,Liên nhục sao vàng,Gram,Chỉ có trong Toàn viện T11,,3982,,,668976,,,198
+YHCT_0398,Vị thuốc cổ truyền Thục địa,Gram,Chỉ có trong Toàn viện T11,,3972,,,1000944,,,232
+YHCT_0392,Vị thuốc cổ truyền Tế tân,Gram,Chỉ có trong Toàn viện T11,,3720,,,8146800,,,235
+YHCT_0197,Huyền sâm phiến,Gram,Chỉ có trong Toàn viện T11,,3652,,,843612,,,185
+YHCT_0324,Sơn tra chế,Gram,Chỉ có trong Toàn viện T11,,3576,,,339720,,,214
+YHCT_0404,Vị thuốc cổ truyền Ý dĩ sao vàng với cám,Gram,Chỉ có trong Toàn viện T11,,3092,,,318166.8,,,237
+YHCT_0256,Mộc qua,Gram,Chỉ có trong Toàn viện T11,,2990,,,523040.7,,,203
+YHCT_0071,Cát cánh,Gram,Chỉ có trong Toàn viện T11,,2950,,,799155,,,175
+YHCT_0140,"Đương quy (Toàn quy, Quy đầu, Quy vỹ/quy râu)",Gram,Chỉ có trong Toàn viện T11,,2915,,,1557921.75,,,251
+YHCT_0394,Vị thuốc cổ truyền Thăng ma,Gram,Chỉ có trong Toàn viện T11,,2864,,,1689760,,,230
+YHCT_0237,Mạch môn,Gram,Chỉ có trong Toàn viện T11,,2835,,,1294886.25,,,201
+YHCT_0386,Vị thuốc cổ truyền Nhân trần,Gram,Chỉ có trong Toàn viện T11,,2796,,,232068,,,228
+YHCT_0069,Cát căn phiến,Gram,Chỉ có trong Toàn viện T11,,2746,,,271854,,,176
+YHCT_0322,Sơn thù (tửu sơn thù),Gram,Chỉ có trong Toàn viện T11,,2738,,,1043588.7,,,213
+YHCT_0348,Thương truật sao vàng,Gram,Chỉ có trong Toàn viện T11,,2696,,,1353122.4,,,216
+YHCT_0213,Kê nội kim sao,Gram,Chỉ có trong Toàn viện T11,,2492,,,346388,,,196
+YHCT_0351,Tô mộc,Gram,Chỉ có trong Toàn viện T11,,2478,,,270597.6,,,218
+YHCT_0003,Acantan 8,Viên,Chỉ có trong Toàn viện T11,,2400,,,907200,,,95
+YHCT_0185,Hoàng cầm,Gram,Chỉ có trong Toàn viện T11,,2378,,,1161058.5,,,182
+YHCT_0388,Vị thuốc cổ truyền Sa nhân,Gram,Chỉ có trong Toàn viện T11,,2324,,,1417640,,,229
+YHCT_0303,Sa sâm,Gram,Chỉ có trong Toàn viện T11,,2184,,,825552,,,208
+YHCT_0266,Nhục thung dung phiến,Gram,Chỉ có trong Toàn viện T11,,2168,,,1517600,,,206
+YHCT_0374,Vị thuốc cổ truyền Can khương sao vàng,Gram,Chỉ có trong Toàn viện T11,,2160,,,388800,,,224
+YHCT_0108,Dây đau xương,Gram,Chỉ có trong Toàn viện T11,,2158,,,108763.2,,,180
+YHCT_0052,Bồ công anh,Gram,Chỉ có trong Toàn viện T11,,2068,,,268840,,,173
+YHCT_0201,Hy thiêm,Gram,Chỉ có trong Toàn viện T11,,2024,,,155848,,,186
+YHCT_0055,Boganic Forte,Viên,Chỉ có trong Toàn viện T11,,2000,,,3600000,,,152
+YHCT_0181,Hoắc hương,Gram,Chỉ có trong Toàn viện T11,,2000,,,440000,,,183
+YHCT_0380,Vị thuốc cổ truyền Hạnh nhân sao vàng,Gram,Chỉ có trong Toàn viện T11,,2000,,,888000,,,226
+YHCT_0120,Diệp hạ châu đắng,Gram,Chỉ có trong Toàn viện T11,,1950,,,171600,,,179
+YHCT_0372,Vị thuốc cổ truyền Bạch mao căn,Gram,Chỉ có trong Toàn viện T11,,1910,,,189090,,,223
+YHCT_0209,Ké đầu ngựa chế,Gram,Chỉ có trong Toàn viện T11,,1887,,,190587,,,194
+YHCT_0239,Mẫu đơn bì,Gram,Chỉ có trong Toàn viện T11,,1748,,,1259084.4,,,202
+YHCT_0362,Vartel 20mg,Viên,Chỉ có trong Toàn viện T11,,1740,,,1044000,,,83
+YHCT_0384,Vị thuốc cổ truyền Kim tiền thảo,Gram,Chỉ có trong Toàn viện T11,,1688,,,146856,,,227
+YHCT_0073,Câu đằng,Gram,Chỉ có trong Toàn viện T11,,1684,,,387320,,,178
+YHCT_0199,Huyết giác,Gram,Chỉ có trong Toàn viện T11,,1312,,,661248,,,184
+YHCT_0376,Vị thuốc cổ truyền Địa long chế,Gram,Chỉ có trong Toàn viện T11,,1238,,,1337040,,,238
+YHCT_0207,Kavasdin 5,Viên,Chỉ có trong Toàn viện T11,,1216,,,133760,,,97
+YHCT_0104,Cúc hoa vàng,Gram,Chỉ có trong Toàn viện T11,,1110,,,793472.4,,,250
+YHCT_0228,Liên kiều,Gram,Chỉ có trong Toàn viện T11,,1050,,,1426950,,,197
+YHCT_0249,Metsav 850,Viên,Chỉ có trong Toàn viện T11,,1000,,,465000,,,43
+YHCT_0191,Hòe hoa,Gram,Chỉ có trong Toàn viện T11,,776,,,231403.2,,,188
+YHCT_0225,Lạc tiên,Gram,Chỉ có trong Toàn viện T11,,672,,,45024,,,200
+YHCT_0390,Vị thuốc cổ truyền Táo nhân sao đen,Gram,Chỉ có trong Toàn viện T11,,646,,,420546,,,234
+YHCT_0027,Agisimva 20,Viên,Chỉ có trong Toàn viện T11,,630,,,132300,,,87
+YHCT_0312,SaVi Pantoprazole 40,Viên,Chỉ có trong Toàn viện T11,,600,,,465000,,,118
+YHCT_0335,Tam thất,Gram,Chỉ có trong Toàn viện T11,,562,,,707529.9,,,215
+YHCT_0004,Acetylcystein,Gói,Chỉ có trong Toàn viện T11,,500,,,222500,,,114
+YHCT_0421,Zoamco-A,Viên,Chỉ có trong Toàn viện T11,,500,,,1615000,,,98
+YHCT_0370,Vị thuốc cổ truyển Bạch linh,Gram,Chỉ có trong Toàn viện T11,,488,,,77884.8,,,240
+YHCT_0062,Calci D-Hasan,Viên,Chỉ có trong Toàn viện T11,,310,,,371070,,,53
+YHCT_0066,Captagim,Viên,Chỉ có trong Toàn viện T11,,300,,,30600,,,96
+YHCT_0264,Ngưu tất,Gram,Chỉ có trong Toàn viện T11,,70,,,13328,,,205
+YHCT_0382,Vị thuốc cổ truyền Hoàng kỳ chích mật,Gram,Chỉ có trong Toàn viện T11,,70,,,14700,,,225
+YHCT_0420,Xuyên khung,Gram,Chỉ có trong Toàn viện T11,,22,,,3828,,,241
+YHCT_0060,Calci clorid,Ống,Chỉ có trong Toàn viện T11,,10,,,8200,,,34
+YHCT_0259,"Natri clorid 0,9%",Lọ,Chỉ có trong Toàn viện T11,,10,,,13450,,,159
+YHCT_0293,Qbisalic,Tuýp,Chỉ có trong Toàn viện T11,,10,,,115000,,,157
+YHCT_0352,"Tobramycin 0,3%",Lọ,Chỉ có trong Toàn viện T11,,10,,,27510,,,260
+YHCT_0431,Vitamin C 500 mg,Viên,Chỉ có trong Toàn viện T11,,10,,,0,,,54
+YHCT_0077,Cefixime 100mg,Gói,Chỉ có trong Toàn viện T11,,9,,,8973,,,16
+YHCT_0098,Colchicin,Viên,Chỉ có trong Toàn viện T11,,8,,,3200,,,76
+YHCT_0129,Đan sâm,Gram,Chỉ có trong Toàn viện T11,,8,,,2326.8,,,244
+YHCT_0017,Agiclari 500,Viên,Chỉ có trong Toàn viện T11,,6,,,11580,,,23
+YHCT_0279,Partamol Tab.,Viên,Chỉ có trong Toàn viện T11,,6,,,2880,,,73
+YHCT_0269,Ofbexim 200,Viên,Chỉ có trong Toàn viện T11,,4,,,8800,,,20
+YHCT_0036,"Amoxicilin/Acid clavulanic 250/31,25",Gói,Chỉ có trong Toàn viện T11,,3,,,3126,,,12
+YHCT_0099,CỐM AN THẦN TT,Gói,Chỉ có trong Toàn viện T11,,3,,,23400,,,150
+YHCT_0020,Agihistine 16,Viên,Chỉ có trong Toàn viện T11,,0,,,0,,,121
+YHCT_0081,Ceginkton,Viên,Chỉ có trong Toàn viện T11,,0,,,0,,,149
+YHCT_0182,Hoài sơn sao cám,Kg,Chỉ có trong Toàn viện T11,,0,,,0,,,252
+YHCT_0275,Paracetamol,Viên,Chỉ có trong Toàn viện T11,,0,,,0,,,72
+YHCT_0305,Sài hồ,Gram,Chỉ có trong Toàn viện T11,,0,,,0,,,211
+YHCT_0315,Sinh địa,Gram,Chỉ có trong Toàn viện T11,,0,,,0,,,209
+YHCT_0357,Tuần Hoàn Não Thái Dương,Viên,Chỉ có trong Toàn viện T11,,0,,,0,,,143
+YHCT_0426,Nước cất 10 ml,Ống,Chỉ có trong Toàn viện T11,,0,,,0,,,30
+YHCT_0001,A.T Calcium 300,Viên,Khớp,0,0,0,0,0,0,19,52
+YHCT_0006,Aciclovir 200mg,Viên,Khớp,0,0,0,0,0,0,120,109
+YHCT_0047,Berberin 100mg,Viên,Khớp,40,40,0,27200,27200,0,189,162
+YHCT_0078,Cefuroxime 125mg,Gói,Khớp,20,20,0,32260,32260,0,158,17
+YHCT_0088,Cinnarizin,Viên,Khớp,51,51,0,3009,3009,0,85,59
+YHCT_0093,Clorpheniramin 4mg,Viên,Khớp,86,86,0,4816,4816,0,86,60
+YHCT_0122,Dưỡng can tiêu độc,Viên,Khớp,500,500,0,800000,800000,0,74,127
+YHCT_0127,Đại tràng hoàn Bà Giằng,Viên,Khớp,960,960,0,481920,481920,0,66,147
+YHCT_0145,Enterogran,Gói,Khớp,7,7,0,15750,15750,0,192,165
+YHCT_0268,"Ocedetan 8/12,5",Viên,Khớp,29,29,0,85260,85260,0,202,91
+YHCT_0283,Phong tê thấp TW3,Viên,Khớp,0,0,0,0,0,0,54,135
+YHCT_0319,Sismyodine,Viên,Khớp,0,0,0,0,0,0,90,254
+YHCT_0345,Thuốc ho Astemix,Chai,Khớp,85,85,0,2499000,2499000,0,42,141
+YHCT_0359,Tuzamin,Viên,Khớp,0,0,0,0,0,0,56,151
+YHCT_0364,Vastec 35 MR,Viên,Khớp,125,125,0,54750,54750,0,126,82
+YHCT_0425,Métforilex MR,Viên,Khớp,292,292,0,192136,192136,0,16,42

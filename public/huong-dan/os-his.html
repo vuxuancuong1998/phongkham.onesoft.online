@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hướng dẫn sử dụng OS.HIS</title>
+    <style>
+        body { margin: 0; background: #edf7fc; color: #102a43; font: 1rem/1.65 system-ui, sans-serif; }
+        main { max-width: 48rem; margin: 2rem auto; padding: clamp(1rem, 4vw, 3rem); background: #fff; border-radius: 1rem; }
+        h1, h2 { line-height: 1.25; }
+        h2 { margin-top: 2rem; }
+        a { color: #075681; text-underline-offset: .2em; }
+        li + li { margin-top: .45rem; }
+        @media (max-width: 54rem) { main { margin: .75rem; } }
+    </style>
+</head>
+<body>
+<main>
+    <a href="/dashboard">← Về Tổng quan</a>
+    <h1>Hướng dẫn sử dụng OS.HIS</h1>
+    <p>Quy trình khám ngoại trú và các thao tác thường dùng tại phòng khám.</p>
+    <nav aria-label="Mục lục">
+        <ul>
+            <li><a href="#kham">Tiếp nhận và khám bệnh</a></li>
+            <li><a href="#chidinh">Chỉ định và kê đơn</a></li>
+            <li><a href="#thanhtoan">Xử trí và thanh toán</a></li>
+            <li><a href="#kho">Kho thuốc và bán hàng</a></li>
+        </ul>
+    </nav>
+    <section id="kham">
+        <h2>Tiếp nhận và khám bệnh</h2>
+        <ol>
+            <li>Mở <a href="/his/kham-benh">Khám bệnh</a>. Chọn bệnh nhân từ danh sách hoặc tìm trong hồ sơ. Nếu chưa có hồ sơ, nhập thông tin bệnh nhân và bấm <strong>Lưu hồ sơ</strong>.</li>
+            <li>Với bệnh nhân đã có hồ sơ, tạo lượt khám mới khi bắt đầu một lần khám khác.</li>
+            <li>Ghi nhận thông tin lâm sàng. Tìm mã ICD theo mã hoặc tên, dùng phím mũi tên và Enter hoặc bấm vào kết quả để chọn. Lưu thông tin khám.</li>
+        </ol>
+    </section>
+    <section id="chidinh">
+        <h2>Chỉ định và kê đơn</h2>
+        <ol>
+            <li>Trong tab <strong>Chỉ định dịch vụ</strong>, tìm dịch vụ, thêm vào phiếu và lưu.</li>
+            <li>Trong tab <strong>Chỉ định thuốc, vật tư</strong>, tìm thuốc và nhập số ngày, liều, số lượng cùng cách dùng. Lưu đơn sau khi kiểm tra các dòng thuốc.</li>
+            <li>Mở <strong>Kết quả khám tổng hợp</strong> để xem lại các phiếu đã lưu.</li>
+        </ol>
+    </section>
+    <section id="thanhtoan">
+        <h2>Xử trí và thanh toán</h2>
+        <ol>
+            <li>Trong <strong>Khám lâm sàng</strong>, chọn <strong>Xử trí</strong>. Nếu hẹn khám lại, điền ngày hẹn và lời dặn trước khi lưu.</li>
+            <li>Khi màn hình chuyển đến <strong>Thanh toán</strong>, kiểm tra công khám, dịch vụ và thuốc. Chọn tiền mặt hoặc chuyển khoản, rồi bấm <strong>Thanh toán</strong>.</li>
+        </ol>
+    </section>
+    <section id="kho">
+        <h2>Kho thuốc và bán hàng</h2>
+        <ul>
+            <li>Dùng <a href="/his/danh-muc-thuoc">Danh mục thuốc</a> để quản lý thông tin thuốc.</li>
+            <li>Lập phiếu tại <a href="/his/nhap-kho">Nhập thuốc vào kho</a> và kiểm tra số lô, hạn dùng, tồn tại <a href="/his/ton-kho">Tra cứu tồn kho</a>.</li>
+            <li>Tại <a href="/his/don-ban-hang">Bán hàng</a>, tìm thuốc theo tên hoặc mã vạch. Tồn kho được cập nhật khi thanh toán. Hủy đơn đã thanh toán sẽ hoàn lại số lượng vào kho.</li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>

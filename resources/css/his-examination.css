@@ -1,0 +1,1321 @@
+/* Styles from the supplied examination screen, scoped to OS.HIS. */
+.his-content-examination {
+    width: 100%;
+    max-width: none;
+    padding: clamp(.75rem, 2vw, 1.5rem);
+}
+
+.his-exam-source {
+    color: var(--text-base);
+    background: var(--bg-canvas);
+    font-family: var(--font-sans);
+    font-size: var(--his-font-size, 1rem);
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    color-scheme: light;
+}
+
+.his-exam-source [hidden] { display: none !important; }
+.his-exam-source button:focus-visible,
+.his-exam-source input:focus-visible,
+.his-exam-source select:focus-visible,
+.his-exam-source textarea:focus-visible {
+    outline: 2px solid var(--his-brand-color);
+    outline-offset: 2px;
+}
+.his-exam-source button.his-section-bar { width: 100%; text-align: left; }
+.his-exam-source .his-exam-status { padding: .75rem; }
+.his-exam-source .his-exam-status { background: #fff7e6; }
+.his-exam-source .his-processing-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 0.9rem;
+    border-bottom: 1px solid #bae6fd;
+    background: #e0f2fe;
+    color: #075985;
+    font-size: 0.92em;
+    font-weight: 600;
+}
+.his-exam-source .his-loading-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--his-brand-color);
+    font-weight: 600;
+}
+
+
+.his-exam-source {
+  --bg-canvas: #f0f2f5;
+  --text-base: rgba(0, 0, 0, 0.85);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+}
+.his-exam-source .ws-tabbar {
+  min-height: 42px;
+  background: #ffffff;
+  border-bottom: 1px solid #e8e8e8;
+  padding: 0 16px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  flex-shrink: 0;
+}
+
+.his-exam-tabs {
+    display: flex;
+    min-height: 42px;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+}
+
+.his-exam-tab-actions {
+    align-self: center;
+    padding-block: .25rem;
+}
+
+.his-patient-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: .75rem;
+}
+
+.his-icd-fields {
+    flex: 1;
+    display: grid;
+    min-width: 0;
+    gap: .4rem;
+}
+
+.his-primary-icd-row {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(7.5rem, 9.5rem) minmax(18rem, 2.6fr) minmax(11rem, 1.2fr) auto;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.his-icd-picker {
+    position: relative;
+    min-width: 0;
+}
+
+.his-icd-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    min-width: min(440px, 85vw);
+    max-width: 90vw;
+    z-index: 50;
+    border: 1px solid #93c5fd;
+    border-radius: var(--his-control-radius, 6px);
+    background: #ffffff;
+    box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.22);
+    overflow: hidden;
+}
+
+.his-icd-options {
+    max-height: 15rem;
+    overflow: auto;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+    background: #ffffff;
+}
+
+.his-icd-options button {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.45rem 0.65rem;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--his-ink, #163344);
+    font-size: var(--his-control-font, 0.875rem);
+    text-align: left;
+    cursor: pointer;
+}
+
+.his-icd-options button strong {
+    flex-shrink: 0;
+    color: var(--his-brand-color);
+}
+
+.his-icd-options button:hover, .his-icd-options button:focus-visible, .his-icd-options button[aria-selected="true"] {
+    color: var(--his-brand-color);
+    background: #e0f2fe;
+}
+
+.his-icd-message {
+    margin: 0;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.875rem;
+    color: var(--his-muted, #456170);
+}
+
+.his-patient-list tbody tr:has(button) { cursor: pointer; }
+.his-patient-list tbody tr:has(button):hover { background: #e0f2fe; }
+
+.his-patient-list-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: .75rem;
+    margin-bottom: .75rem;
+}
+
+.his-patient-list-filters .his-field {
+    flex: 0 1 13rem;
+}
+
+.his-exam-source [aria-label="Thông tin bệnh nhân"] {
+    margin-bottom: .75rem;
+}
+
+.his-exam-source .ws-tab {
+  border: none;
+  background: transparent;
+  padding: 0 6px;
+  font-size: 0.94em;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.85);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  position: relative;
+  white-space: nowrap;
+}
+
+.his-exam-source .ws-tab:hover {
+  color: var(--his-brand-color);
+}
+
+.his-exam-source .ws-tab.is-active {
+  color: var(--his-brand-color);
+  font-weight: 600;
+}
+
+.his-exam-source .ws-tab.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--his-brand-color);
+}
+
+.his-exam-source .ws-tab__close {
+  font-size: 14px;
+  line-height: 1;
+  color: #8c8c8c;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+.his-exam-source .ws-tab__close:hover {
+  background: #f0f0f0;
+  color: #262626;
+}
+.his-exam-source .his-btn {
+  min-height: var(--his-control-height, 2.25rem);
+  padding: 0 0.85rem;
+  border-radius: var(--his-control-radius, 6px);
+  font-size: var(--his-control-font, 0.875rem);
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--his-control-border, #cbd5e1);
+  background: #ffffff;
+  color: var(--his-ink, #163344);
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.his-exam-source .his-btn:hover:not(:disabled) {
+  border-color: var(--his-brand-color);
+  background: var(--his-canvas, #f0f7fc);
+  color: var(--his-brand-color);
+}
+
+.his-exam-source .his-btn:disabled {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.his-exam-source .his-btn--primary {
+  background: var(--his-brand-color);
+  border-color: var(--his-brand-color);
+  color: #ffffff;
+}
+
+.his-exam-source .his-btn--primary:hover:not(:disabled) {
+  background: var(--his-brand-hover, #075985);
+  border-color: var(--his-brand-hover, #075985);
+  color: #ffffff;
+}
+
+.his-exam-source .his-btn--navy {
+  background: #004f9e;
+  border-color: #004f9e;
+  color: #ffffff;
+}
+
+.his-exam-source .his-btn--navy:hover:not(:disabled) {
+  background: var(--his-brand-color);
+  border-color: var(--his-brand-color);
+  color: #ffffff;
+}
+
+.his-exam-source .his-btn--dashed {
+  border-style: dashed;
+  border-color: var(--his-control-border, #cbd5e1);
+}
+
+.his-exam-source .his-btn--sm {
+  min-height: var(--his-control-height-sm, 1.95rem);
+  padding: 0 0.65rem;
+  font-size: 0.8125rem;
+}
+
+.his-exam-source .his-btn--icon-blue {
+  width: var(--his-control-height, 2.25rem);
+  height: var(--his-control-height, 2.25rem);
+  min-height: var(--his-control-height, 2.25rem);
+  padding: 0;
+  background: var(--his-brand-color);
+  border-color: var(--his-brand-color);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.his-exam-source .his-btn--icon-blue:hover {
+  background: var(--his-brand-hover, #075985);
+  border-color: var(--his-brand-hover, #075985);
+  color: #ffffff;
+}
+.his-exam-source .his-input,
+.his-exam-source .his-select,
+.his-exam-source .his-textarea {
+  width: 100%;
+  border: 1px solid var(--his-control-border, #cbd5e1);
+  border-radius: var(--his-control-radius, 6px);
+  font-size: var(--his-control-font, 0.875rem);
+  color: var(--his-ink, #163344);
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.his-exam-source .his-input,
+.his-exam-source .his-select {
+  height: var(--his-control-height, 2.25rem);
+  min-height: var(--his-control-height, 2.25rem);
+  padding: 0 0.65rem;
+}
+
+.his-exam-source .his-textarea {
+  padding: 0.45rem 0.65rem;
+  resize: vertical;
+  min-height: var(--his-control-height, 2.25rem);
+  line-height: 1.45;
+}
+
+.his-exam-source .his-input:hover:not(:disabled),
+.his-exam-source .his-select:hover:not(:disabled),
+.his-exam-source .his-textarea:hover:not(:disabled) {
+  border-color: #075985;
+}
+
+.his-exam-source .his-input:focus,
+.his-exam-source .his-select:focus,
+.his-exam-source .his-textarea:focus {
+  border-color: #075985;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.14);
+}
+
+.his-exam-source .his-input:disabled,
+.his-exam-source .his-select:disabled,
+.his-exam-source .his-textarea:disabled {
+  background: #f5f5f5;
+  color: rgba(0, 0, 0, 0.65);
+  cursor: default;
+}
+
+.his-exam-source .his-select--error {
+  border-color: #ff4d4f;
+}
+
+.his-exam-source .req-star {
+  color: #ff4d4f;
+  margin-left: 2px;
+}
+.his-exam-source .his-section-bar {
+  background: #e8edf3;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #dde3ec;
+}
+
+.his-exam-source .his-section-bar--clickable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.his-exam-source .his-section-bar__title {
+  font-size: 0.9em;
+  font-weight: 700;
+  color: #172033;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+}
+
+.his-exam-source .his-section-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.his-exam-source .his-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e8e8e8;
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+.his-exam-source .his-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+  background: #ffffff;
+}
+
+.his-exam-source .his-table th {
+  background: #e8eef5;
+  color: #004f9e;
+  font-weight: 700;
+  text-align: left;
+  padding: 7px 8px;
+  border-bottom: 1px solid #d9e2ec;
+  border-right: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.his-exam-source .his-table th:last-child,
+.his-exam-source .his-table td:last-child {
+  border-right: none;
+}
+
+.his-exam-source .his-table tr.filter-row td {
+  background: #ffffff;
+  padding: 4px 6px;
+  border-bottom: 1px solid #f0f0f0;
+  border-right: 1px solid #f0f0f0;
+}
+
+.his-exam-source .his-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid #f0f0f0;
+  border-right: 1px solid #f5f5f5;
+  color: rgba(0, 0, 0, 0.85);
+  white-space: nowrap;
+}
+
+.his-exam-source .his-table tbody tr:hover td {
+  background: #f5faff;
+}
+
+.his-exam-source .his-table .table-filter-input {
+  width: 100%;
+  min-width: 72px;
+  height: 26px;
+  border: none;
+  border-bottom: 1px solid #e8e8e8;
+  font-size: 12px;
+  padding: 0 4px;
+  outline: none;
+  color: rgba(0, 0, 0, 0.85);
+  background: transparent;
+}
+
+.his-exam-source .his-table .table-filter-input:focus {
+  border-bottom-color: var(--his-brand-color);
+}
+
+.his-exam-source .his-table-empty {
+  text-align: center !important;
+  color: #8c8c8c !important;
+  padding: 28px 12px !important;
+  font-size: 12.5px;
+}
+
+/* Direct quick-entry prescription bar */
+.his-exam-source .rx-entry-box {
+  border: 1px solid #c3d6ee;
+  border-radius: 6px;
+  background: #f1f5f9;
+  position: relative;
+}
+
+.his-exam-source .rx-entry-grid {
+  display: grid;
+  grid-template-columns: minmax(200px, 2.4fr) minmax(96px, 0.9fr) minmax(56px, 0.55fr) repeat(4, minmax(50px, 0.5fr)) minmax(60px, 0.6fr) minmax(240px, 2.5fr) 36px;
+  gap: 6px;
+  align-items: center;
+}
+
+.his-exam-source .rx-entry-head {
+  background: #004f9e;
+  color: #ffffff;
+  font-size: 0.85em;
+  font-weight: 700;
+  padding: 7px 8px;
+  border-radius: 5px 5px 0 0;
+  text-align: center;
+}
+
+.his-exam-source .rx-entry-head span:first-child {
+  text-align: left;
+}
+
+.his-exam-source .rx-req {
+  color: #fca5a5;
+  font-style: normal;
+}
+
+.his-exam-source .rx-entry-inputs {
+  padding: 6px 8px;
+  background: #f1f5f9;
+  border-radius: 0 0 5px 5px;
+}
+
+.his-exam-source .rx-drug-search {
+  position: relative;
+  min-width: 0;
+}
+
+.his-exam-source .rx-drug-input:focus {
+  background: #fefce8;
+}
+
+.his-exam-source .rx-drug-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: min(420px, 85vw);
+  max-height: 260px;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #93c5fd;
+  border-radius: 6px;
+  box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.22);
+  z-index: 50;
+  padding: 4px;
+}
+
+.his-exam-source .rx-drug-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 0.9em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.his-exam-source .rx-drug-option.is-highlighted,
+.his-exam-source .rx-drug-option:hover {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.his-exam-source .rx-drug-option__main {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.his-exam-source .rx-drug-option__meta {
+  flex-shrink: 0;
+  font-size: 0.85em;
+  color: #475569;
+}
+
+.his-exam-source .rx-drug-empty {
+  padding: 10px;
+  font-size: 0.88em;
+  color: #64748b;
+  text-align: center;
+}
+
+.his-exam-source .rx-usage-group {
+  display: grid;
+  grid-template-columns: minmax(76px, 0.9fr) minmax(110px, 1.3fr) minmax(80px, 0.9fr);
+  gap: 4px;
+  min-width: 0;
+}
+
+.his-exam-source .rx-add-btn {
+  width: 36px;
+  min-height: 2.15em;
+  padding: 0;
+}
+
+.his-exam-source .rx-entry-hint {
+  margin: 0;
+  padding: 4px 10px 7px;
+  font-size: 0.85em;
+  color: #b91c1c;
+  font-weight: 500;
+}
+
+.his-exam-source .rx-table-summary td {
+  background: #f8fbff;
+  border-top: 2px solid #cbd5e1;
+}
+.his-exam-source .kb-workspace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.his-exam-source .kb-layout {
+  flex: 1;
+  padding: 8px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  min-width: 0;
+}
+.his-exam-source .kb-sider {
+  width: 220px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #e8edf3;
+  padding: 8px 0;
+  position: relative;
+  transition: width 0.2s ease;
+  min-height: calc(100vh - 186px);
+}
+
+.his-exam-source .kb-sider.is-collapsed {
+  width: 48px;
+}
+
+.his-exam-source .kb-sider.is-collapsed .kb-sider__search,
+.his-exam-source .kb-sider.is-collapsed .kb-sider__label,
+.his-exam-source .kb-sider.is-collapsed .kb-sider__chevron {
+  display: none;
+}
+
+.his-exam-source .kb-sider__toggle {
+  position: absolute;
+  right: -13px;
+  top: 28px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #dde1e8;
+  color: #595959;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, border-color 0.15s, color 0.15s;
+}
+
+.his-exam-source .kb-sider__toggle:hover {
+  border-color: var(--his-brand-color);
+  color: var(--his-brand-color);
+}
+
+.his-exam-source .kb-sider.is-collapsed .kb-sider__toggle {
+  transform: rotate(180deg);
+}
+
+.his-exam-source .kb-sider__search {
+  padding: 2px 12px 8px;
+}
+
+.his-exam-source .kb-sider__search-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px;
+  border-bottom: 1px solid #f0f0f0;
+  color: #8c8c8c;
+}
+
+.his-exam-source .kb-sider__search-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 12.5px;
+  background: transparent;
+}
+
+.his-exam-source .kb-sider__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.his-exam-source .kb-sider__item {
+  width: 100%;
+  min-height: 2.5em;
+  padding: 0.35em 0.9em;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.92em;
+  color: rgba(0, 0, 0, 0.85);
+  cursor: pointer;
+  text-align: left;
+  position: relative;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.his-exam-source .kb-sider__item:hover {
+  color: var(--his-brand-color);
+  background: #f5faff;
+}
+
+.his-exam-source .kb-sider__item.is-active {
+  background: #e0f2fe;
+  color: var(--his-brand-color);
+  font-weight: 500;
+}
+
+.his-exam-source .kb-sider__item.is-active::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--his-brand-color);
+}
+
+.his-exam-source .kb-sider__item-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.his-exam-source .kb-sider__icon {
+  width: 15px;
+  height: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #595959;
+}
+
+.his-exam-source .kb-sider__item.is-active .kb-sider__icon,
+.his-exam-source .kb-sider__item:hover .kb-sider__icon {
+  color: var(--his-brand-color);
+}
+
+.his-exam-source .kb-sider__label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.his-exam-source .kb-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.his-exam-source .patient-banner {
+  background: #e0f2fe;
+  border: 1px solid #c3d6ee;
+  border-radius: 6px;
+  padding: 5px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.his-exam-source .patient-banner__left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+  flex: 1;
+}
+
+.his-exam-source .patient-banner__info {
+  font-size: 0.92em;
+  color: var(--his-brand-color);
+  line-height: 1.4;
+}
+
+.his-exam-source .patient-banner__name {
+  font-size: 1.05em;
+  font-weight: 800;
+  color: var(--his-brand-color);
+}
+
+.his-exam-source .patient-banner__dot {
+  color: #94a3b8;
+  margin: 0 3px;
+}
+
+.his-exam-source .patient-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.his-exam-source .patient-tag--4 {
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+}
+
+.his-exam-source .patient-tag--3 {
+  color: #15803d;
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+}
+
+.his-exam-source .patient-tag--1 { color: #854d0e; background: #fef9c3; border: 1px solid #fde047; }
+.his-exam-source .patient-tag--2 { color: var(--his-brand-color); background: white; border: 1px solid #93c5fd; }
+.his-exam-source .patient-tag--new { color: #334155; background: #f8fafc; border: 1px solid #cbd5e1; }
+
+.his-exam-source .patient-banner__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.his-exam-source .patient-banner__cost {
+  border-left: 1px solid #c3d6ee;
+  padding-left: 10px;
+  font-size: 12px;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.his-exam-source .patient-banner__cost strong {
+  color: #d92626;
+  font-weight: 700;
+}
+
+.his-exam-source .patient-banner__btn {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid #c3d6ee;
+  background: #ffffff;
+  color: var(--his-brand-color);
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.his-exam-source .patient-banner__btn:hover {
+  border-color: var(--his-brand-color);
+  color: var(--his-brand-color);
+}
+.his-exam-source .patient-banner__btn:disabled { opacity: .6; cursor: not-allowed; }
+.his-exam-source .kb-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.his-exam-source .kb-panel-body {
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.his-exam-source .kb-panel-body.is-collapsed {
+  display: none;
+}
+
+.his-exam-source .kb-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+}
+
+.his-exam-source .kb-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 14px;
+}
+
+.his-exam-source .kb-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+.his-exam-source .kb-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.his-exam-source .kb-field--top {
+  align-items: flex-start;
+}
+
+.his-exam-source .kb-field__label {
+  width: 118px;
+  flex-shrink: 0;
+  font-size: 0.9em;
+  color: rgba(0, 0, 0, 0.85);
+  line-height: 1.3;
+}
+
+.his-exam-source .kb-field__label--sm {
+  width: 96px;
+}
+
+.his-exam-source .kb-field__label--auto {
+  width: auto;
+  white-space: nowrap;
+}
+
+.his-exam-source .kb-field__control {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.his-exam-source .icd-chips-box {
+  flex: 1;
+  min-height: 30px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  padding: 3px 8px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.his-exam-source .icd-chips-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+.his-exam-source .icd-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 1px 7px;
+  border-radius: 3px;
+  border: 1px solid #14b814;
+  background: rgba(20, 184, 20, 0.2);
+  color: #000000;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.his-exam-source .icd-chip__btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+}
+
+.his-exam-source .icd-chip__remove {
+  color: #595959;
+}
+
+.his-exam-source .icd-chip__remove:hover {
+  color: #ff4d4f;
+}
+
+.his-exam-source .icd-chips-count {
+  font-size: 11.5px;
+  color: #8c8c8c;
+  white-space: nowrap;
+  margin-left: auto;
+}
+.his-exam-source .template-save-bar {
+  padding: 8px 14px;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  background: #ffffff;
+}
+
+.his-exam-source .template-save-bar--split {
+  justify-content: space-between;
+}
+.his-exam-source .cost-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px;
+  background: #f8fbff;
+  border-top: 1px solid #e8edf3;
+  border-bottom: 1px solid #e8edf3;
+  font-size: 12px;
+}
+
+.his-exam-source .cost-strip__item {
+  color: #004f9e;
+  font-weight: 500;
+}
+
+.his-exam-source .cost-strip__item strong {
+  color: #d92626;
+  font-weight: 700;
+  margin-left: 3px;
+}
+.his-exam-source .inner-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e8e8e8;
+  padding: 0 12px;
+  background: #ffffff;
+}
+
+.his-exam-source .inner-tabs__list {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.his-exam-source .inner-tab {
+  border: none;
+  background: transparent;
+  padding: 8px 2px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.85);
+  cursor: pointer;
+  position: relative;
+}
+
+.his-exam-source .inner-tab.is-active {
+  color: var(--his-brand-color);
+  font-weight: 600;
+}
+
+.his-exam-source .inner-tab.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--his-brand-color);
+}
+.his-exam-source .his-check-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12.5px;
+}
+
+.his-exam-source .his-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 12.5px;
+}
+
+.his-exam-source .his-check input {
+  accent-color: var(--his-brand-color);
+  cursor: pointer;
+}
+.his-exam-source .bhyt-med-summary {
+  padding: 10px 14px;
+  border-top: 1px solid #f0f0f0;
+  background: #fcfdfd;
+  font-size: 12px;
+}
+
+.his-exam-source .bhyt-med-summary__title {
+  font-weight: 700;
+  color: #172033;
+  margin-bottom: 4px;
+}
+
+.his-exam-source .bhyt-med-summary__item {
+  color: #15803d;
+  line-height: 1.6;
+}
+
+.his-exam-source .bhyt-med-summary__days {
+  color: #dc2626;
+  font-weight: 600;
+}
+.his-exam-source .table-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 12px;
+  border-top: 1px solid #f0f0f0;
+  font-size: 12px;
+  color: #595959;
+}
+
+.his-exam-source .status-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.his-exam-source .legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.his-exam-source .legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.his-exam-source .amber-warning {
+  font-size: 11.5px;
+  color: #d97706;
+  margin-top: 2px;
+}
+
+.his-exam-source .tk-sidebar.is-collapsed {
+  width: 44px;
+}
+
+.his-exam-source .tk-sidebar.is-collapsed .tk-sidebar__expanded {
+  display: none;
+}
+
+.his-exam-source .tk-sidebar.is-collapsed .tk-sidebar__collapsed-bar {
+  display: flex;
+}
+
+.his-exam-source .tk-form-group .his-input,
+.his-exam-source .tk-form-group .his-select {
+  height: 32px;
+}
+@media (max-width: 1120px) {
+  .his-exam-source .kb-grid-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .his-exam-source .kb-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .his-exam-source .rx-entry-head {
+    display: none;
+  }
+  .his-exam-source .rx-entry-inputs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-radius: 5px;
+    gap: 8px;
+  }
+  .his-exam-source .rx-drug-search {
+    grid-column: 1 / -1;
+  }
+  .his-exam-source .rx-usage-group {
+    grid-column: 1 / -2;
+  }
+  .his-exam-source .rx-add-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 820px) {
+  .his-content-examination {
+    padding: 0.65rem 0.5rem 1.25rem;
+  }
+  .his-exam-source .kb-layout {
+    flex-direction: column;
+    padding: 6px;
+  }
+  .his-exam-source .kb-sider {
+    width: 100%;
+    min-height: auto;
+    padding: 6px 0;
+  }
+  .his-exam-source .kb-sider__toggle {
+    display: none;
+  }
+  .his-exam-source .kb-sider__list {
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 6px;
+    padding: 2px 10px 4px;
+  }
+  .his-exam-source .kb-sider__list li {
+    flex: 0 0 auto;
+  }
+  .his-exam-source .kb-sider__item {
+    width: auto;
+    min-height: 2.5rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid #e2e8f0;
+  }
+  .his-exam-source .kb-sider__item.is-active {
+    border-color: var(--his-brand-color);
+  }
+  .his-exam-source .kb-sider__item.is-active::after {
+    display: none;
+  }
+  .his-exam-source .kb-sider__chevron {
+    display: none;
+  }
+  .his-exam-source .ws-tabbar {
+    padding: 4px 10px;
+    gap: 6px;
+  }
+  .his-exam-tabs {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 0 0.85rem;
+  }
+  .his-exam-source .inner-tabs {
+    padding: 0 10px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .his-exam-source .inner-tabs__list {
+    flex-wrap: nowrap;
+    gap: 14px;
+  }
+  .his-exam-source .inner-tab {
+    white-space: nowrap;
+  }
+  .his-exam-source .kb-grid-2,
+  .his-exam-source .kb-grid-3,
+  .his-exam-source .kb-grid-5,
+  .his-exam-source .his-primary-icd-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .his-exam-source .kb-panel-body {
+    padding: 10px;
+  }
+  .his-exam-source .kb-field {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+  .his-exam-source .kb-field__label,
+  .his-exam-source .kb-field__label--sm {
+    width: auto;
+    font-weight: 550;
+  }
+  .his-exam-source .patient-banner {
+    padding: 8px 10px;
+    align-items: stretch;
+  }
+  .his-exam-source .patient-banner__right {
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 6px;
+    border-top: 1px solid #c3d6ee;
+  }
+  .his-exam-source .patient-banner__cost {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .his-exam-source .template-save-bar {
+    flex-wrap: wrap;
+    padding: 8px 10px;
+  }
+  .his-exam-source .template-save-bar .his-btn {
+    flex: 1 1 auto;
+    min-height: 2.5rem;
+  }
+  .his-patient-list-filters .his-field {
+    flex: 1 1 100%;
+  }
+  .his-exam-source .rx-entry-inputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .his-exam-source .rx-usage-group {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr;
+  }
+  .his-exam-source .rx-add-btn {
+    grid-column: 1 / -1;
+    min-height: 2.5rem;
+  }
+}
