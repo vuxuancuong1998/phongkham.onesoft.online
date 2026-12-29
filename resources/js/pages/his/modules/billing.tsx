@@ -53,7 +53,8 @@ const billingColumns: {
 ];
 
 export function Billing() {
-    const { auth } = usePage<{ auth: Auth }>().props;
+    const { auth, adminClinic } = usePage<{ auth: Auth; adminClinic?: { id: number } | null }>().props;
+    const clinicId = adminClinic?.id;
     const userId = auth.user.id;
     const [details, setDetails] = useState<BillingVisit>();
     const [collapsedKeys, setCollapsedKeys] = useState<string[]>([]);
@@ -76,7 +77,7 @@ export function Billing() {
     const age = visit.patientBirthDate ? patientAge(visit.patientBirthDate) : null;
 
     useEffect(() => {
-        const activeVisitId = Number(sessionStorage.getItem(activeVisitKey(userId)));
+        const activeVisitId = Number(sessionStorage.getItem(activeVisitKey(userId, clinicId)));
         if (!Number.isSafeInteger(activeVisitId) || activeVisitId < 1) {
             setLoading(false);
             return;
@@ -88,7 +89,7 @@ export function Billing() {
             .catch((error: Error) => { if (!request.signal.aborted) toast.error(error.message); })
             .finally(() => { if (!request.signal.aborted) setLoading(false); });
         return () => request.abort();
-    }, [userId]);
+    }, [userId, clinicId]);
 
     const groups = new Map<string, BillingLine[]>();
     for (const line of visit.lines) {

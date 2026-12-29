@@ -7,11 +7,11 @@ import type { HisSection } from '@/pages/his/sections';
 import type { Auth } from '@/types/auth';
 
 export function HisLayout({ section, children }: { section: HisSection; children: ReactNode }) {
-    const { auth } = usePage<{ auth: Auth }>().props;
+    const { auth, adminClinic } = usePage<{ auth: Auth; adminClinic?: { id: number } | null }>().props;
     const { title } = sections[section];
 
     return (
-        <div className="his-shell">
+        <div className="his-shell" data-admin-clinic={adminClinic?.id}>
             <Head title={title} />
             <div className="his-main">
                 <HisHeader name={auth.user.name} active={section} />

@@ -62,7 +62,7 @@ class FortifyServiceProvider extends ServiceProvider
         }
 
         $credentials = ['password' => $request->input('password')];
-        if (! $user instanceof User || ! $provider->validateCredentials($user, $credentials)) {
+        if (! $user instanceof User || $user->locked_at !== null || ! $provider->validateCredentials($user, $credentials)) {
             return null;
         }
 

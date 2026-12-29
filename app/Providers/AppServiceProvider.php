@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\User;
+use App\Http\Middleware\ResolveAccountAccess;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -26,7 +27,10 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
-        Gate::define('access-his', fn (User $user): bool => (int) $user->csytid > 0);
+        Gate::define('manage-careone', fn (User $user): bool => $user->is_admin && $user->locked_at === null);
+        Gate::define('access-his', fn (User $user): bool => $user->is_admin
+            ? request()->attributes->has(ResolveAccountAccess::CLINIC_SESSION)
+            : (int) $user->csytid > 0);
     }
 
     /**

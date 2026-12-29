@@ -31,7 +31,8 @@ import '../../../../css/his-examination.css';
 const initiallyCollapsed = ['kq-mat', 'kq-rhm', 'kq-tmh', 'kq-thai', 'kq-ravien'];
 
 export function Examination() {
-    const { auth } = usePage<{ auth: Auth }>().props;
+    const { auth, adminClinic } = usePage<{ auth: Auth; adminClinic?: { id: number } | null }>().props;
+    const clinicId = adminClinic?.id;
     const userId = auth.user.id;
     const [patient, setPatient] = useState(emptyPatient);
     const [requestKey, setRequestKey] = useState<string>(() => crypto.randomUUID());
@@ -112,13 +113,13 @@ export function Examination() {
 
     const selectVisit = useCallback((exam: ExamVisit | undefined) => {
         setVisit(exam);
-        const key = activeVisitKey(userId);
+        const key = activeVisitKey(userId, clinicId);
         if (exam) {
             sessionStorage.setItem(key, String(exam.id));
         } else {
             sessionStorage.removeItem(key);
         }
-    }, [userId]);
+    }, [userId, clinicId]);
 
     const openExam = useCallback((selected: ExamPatient, record?: PatientRecord, tab: ExamTab = 'kham-lamsan') => {
         setPatient({ ...selected, weight: String(record?.fields.weight ?? '') });
@@ -139,7 +140,7 @@ export function Examination() {
     }, [selectVisit]);
 
     useEffect(() => {
-        const activeVisitId = Number(sessionStorage.getItem(activeVisitKey(userId)));
+        const activeVisitId = Number(sessionStorage.getItem(activeVisitKey(userId, clinicId)));
         if (!Number.isSafeInteger(activeVisitId) || activeVisitId < 1) return;
 
         const controller = new AbortController();
@@ -158,7 +159,7 @@ export function Examination() {
             });
 
         return () => controller.abort();
-    }, [userId, openExam]);
+    }, [userId, clinicId, openExam]);
 
     async function selectPatient(selected: ExamPatient) {
         if (busy) return;

@@ -1,9 +1,10 @@
-import { Form, Link } from '@inertiajs/react';
+import { Form, Link, usePage } from '@inertiajs/react';
 import { useMemo, useRef, useState } from 'react';
 import { ChevronDown, ChevronRight, Download, Upload } from 'lucide-react';
 import { toast } from 'sonner';
 import InputError from '@/components/input-error';
 import { Spinner } from '@/components/ui/spinner';
+import { hisClinicHeaders } from '@/lib/his-request';
 import { CatalogPager } from './catalog-pager';
 import { catalogUrl } from './types';
 import type { CatalogPage, GroupRow, ServiceRow } from './types';
@@ -14,6 +15,7 @@ const money = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 });
 type FormMode = 'view' | 'create' | 'edit' | 'copy';
 
 export function ServiceCatalog({ page, groups }: { page: CatalogPage<ServiceRow>; groups: GroupRow[] }) {
+    const { adminClinic } = usePage<{ adminClinic?: { id: number } | null }>().props;
     // Top filters
     const [serviceType, setServiceType] = useState('all');
     const [specialty, setSpecialty] = useState('all');
@@ -353,6 +355,7 @@ export function ServiceCatalog({ page, groups }: { page: CatalogPage<ServiceRow>
                         key={formKey}
                         action={`${catalogUrl}/dich-vu${mode === 'edit' && formRow ? `/${formRow.id}` : ''}`}
                         method={mode === 'edit' ? 'patch' : 'post'}
+                        headers={hisClinicHeaders(adminClinic?.id)}
                         onSuccess={() => setMode('view')}
                         className="sc-detail-form"
                     >

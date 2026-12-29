@@ -1,13 +1,18 @@
-import { Form, Link } from '@inertiajs/react';
-import { LogOut, User } from 'lucide-react';
+import { Form, Link, usePage } from '@inertiajs/react';
+import { LogOut, ShieldCheck, User } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { HisSidebar } from '@/components/his/sidebar';
 import { Spinner } from '@/components/ui/spinner';
 import type { HisSection } from '@/pages/his/sections';
+import type { Auth } from '@/types/auth';
 
 export function HisHeader({ name, active }: { name: string; active?: HisSection }) {
     const [mobileOpen, setMobileOpen] = useState(false);
     const headerRef = useRef<HTMLElement>(null);
+    const { auth, adminClinic } = usePage<{
+        auth: Auth;
+        adminClinic?: { id: number; tencsyt: string | null } | null;
+    }>().props;
 
     useEffect(() => {
         setMobileOpen(false);
@@ -51,6 +56,10 @@ export function HisHeader({ name, active }: { name: string; active?: HisSection 
                     onMobileOpenChange={setMobileOpen}
                 />
                 <div className="his-account-actions">
+                    {auth.user.is_admin && <Link href="/admin" className="his-account-user" aria-label="Quản trị CareOne" title="Quản trị CareOne">
+                        <ShieldCheck size={16} aria-hidden="true" />
+                        <span>Quản trị</span>
+                    </Link>}
                     <Link
                         href="/settings/profile"
                         className="his-account-user"
@@ -70,6 +79,14 @@ export function HisHeader({ name, active }: { name: string; active?: HisSection 
                     </Form>
                 </div>
             </header>
+            {adminClinic && (
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sky-200 bg-sky-50 px-4 py-2 text-sm text-sky-950">
+                    <span className="min-w-0 break-words">Đang truy cập <strong>{adminClinic.tencsyt || 'Phòng khám #' + adminClinic.id}</strong></span>
+                    <Form action="/admin/clinic-context" method="delete">
+                        {({ processing }) => <button type="submit" disabled={processing} className="his-btn">Thoát phòng khám</button>}
+                    </Form>
+                </div>
+            )}
             {mobileOpen && (
                 <div
                     className="his-mobile-backdrop"

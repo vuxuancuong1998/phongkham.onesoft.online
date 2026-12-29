@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CauHinhThamSoController;
+use App\Http\Controllers\Admin\ManagementController;
 use App\Http\Controllers\ChiDinhKhamBenhController;
 use App\Http\Controllers\DanhMucDichVuController;
 use App\Http\Controllers\DonBanHangController;
@@ -30,10 +31,24 @@ Route::middleware('auth')->controller(EmailVerificationController::class)->group
 });
 
 Route::get('dashboard', function (Request $request) {
-    return $request->user()->can('access-his')
-        ? Inertia::render('his/workspace', ['section' => 'overview'])
-        : to_route('home');
+    if ($request->user()->can('access-his')) {
+        return Inertia::render('his/workspace', ['section' => 'overview']);
+    }
+
+    return $request->user()->can('manage-careone') ? to_route('admin.index') : to_route('home');
 })->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified', 'can:manage-careone'])
+    ->controller(ManagementController::class)->group(function () {
+        Route::get('accounts/{account}', 'account')->whereNumber('account')->name('accounts.show');
+        Route::patch('accounts/{account}/lock', 'lock')->whereNumber('account')->name('accounts.lock');
+        Route::post('accounts/{account}/reset-password', 'resetPassword')
+            ->whereNumber('account')->middleware('throttle:6,1')->name('accounts.reset');
+        Route::get('clinics/{clinic}', 'clinic')->whereNumber('clinic')->name('clinics.show');
+        Route::post('clinics/{clinic}/enter', 'enter')->whereNumber('clinic')->name('clinics.enter');
+        Route::delete('clinic-context', 'leave')->name('clinics.leave');
+        Route::get('{section?}', 'index')->whereIn('section', ['accounts', 'clinics', 'patients'])->name('index');
+    });
 
 Route::middleware(['auth', 'verified', 'can:access-his'])->group(function () {
     foreach (['kham-benh', 'ke-don', 'ton-kho', 'nhap-kho', 'don-ban-hang', 'import-ton-kho', 'danh-muc-thuoc', 'cau-hinh-tham-so', 'thanh-toan'] as $section) {

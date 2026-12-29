@@ -2,6 +2,7 @@
 
 use App\Jobs\SyncNationalPrescription;
 use App\Models\NationalPrescriptionSync;
+use App\Models\User;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
@@ -9,6 +10,20 @@ use Illuminate\Support\Facades\Schedule;
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
+
+Artisan::command('careone:admin {email}', function (string $email) {
+    $user = User::query()->where('email', strtolower(trim($email)))->first();
+    if (! $user || ! $user->hasVerifiedEmail() || $user->locked_at !== null) {
+        $this->error('Chọn tài khoản đang hoạt động và đã xác minh email.');
+
+        return 1;
+    }
+
+    $user->forceFill(['is_admin' => true])->save();
+    $this->info('Đã cấp quyền quản trị CareOne.');
+
+    return 0;
+})->purpose('Cấp quyền quản trị cho tài khoản CareOne đã xác minh');
 
 Schedule::call(function () {
     if (! config('national_prescription.enabled')) {
