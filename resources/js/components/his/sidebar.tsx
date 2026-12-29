@@ -52,7 +52,7 @@ export function HisSidebar({ active, mobileOpen, onMobileOpenChange }: HisSideba
                         <Cross size={18} />
                     </span>
                     <span className="his-brand-text">
-                        OS.HIS
+                        CareOne
                         <small>Phòng khám</small>
                     </span>
                 </Link>

@@ -1,4 +1,4 @@
-/* Styles from the supplied examination screen, scoped to OS.HIS. */
+/* Styles from the supplied examination screen, scoped to CareOne. */
 .his-content-examination {
     width: 100%;
     max-width: none;
@@ -471,11 +471,12 @@
   border-radius: 6px;
   background: #f1f5f9;
   position: relative;
+  container-type: inline-size;
 }
 
 .his-exam-source .rx-entry-grid {
   display: grid;
-  grid-template-columns: minmax(200px, 2.4fr) minmax(96px, 0.9fr) minmax(56px, 0.55fr) repeat(4, minmax(50px, 0.5fr)) minmax(60px, 0.6fr) minmax(240px, 2.5fr) 36px;
+  grid-template-columns: minmax(200px, 2.4fr) minmax(96px, 0.9fr) minmax(56px, 0.55fr) repeat(4, minmax(50px, 0.5fr)) minmax(60px, 0.6fr) minmax(270px, 2.5fr) 36px;
   gap: 6px;
   align-items: center;
 }
@@ -518,7 +519,7 @@
   position: absolute;
   top: calc(100% + 4px);
   left: 0;
-  min-width: min(420px, 85vw);
+  width: min(100%, 28rem);
   max-height: 260px;
   overflow-y: auto;
   background: #ffffff;
@@ -527,6 +528,19 @@
   box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.22);
   z-index: 50;
   padding: 4px;
+}
+
+.his-exam-source .rx-entry-box .rx-drug-dropdown {
+  width: max(100%, 25rem);
+}
+
+.his-exam-source .rx-entry-field {
+  display: block;
+  min-width: 0;
+}
+
+.his-exam-source .rx-compact-label {
+  display: none;
 }
 
 .his-exam-source .rx-drug-option {
@@ -573,7 +587,7 @@
 
 .his-exam-source .rx-usage-group {
   display: grid;
-  grid-template-columns: minmax(76px, 0.9fr) minmax(110px, 1.3fr) minmax(80px, 0.9fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr) minmax(0, 0.9fr);
   gap: 4px;
   min-width: 0;
 }
@@ -871,6 +885,55 @@
   border: 1px solid #e2e8f0;
   border-radius: 6px;
   overflow: hidden;
+}
+
+.his-exam-source .kb-order-card {
+  overflow: visible;
+}
+
+.his-exam-source .kb-order-card .his-section-bar {
+  flex-wrap: wrap;
+  border-radius: 5px 5px 0 0;
+}
+
+.his-exam-source .kb-order-card .his-table-scroll {
+  max-width: 100%;
+}
+
+.his-exam-source .service-order-table .service-order-name {
+  max-width: 22rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.his-exam-source .service-order-table--pending {
+  min-width: 38rem;
+}
+
+.his-exam-source .service-order-table--pending input[type="number"] {
+  min-width: 3.5rem;
+}
+
+.his-exam-source .service-order-table--pending input:not([type="number"]) {
+  min-width: 7rem;
+}
+
+.his-exam-source .kb-order-card .icd-chips-box,
+.his-exam-source .kb-order-card .icd-chips-list {
+  min-width: 0;
+}
+
+.his-exam-source .kb-order-card .icd-chip {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.his-exam-source .kb-order-card .template-save-bar label {
+  font-size: 12.5px;
+}
+
+.his-exam-source .kb-order-card .template-save-bar .his-input {
+  max-width: 260px;
 }
 
 .his-exam-source .kb-panel-body {
@@ -1176,6 +1239,9 @@
   .his-exam-source .kb-grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+@container (max-width: 65rem) {
   .his-exam-source .rx-entry-head {
     display: none;
   }
@@ -1187,11 +1253,37 @@
   .his-exam-source .rx-drug-search {
     grid-column: 1 / -1;
   }
+  .his-exam-source .rx-entry-box .rx-drug-dropdown {
+    width: min(100%, 28rem);
+  }
+  .his-exam-source .rx-compact-label {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 0.85em;
+    font-weight: 600;
+  }
   .his-exam-source .rx-usage-group {
     grid-column: 1 / -2;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .his-exam-source .rx-add-btn {
+    align-self: end;
     width: 100%;
+  }
+}
+
+@container (max-width: 34rem) {
+  .his-exam-source .rx-entry-inputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .his-exam-source .rx-usage-group {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .his-exam-source .rx-add-btn {
+    grid-column: 1 / -1;
+    min-height: 2.75rem;
   }
 }
 
@@ -1202,6 +1294,9 @@
   .his-exam-source .kb-layout {
     flex-direction: column;
     padding: 6px;
+  }
+  .his-exam-source .kb-content {
+    width: 100%;
   }
   .his-exam-source .kb-sider {
     width: 100%;
@@ -1307,15 +1402,41 @@
   .his-patient-list-filters .his-field {
     flex: 1 1 100%;
   }
-  .his-exam-source .rx-entry-inputs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .his-exam-source .kb-order-card .his-section-bar__actions {
+    width: 100%;
   }
-  .his-exam-source .rx-usage-group {
-    grid-column: 1 / -1;
-    grid-template-columns: 1fr;
+  .his-exam-source .kb-order-card .his-section-bar__actions .his-btn,
+  .his-exam-source .kb-order-card .rx-entry-inputs :is(.his-input, .his-select) {
+    min-height: 2.75rem;
   }
-  .his-exam-source .rx-add-btn {
-    grid-column: 1 / -1;
-    min-height: 2.5rem;
+  .his-exam-source .kb-order-card .inner-tabs__list {
+    flex-wrap: wrap;
+    gap: 0 14px;
+  }
+  .his-exam-source .kb-order-card .inner-tab {
+    min-height: 2.75rem;
+    white-space: normal;
+    text-align: left;
+  }
+  .his-exam-source .kb-order-card .template-save-bar .his-input,
+  .his-exam-source .kb-order-card .rx-notes-control .his-select {
+    max-width: 100%;
+  }
+  .his-exam-source .kb-order-card .rx-notes-control {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .his-exam-source .kb-order-card .rx-drug-option {
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    min-height: 2.75rem;
+  }
+  .his-exam-source .kb-order-card .rx-drug-option__main {
+    flex-basis: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .his-exam-source .kb-order-card .his-table-empty {
+    text-align: left !important;
   }
 }

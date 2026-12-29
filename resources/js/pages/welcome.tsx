@@ -19,13 +19,13 @@ export default function Welcome({ terms = false }: { terms?: boolean }) {
 
     return (
         <div className="clinic-site">
-            <Head title={terms ? 'Điều khoản sử dụng' : 'Phòng khám OS.HIS'} />
+            <Head title={terms ? 'Điều khoản sử dụng' : 'Phòng khám CareOne'} />
             <a className="clinic-skip" href="#noi-dung">Chuyển đến nội dung</a>
             <header className="clinic-header">
                 <div className="clinic-wrap clinic-header__inner">
                     <Link href={home()} className="clinic-brand">
                         <span className="clinic-brand__icon"><HeartPulse aria-hidden="true" /></span>
-                        <span>Phòng khám <strong>OS.HIS</strong></span>
+                        <span>Phòng khám <strong>CareOne</strong></span>
                     </Link>
                     {!terms && <nav className="clinic-nav" aria-label="Nội dung trang">
                         <a href="#gioi-thieu">Giới thiệu</a>
@@ -51,7 +51,7 @@ export default function Welcome({ terms = false }: { terms?: boolean }) {
             {terms ? (
                 <main id="noi-dung" className="clinic-wrap clinic-terms">
                     <h1>Điều khoản sử dụng</h1>
-                    <p>Điều khoản này áp dụng khi bạn tạo và sử dụng tài khoản trên trang Phòng khám OS.HIS.</p>
+                    <p>Điều khoản này áp dụng khi bạn tạo và sử dụng tài khoản trên trang Phòng khám CareOne.</p>
                     <h2>Tài khoản</h2>
                     <p>Hãy cung cấp thông tin chính xác, bảo mật mật khẩu và dùng email mà bạn có quyền truy cập để xác minh tài khoản.</p>
                     <h2>Thông tin đăng ký</h2>
@@ -101,7 +101,7 @@ export default function Welcome({ terms = false }: { terms?: boolean }) {
             )}
             <footer className="clinic-footer">
                 <div className="clinic-wrap clinic-footer__inner">
-                    <span>Phòng khám OS.HIS</span>
+                    <span>Phòng khám CareOne</span>
                     <Link href="/dieu-khoan-su-dung">Điều khoản sử dụng</Link>
                 </div>
             </footer>

@@ -32,6 +32,31 @@ class AuthenticationTest extends TestCase
         $response->assertRedirect(route('dashboard', absolute: false));
     }
 
+    public function test_users_can_authenticate_with_a_formatted_phone_number(): void
+    {
+        $user = User::factory()->create(['so_dien_thoai' => '+84912345678']);
+
+        $this->post(route('login.store'), [
+            'email' => '0912 345 678',
+            'password' => 'password',
+        ])->assertRedirect(route('dashboard', absolute: false));
+
+        $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_shared_phone_numbers_require_email_login(): void
+    {
+        User::factory()->create(['so_dien_thoai' => '0912345678']);
+        User::factory()->create(['so_dien_thoai' => '+84912345678']);
+
+        $this->post(route('login.store'), [
+            'email' => '0912345678',
+            'password' => 'password',
+        ])->assertSessionHasErrors('email');
+
+        $this->assertGuest();
+    }
+
     public function test_users_with_two_factor_enabled_are_redirected_to_two_factor_challenge()
     {
         $this->skipUnlessFortifyHas(Features::twoFactorAuthentication());
@@ -50,6 +75,19 @@ class AuthenticationTest extends TestCase
 
         $response->assertRedirect(route('two-factor.login'));
         $response->assertSessionHas('login.id', $user->id);
+        $this->assertGuest();
+    }
+
+    public function test_phone_login_respects_two_factor_authentication(): void
+    {
+        $this->skipUnlessFortifyHas(Features::twoFactorAuthentication());
+        $user = User::factory()->withTwoFactor()->create(['so_dien_thoai' => '0912345678']);
+
+        $this->post(route('login.store'), [
+            'email' => '+84 912-345-678',
+            'password' => 'password',
+        ])->assertRedirect(route('two-factor.login'))->assertSessionHas('login.id', $user->id);
+
         $this->assertGuest();
     }
 

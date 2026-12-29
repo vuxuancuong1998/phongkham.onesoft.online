@@ -29,7 +29,7 @@ export default function Security(props: Props) {
                 <Heading
                     variant="small"
                     title="Đổi mật khẩu"
-                    description="Dùng mật khẩu dài và riêng cho tài khoản OS.HIS."
+                    description="Dùng mật khẩu dài và riêng cho tài khoản CareOne."
                 />
 
                 <Form

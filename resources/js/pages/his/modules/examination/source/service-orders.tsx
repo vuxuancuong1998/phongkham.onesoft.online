@@ -74,7 +74,7 @@ export function SourceServiceOrders({ subTab, onSaved, onAdd, onCancel, editing,
     }
 
     return (
-        <div className="kb-card">
+        <div className="kb-card kb-order-card">
             <div className="his-section-bar">
                 <span className="his-section-bar__title">CHỈ ĐỊNH DỊCH VỤ{editing ? ` · Sửa phiếu ${editing.code}` : ''}</span>
                 <div className="his-section-bar__actions">
@@ -154,7 +154,7 @@ export function SourceServiceOrders({ subTab, onSaved, onAdd, onCancel, editing,
                     </div>
                     
                 </div>
-                <div style={{ position: 'relative' }}>
+                <div className="rx-drug-search">
                     <input className="his-input" type="text" placeholder="Nhập mã hoặc tên dịch vụ cần tìm kiếm để chỉ định" style={{ height: '32px' }}
                         role="combobox" aria-label="Tìm dịch vụ" aria-expanded={open && !disabled} aria-controls={choicesId}
                         aria-activedescendant={open && matches[activeChoice] ? `${choicesId}-${activeChoice}` : undefined}
@@ -203,15 +203,15 @@ export function SourceServiceOrders({ subTab, onSaved, onAdd, onCancel, editing,
                 <span style={{"color": "var(--his-brand-color)", "cursor": "pointer"}} title="Cài đặt cột">⋮</span>
             </div>
             <div style={{"padding": "10px 12px"}}>
-                <div className="his-table-scroll">
+                <div className="his-table-scroll" role="region" aria-label="Bảng dịch vụ chỉ định" tabIndex={0}>
                     {subTab === 'dang-cd' ? <PendingServices rows={rows} catalog={rowCatalog} disabled={disabled}
                         onChange={(id, change) => setRows((current) => current.map((row) => row.dichvu_id === id ? { ...row, ...change } : row))}
                         onRemove={(id) => setRows((current) => current.filter((row) => row.dichvu_id !== id))} /> : <CompletedServices orders={orders} />}
                 </div>
             </div>
             <div className="template-save-bar">
-                <label style={{"fontSize": "12.5px"}}>Tên mẫu</label>
-                <input className="his-input" type="text" placeholder="Nhập tên mẫu" style={{"maxWidth": "260px"}}
+                <label htmlFor={choicesId + '-template'}>Tên mẫu</label>
+                <input id={choicesId + '-template'} className="his-input" type="text" placeholder="Nhập tên mẫu"
                     value={templateName} maxLength={100} disabled={disabled} onChange={(event) => setTemplateName(event.target.value)} />
                 <button type="button" className="his-btn his-btn--primary his-btn--sm" disabled={disabled || !rows.length || !templateName.trim()} onClick={() => void submit(true)}>Lưu mẫu</button>
             </div>

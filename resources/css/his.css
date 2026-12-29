@@ -15,7 +15,7 @@
     --his-control-font: 0.875rem;
 }
 
-/* Global OS.HIS standard buttons & form controls (works inside Radix Dialog portals too) */
+/* Global CareOne standard buttons & form controls (works inside Radix Dialog portals too) */
 .his-btn {
     display: inline-flex;
     align-items: center;

@@ -240,7 +240,7 @@ export function PrescriptionOrders({ data, editable, save, reload, notify, editi
     }
 
     return (
-        <div className="kb-card">
+        <div className="kb-card kb-order-card">
             <div className="his-section-bar">
                 <span className="his-section-bar__title">CHỈ ĐỊNH THUỐC, VẬT TƯ{editing ? ` · Sửa phiếu ${editing.code}` : ''}</span>
                 <div className="his-section-bar__actions">
@@ -345,7 +345,9 @@ export function PrescriptionOrders({ data, editable, save, reload, notify, editi
                     </div>
                     <div className="rx-entry-grid rx-entry-inputs" ref={entryGridRef}>
                         <div className="rx-drug-search" ref={searchBoxRef}>
+                            <label className="rx-compact-label" htmlFor={listboxId + '-search'}>Tên hoặc mã thuốc</label>
                             <input
+                                id={listboxId + '-search'}
                                 ref={searchInputRef}
                                 type="text"
                                 className="his-input rx-drug-input"
@@ -377,10 +379,9 @@ export function PrescriptionOrders({ data, editable, save, reload, notify, editi
                                             aria-selected={idx === highlightIndex}
                                             className={idx === highlightIndex ? 'rx-drug-option is-highlighted' : 'rx-drug-option'}
                                             onMouseEnter={() => setHighlightIndex(idx)}
-                                            onMouseDown={(event) => {
-                                                event.preventDefault();
-                                                selectDrug(drug);
-                                            }}
+                                            tabIndex={-1}
+                                            onMouseDown={(event) => event.preventDefault()}
+                                            onClick={() => selectDrug(drug)}
                                         >
                                             <span className="rx-drug-option__main">
                                                 <strong>{drug.mathuoc}</strong> — {drug.tenthuoc}
@@ -396,124 +397,154 @@ export function PrescriptionOrders({ data, editable, save, reload, notify, editi
                             )}
                         </div>
 
-                        <select
-                            className="his-select"
-                            aria-label="Đường dùng"
-                            value={entry.duongdung}
-                            disabled={editDisabled}
-                            onChange={(event) => updateEntry({ duongdung: event.target.value })}
-                            onKeyDown={handleFieldKeyDown}
-                        >
-                            <option value="">Chọn</option>
-                            {entryRoutes.map((route) => <option key={route} value={route}>{route}</option>)}
-                        </select>
+                        <label className="rx-entry-field">
+                            <span className="rx-compact-label">Đường dùng</span>
+                            <select
+                                className="his-select"
+                                aria-label="Đường dùng"
+                                value={entry.duongdung}
+                                disabled={editDisabled}
+                                onChange={(event) => updateEntry({ duongdung: event.target.value })}
+                                onKeyDown={handleFieldKeyDown}
+                            >
+                                <option value="">Chọn</option>
+                                {entryRoutes.map((route) => <option key={route} value={route}>{route}</option>)}
+                            </select>
+                        </label>
 
-                        <input
-                            className="his-input"
-                            type="number"
-                            min="1"
-                            aria-label="Số ngày"
-                            placeholder="Ngày"
-                            value={entry.songay}
-                            disabled={editDisabled}
-                            onChange={(event) => updateEntry({ songay: event.target.value })}
-                            onKeyDown={handleFieldKeyDown}
-                        />
-                        <input
-                            className="his-input"
-                            type="number"
-                            min="0"
-                            step="0.001"
-                            aria-label="Liều sáng"
-                            placeholder="Sáng"
-                            value={entry.lieusang}
-                            disabled={editDisabled}
-                            onChange={(event) => updateEntry({ lieusang: event.target.value })}
-                            onKeyDown={handleFieldKeyDown}
-                        />
-                        <input
-                            className="his-input"
-                            type="number"
-                            min="0"
-                            step="0.001"
-                            aria-label="Liều trưa"
-                            placeholder="Trưa"
-                            value={entry.lieutrua}
-                            disabled={editDisabled}
-                            onChange={(event) => updateEntry({ lieutrua: event.target.value })}
-                            onKeyDown={handleFieldKeyDown}
-                        />
-                        <input
-                            className="his-input"
-                            type="number"
-                            min="0"
-                            step="0.001"
-                            aria-label="Liều chiều"
-                            placeholder="Chiều"
-                            value={entry.lieuchieu}
-                            disabled={editDisabled}
-                            onChange={(event) => updateEntry({ lieuchieu: event.target.value })}
-                            onKeyDown={handleFieldKeyDown}
-                        />
-                        <input
-                            className="his-input"
-                            type="number"
-                            min="0"
-                            step="0.001"
-                            aria-label="Liều tối"
-                            placeholder="Tối"
-                            value={entry.lieutoi}
-                            disabled={editDisabled}
-                            onChange={(event) => updateEntry({ lieutoi: event.target.value })}
-                            onKeyDown={handleFieldKeyDown}
-                        />
-                        <input
-                            className="his-input"
-                            type="number"
-                            min="0.001"
-                            step="0.001"
-                            aria-label="Số lượng"
-                            placeholder="SL"
-                            value={entry.soluong}
-                            disabled={editDisabled}
-                            onChange={(event) => {
-                                setQtyManual(true);
-                                updateEntry({ soluong: event.target.value });
-                            }}
-                            onKeyDown={handleFieldKeyDown}
-                        />
+                        <label className="rx-entry-field">
+                            <span className="rx-compact-label">Số ngày</span>
+                            <input
+                                className="his-input"
+                                type="number"
+                                min="1"
+                                aria-label="Số ngày"
+                                placeholder="Ngày"
+                                value={entry.songay}
+                                disabled={editDisabled}
+                                onChange={(event) => updateEntry({ songay: event.target.value })}
+                                onKeyDown={handleFieldKeyDown}
+                            />
+                        </label>
+                        <label className="rx-entry-field">
+                            <span className="rx-compact-label">Liều sáng</span>
+                            <input
+                                className="his-input"
+                                type="number"
+                                min="0"
+                                step="0.001"
+                                aria-label="Liều sáng"
+                                placeholder="Sáng"
+                                value={entry.lieusang}
+                                disabled={editDisabled}
+                                onChange={(event) => updateEntry({ lieusang: event.target.value })}
+                                onKeyDown={handleFieldKeyDown}
+                            />
+                        </label>
+                        <label className="rx-entry-field">
+                            <span className="rx-compact-label">Liều trưa</span>
+                            <input
+                                className="his-input"
+                                type="number"
+                                min="0"
+                                step="0.001"
+                                aria-label="Liều trưa"
+                                placeholder="Trưa"
+                                value={entry.lieutrua}
+                                disabled={editDisabled}
+                                onChange={(event) => updateEntry({ lieutrua: event.target.value })}
+                                onKeyDown={handleFieldKeyDown}
+                            />
+                        </label>
+                        <label className="rx-entry-field">
+                            <span className="rx-compact-label">Liều chiều</span>
+                            <input
+                                className="his-input"
+                                type="number"
+                                min="0"
+                                step="0.001"
+                                aria-label="Liều chiều"
+                                placeholder="Chiều"
+                                value={entry.lieuchieu}
+                                disabled={editDisabled}
+                                onChange={(event) => updateEntry({ lieuchieu: event.target.value })}
+                                onKeyDown={handleFieldKeyDown}
+                            />
+                        </label>
+                        <label className="rx-entry-field">
+                            <span className="rx-compact-label">Liều tối</span>
+                            <input
+                                className="his-input"
+                                type="number"
+                                min="0"
+                                step="0.001"
+                                aria-label="Liều tối"
+                                placeholder="Tối"
+                                value={entry.lieutoi}
+                                disabled={editDisabled}
+                                onChange={(event) => updateEntry({ lieutoi: event.target.value })}
+                                onKeyDown={handleFieldKeyDown}
+                            />
+                        </label>
+                        <label className="rx-entry-field">
+                            <span className="rx-compact-label">Số lượng</span>
+                            <input
+                                className="his-input"
+                                type="number"
+                                min="0.001"
+                                step="0.001"
+                                aria-label="Số lượng"
+                                placeholder="SL"
+                                value={entry.soluong}
+                                disabled={editDisabled}
+                                onChange={(event) => {
+                                    setQtyManual(true);
+                                    updateEntry({ soluong: event.target.value });
+                                }}
+                                onKeyDown={handleFieldKeyDown}
+                            />
+                        </label>
 
                         <div className="rx-usage-group">
-                            <input
-                                className="his-input"
-                                type="text"
-                                aria-label="Liều dùng"
-                                placeholder="Liều dùng"
-                                value={entry.lieudung}
-                                disabled={editDisabled}
-                                onChange={(event) => updateEntry({ lieudung: event.target.value })}
-                                onKeyDown={handleFieldKeyDown}
-                            />
-                            <input
-                                className="his-input"
-                                type="text"
-                                aria-label="Cách dùng"
-                                placeholder="Cách dùng"
-                                value={entry.cachdung}
-                                disabled={editDisabled}
-                                onChange={(event) => updateEntry({ cachdung: event.target.value })}
-                                onKeyDown={handleFieldKeyDown}
-                            />
-                            <input
-                                className="his-input"
-                                type="text"
-                                aria-label="Ghi chú"
-                                placeholder="Ghi chú"
-                                value={entry.ghichu}
-                                disabled={editDisabled}
-                                onChange={(event) => updateEntry({ ghichu: event.target.value })}
-                                onKeyDown={handleFieldKeyDown}
-                            />
+                            <label className="rx-entry-field">
+                                <span className="rx-compact-label">Liều dùng</span>
+                                <input
+                                    className="his-input"
+                                    type="text"
+                                    aria-label="Liều dùng"
+                                    placeholder="Liều dùng"
+                                    value={entry.lieudung}
+                                    disabled={editDisabled}
+                                    onChange={(event) => updateEntry({ lieudung: event.target.value })}
+                                    onKeyDown={handleFieldKeyDown}
+                                />
+                            </label>
+                            <label className="rx-entry-field">
+                                <span className="rx-compact-label">Cách dùng</span>
+                                <input
+                                    className="his-input"
+                                    type="text"
+                                    aria-label="Cách dùng"
+                                    placeholder="Cách dùng"
+                                    value={entry.cachdung}
+                                    disabled={editDisabled}
+                                    onChange={(event) => updateEntry({ cachdung: event.target.value })}
+                                    onKeyDown={handleFieldKeyDown}
+                                />
+                            </label>
+                            <label className="rx-entry-field">
+                                <span className="rx-compact-label">Ghi chú</span>
+                                <input
+                                    className="his-input"
+                                    type="text"
+                                    aria-label="Ghi chú"
+                                    placeholder="Ghi chú"
+                                    value={entry.ghichu}
+                                    disabled={editDisabled}
+                                    onChange={(event) => updateEntry({ ghichu: event.target.value })}
+                                    onKeyDown={handleFieldKeyDown}
+                                />
+                            </label>
                         </div>
 
                         <button
@@ -530,7 +561,7 @@ export function PrescriptionOrders({ data, editable, save, reload, notify, editi
                     {entryHint && <p className="rx-entry-hint" role="alert">{entryHint}</p>}
                 </div>
 
-                <div className="his-table-scroll">
+                <div className="his-table-scroll" role="region" aria-label="Bảng thuốc đã kê" tabIndex={0}>
                     <table className="his-table" style={{"minWidth": "1680px"}}>
                         <PrescriptionTableHeader />
                         <tbody>
@@ -559,7 +590,7 @@ export function PrescriptionOrders({ data, editable, save, reload, notify, editi
 
                 <div className="kb-field">
                     <label className="kb-field__label">Lời dặn bác sỹ</label>
-                    <div className="kb-field__control">
+                    <div className="kb-field__control rx-notes-control">
                         <select className="his-select" style={{"maxWidth": "220px"}} value="" disabled={editDisabled} onChange={(event) => setNotes(event.target.value)}>
                             <option value="">Chọn lời dặn</option>
                             <option>Uống thuốc đúng giờ, tái khám khi hết thuốc</option>

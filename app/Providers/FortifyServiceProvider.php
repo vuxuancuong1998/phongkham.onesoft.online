@@ -4,10 +4,12 @@ namespace App\Providers;
 
 use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
+use App\Models\User;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
@@ -50,6 +52,45 @@ class FortifyServiceProvider extends ServiceProvider
     {
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
         Fortify::createUsersUsing(CreateNewUser::class);
+        Fortify::authenticateUsing($this->authenticate(...));
+    }
+
+    private function authenticate(Request $request): ?User
+    {
+        $identifier = self::normalizeIdentifier($request->input(Fortify::username()));
+        $provider = Auth::guard(config('fortify.guard'))->getProvider();
+
+        if (preg_match('/^0[1-9][0-9]{8,9}$/D', $identifier)) {
+            $accounts = User::query()
+                ->whereIn('so_dien_thoai', [$identifier, '+84'.substr($identifier, 1)])
+                ->limit(2)->get();
+            $user = $accounts->count() === 1 ? $accounts->first() : null;
+        } else {
+            $user = $provider->retrieveByCredentials([Fortify::username() => $identifier]);
+        }
+
+        $credentials = ['password' => $request->input('password')];
+        if (! $user instanceof User || ! $provider->validateCredentials($user, $credentials)) {
+            return null;
+        }
+
+        if (config('hashing.rehash_on_login', true)) {
+            $provider->rehashPasswordIfRequired($user, $credentials);
+        }
+
+        return $user;
+    }
+
+    private static function normalizeIdentifier(mixed $value): string
+    {
+        $identifier = is_string($value) ? Str::lower(trim($value)) : '';
+        if (str_contains($identifier, '@')) {
+            return $identifier;
+        }
+
+        $phone = str_replace([' ', '.', '-'], '', $identifier);
+
+        return str_starts_with($phone, '+84') ? '0'.substr($phone, 3) : $phone;
     }
 
     /**
@@ -95,7 +136,8 @@ class FortifyServiceProvider extends ServiceProvider
         });
 
         RateLimiter::for('login', function (Request $request) {
-            $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())).'|'.$request->ip());
+            $identifier = self::normalizeIdentifier($request->input(Fortify::username()));
+            $throttleKey = Str::transliterate($identifier.'|'.$request->ip());
 
             return Limit::perMinute(5)->by($throttleKey);
         });

@@ -1,4 +1,4 @@
-# Laravel, React và MySQL trong OS.HIS
+# Laravel, React và MySQL trong CareOne
 
 Dự án dùng Laravel React Starter Kit chính thức. Laravel xử lý route, xác thực và dữ liệu. Inertia chuyển tên trang cùng dữ liệu từ Laravel sang React. React dùng TypeScript, và Vite biên dịch JavaScript cùng CSS.
 
@@ -28,7 +28,7 @@ Môi trường dùng Laravel **13.49.0**, React **19.3.1** và PHP **8.5.12** c�
    npm.cmd run dev
    ```
 
-4. Mở [trang đăng nhập OS.HIS](http://127.0.0.1:8010/login). Tài khoản thử nghiệm trên máy này nằm trong `.local/his-login.txt`. Nếu đã chạy `npm.cmd run build`, Laravel có thể phục vụ giao diện đã biên dịch mà không cần tiến trình Vite.
+4. Mở [trang đăng nhập CareOne](http://127.0.0.1:8010/login). Tài khoản thử nghiệm trên máy này nằm trong `.local/his-login.txt`. Nếu đã chạy `npm.cmd run build`, Laravel có thể phục vụ giao diện đã biên dịch mà không cần tiến trình Vite.
 
 Khi chuyển source sang máy khác, cài PHP tương thích với `composer.lock` và bật `pdo_mysql`, cài Composer, Node.js và MySQL. Tạo cơ sở dữ liệu và tài khoản cho ứng dụng, sao chép `.env.example` thành `.env` rồi điền thông tin kết nối. Chạy `composer install`, `npm ci`, `php artisan key:generate`, `php artisan migrate` và `npm run build`. Giữ `.env` ngoài kho Git.
 

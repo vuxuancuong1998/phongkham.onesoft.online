@@ -28,7 +28,7 @@ export function Overview() {
         <div className="his-overview">
             <section className="his-overview-hero" aria-labelledby="his-overview-title">
                 <div className="his-overview-intro">
-                    <p className="his-overview-version">OS.HIS <span>·</span> Phiên bản nội bộ</p>
+                    <p className="his-overview-version">CareOne <span>·</span> Phiên bản 1.0.0</p>
                     <h1 id="his-overview-title">Phần mềm quản lý<br />phòng khám</h1>
                     <p className="his-overview-lead">Quản lý quy trình khám ngoại trú, từ hồ sơ bệnh nhân và chỉ định đến kê đơn, kho thuốc và thanh toán.</p>
                     <div className="his-overview-actions">
