@@ -7,7 +7,7 @@ import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { send } from '@/routes/verification';
+import { notice, send } from '@/routes/verification';
 import type { Auth } from '@/types';
 
 export default function Profile({ mustVerifyEmail, status }: {
@@ -55,11 +55,17 @@ export default function Profile({ mustVerifyEmail, status }: {
                                         <p>{verified ? 'Email đã xác minh' : 'Email chưa được xác minh'}</p>
                                         {!verified && (
                                             <Link href={send()} as="button" className="his-settings-text-button">
-                                                Gửi lại email xác minh
+                                                Gửi mã xác minh
                                             </Link>
                                         )}
-                                        {status === 'verification-link-sent' && !verified && (
-                                            <p role="status">Đã gửi lại liên kết xác minh. Vui lòng kiểm tra hộp thư.</p>
+                                        {!verified && (
+                                            <Link href={notice()} className="his-settings-text-button ml-3">Nhập mã</Link>
+                                        )}
+                                        {status === 'verification-code-failed' && !verified && (
+                                            <p role="alert">Gửi mã chưa thành công. Vui lòng thử lại sau.</p>
+                                        )}
+                                        {status === 'verification-code-sent' && !verified && (
+                                            <p role="status">Đã gửi mã.</p>
                                         )}
                                     </div>
                                 </div>

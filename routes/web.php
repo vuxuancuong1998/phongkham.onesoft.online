@@ -5,6 +5,7 @@ use App\Http\Controllers\ChiDinhKhamBenhController;
 use App\Http\Controllers\DanhMucDichVuController;
 use App\Http\Controllers\DonBanHangController;
 use App\Http\Controllers\DuocController;
+use App\Http\Controllers\EmailVerificationController;
 use App\Http\Controllers\KhamBenhController;
 use App\Http\Controllers\KhoDuocController;
 use App\Http\Controllers\NationalPrescriptionController;
@@ -16,6 +17,17 @@ use Inertia\Inertia;
 
 Route::inertia('/', 'welcome')->name('home');
 Route::inertia('/dieu-khoan-su-dung', 'welcome', ['terms' => true])->name('clinic.terms');
+Route::inertia('/chinh-sach-bao-mat', 'welcome', ['policy' => 'privacy'])->name('clinic.privacy');
+Route::inertia('/chinh-sach-thanh-toan', 'welcome', ['policy' => 'payment'])->name('clinic.payment');
+Route::inertia('/chinh-sach-bao-hanh-bao-tri', 'welcome', ['policy' => 'maintenance'])->name('clinic.maintenance');
+Route::inertia('/chinh-sach-giai-quyet-khieu-nai', 'welcome', ['policy' => 'complaints'])->name('clinic.complaints');
+Route::inertia('/chinh-sach-gia-va-dich-vu', 'welcome', ['policy' => 'service'])->name('clinic.service');
+
+Route::middleware('auth')->controller(EmailVerificationController::class)->group(function () {
+    Route::get('email/verify', 'notice')->name('verification.notice');
+    Route::post('email/verify', 'verify')->name('verification.verify');
+    Route::post('email/verification-notification', 'send')->middleware('throttle:3,5')->name('verification.send');
+});
 
 Route::get('dashboard', function (Request $request) {
     return $request->user()->can('access-his')

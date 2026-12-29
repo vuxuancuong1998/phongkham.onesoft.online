@@ -5,10 +5,8 @@ namespace App\Providers;
 use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
 use App\Models\User;
-use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
-use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
@@ -37,12 +35,6 @@ class FortifyServiceProvider extends ServiceProvider
         $this->configureViews();
         $this->configureRateLimiting();
 
-        VerifyEmail::toMailUsing(fn ($user, string $url) => (new MailMessage)
-            ->subject('Xác minh email tài khoản phòng khám')
-            ->greeting('Xin chào '.$user->name.',')
-            ->line('Hãy xác minh địa chỉ email để hoàn tất đăng ký tài khoản.')
-            ->action('Xác minh email', $url)
-            ->line('Nếu bạn không tạo tài khoản này, bạn có thể bỏ qua email.'));
     }
 
     /**
@@ -113,9 +105,6 @@ class FortifyServiceProvider extends ServiceProvider
             'status' => $request->session()->get('status'),
         ]));
 
-        Fortify::verifyEmailView(fn (Request $request) => Inertia::render('auth/verify-email', [
-            'status' => $request->session()->get('status'),
-        ]));
 
         Fortify::registerView(fn () => Inertia::render('auth/register', [
             'passwordRules' => Password::defaults()->toPasswordRulesString(),

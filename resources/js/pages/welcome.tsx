@@ -1,5 +1,6 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { ArrowRight, ClipboardList, HeartPulse, Pill, Stethoscope } from 'lucide-react';
+import { clinicPolicies, type ClinicPolicy } from '@/lib/clinic-policies';
 import { dashboard, home, login, logout, register } from '@/routes';
 import { edit as profile } from '@/routes/profile';
 import type { User } from '@/types/auth';
@@ -11,7 +12,8 @@ const services = [
     { icon: Pill, title: 'Tư vấn dùng thuốc', body: 'Nhận hướng dẫn về cách dùng thuốc và thời điểm tái khám theo chỉ định của bác sĩ.' },
 ];
 
-export default function Welcome({ terms = false }: { terms?: boolean }) {
+export default function Welcome({ terms = false, policy }: { terms?: boolean; policy?: ClinicPolicy }) {
+    const activePolicy = policy ? clinicPolicies[policy] : terms ? clinicPolicies.terms : undefined;
     const { auth } = usePage<{ auth: { user: User | null } }>().props;
     const user = auth.user;
     const staff = Number(user?.csytid) > 0;
@@ -19,7 +21,7 @@ export default function Welcome({ terms = false }: { terms?: boolean }) {
 
     return (
         <div className="clinic-site">
-            <Head title={terms ? 'Điều khoản sử dụng' : 'Phòng khám CareOne'} />
+            <Head title={activePolicy?.title ?? 'Phòng khám CareOne'} />
             <a className="clinic-skip" href="#noi-dung">Chuyển đến nội dung</a>
             <header className="clinic-header">
                 <div className="clinic-wrap clinic-header__inner">
@@ -27,7 +29,7 @@ export default function Welcome({ terms = false }: { terms?: boolean }) {
                         <span className="clinic-brand__icon"><HeartPulse aria-hidden="true" /></span>
                         <span>Phòng khám <strong>CareOne</strong></span>
                     </Link>
-                    {!terms && <nav className="clinic-nav" aria-label="Nội dung trang">
+                    {!activePolicy && <nav className="clinic-nav" aria-label="Nội dung trang">
                         <a href="#gioi-thieu">Giới thiệu</a>
                         <a href="#dich-vu">Dịch vụ</a>
                     </nav>}
@@ -48,18 +50,15 @@ export default function Welcome({ terms = false }: { terms?: boolean }) {
                     </div>
                 </div>
             </header>
-            {terms ? (
+            {activePolicy ? (
                 <main id="noi-dung" className="clinic-wrap clinic-terms">
-                    <h1>Điều khoản sử dụng</h1>
-                    <p>Điều khoản này áp dụng khi bạn tạo và sử dụng tài khoản trên trang Phòng khám CareOne.</p>
-                    <h2>Tài khoản</h2>
-                    <p>Hãy cung cấp thông tin chính xác, bảo mật mật khẩu và dùng email mà bạn có quyền truy cập để xác minh tài khoản.</p>
-                    <h2>Thông tin đăng ký</h2>
-                    <p>Hệ thống lưu họ tên, số điện thoại, tên và địa chỉ phòng khám để tạo tài khoản và hồ sơ cơ sở y tế. Email được dùng để xác minh tài khoản và hỗ trợ khôi phục mật khẩu. Hệ thống ghi nhận thời điểm bạn đồng ý với các điều khoản này.</p>
-                    <h2>Sử dụng trang</h2>
-                    <p>Mỗi phòng khám đăng ký được cấp mã cơ sở riêng. Sau khi xác minh email, bạn có thể đăng nhập và sử dụng dữ liệu thuộc cơ sở của mình.</p>
-                    <h2>Thông tin dịch vụ</h2>
-                    <p>Nội dung trên trang giúp bạn tìm hiểu quy trình khám. Việc thăm khám và điều trị được trao đổi trực tiếp với bác sĩ.</p>
+                    <h1>{activePolicy.title}</h1>
+                    {activePolicy.sections.map(([heading, body]) => (
+                        <section key={heading}>
+                            <h2>{heading}</h2>
+                            <p>{body}</p>
+                        </section>
+                    ))}
                 </main>
             ) : (
                 <main id="noi-dung">
@@ -102,7 +101,11 @@ export default function Welcome({ terms = false }: { terms?: boolean }) {
             <footer className="clinic-footer">
                 <div className="clinic-wrap clinic-footer__inner">
                     <span>Phòng khám CareOne</span>
-                    <Link href="/dieu-khoan-su-dung">Điều khoản sử dụng</Link>
+                    <nav className="clinic-footer__policies" aria-label="Chính sách và điều khoản">
+                        {Object.values(clinicPolicies).map(({ path, title }) => (
+                            <Link key={path} href={path} aria-current={activePolicy?.path === path ? 'page' : undefined}>{title}</Link>
+                        ))}
+                    </nav>
                 </div>
             </footer>
         </div>

@@ -81,7 +81,7 @@ export default function Register({ passwordRules }: { passwordRules: string }) {
                     <Input id="email" name="email" type="email" required maxLength={255} autoComplete="email" placeholder="VD: ten@example.com"
                         value={form.data.email} onChange={(event) => form.setData('email', event.target.value)}
                         aria-invalid={!!form.errors.email} aria-describedby="email-hint email-error" />
-                    <p id="email-hint" className="text-sm text-muted-foreground">Liên kết xác minh sẽ được gửi đến địa chỉ này.</p>
+                    <p id="email-hint" className="text-sm text-muted-foreground">Mã xác minh 6 chữ số sẽ được gửi đến địa chỉ này.</p>
                     <InputError id="email-error" message={form.errors.email} />
                 </div>
                 <div className="grid gap-2">
@@ -114,6 +114,12 @@ export default function Register({ passwordRules }: { passwordRules: string }) {
                         </div>
                     </div>
                     <InputError id="terms-error" message={form.errors.terms} />
+                    <p className="text-sm text-muted-foreground">
+                        Xem cách CareOne xử lý thông tin đăng ký trong{' '}
+                        <a href="/chinh-sach-bao-mat" target="_blank" rel="noopener" className="font-medium text-[#0369a1] underline">
+                            Chính sách bảo mật<span className="sr-only"> (mở trong tab mới)</span>
+                        </a>.
+                    </p>
                 </div>
                 <Button type="submit" className="min-h-11 w-full bg-[#0369a1] text-white hover:bg-[#075985]" disabled={form.processing} data-test="register-user-button">
                     {form.processing && <Spinner />} {form.processing ? 'Đang đăng ký…' : 'Đăng ký'}

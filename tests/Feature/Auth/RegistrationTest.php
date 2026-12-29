@@ -3,7 +3,7 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\User;
-use Illuminate\Auth\Notifications\VerifyEmail;
+use App\Notifications\EmailVerificationCodeNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
@@ -66,9 +66,9 @@ class RegistrationTest extends TestCase
         $this->assertFalse($user->hasVerifiedEmail());
         $this->get(route('dashboard'))->assertRedirect(route('verification.notice'));
 
-        Notification::assertSentTo($user, VerifyEmail::class);
-        $notification = Notification::sent($user, VerifyEmail::class)->first();
-        $this->get($notification->toMail($user)->actionUrl)->assertRedirect();
+        Notification::assertSentTo($user, EmailVerificationCodeNotification::class);
+        $notification = Notification::sent($user, EmailVerificationCodeNotification::class)->first();
+        $this->post(route('verification.verify'), ['code' => $notification->code])->assertRedirect();
         $this->assertTrue($user->fresh()->hasVerifiedEmail());
         $this->get(route('dashboard'))->assertOk();
         $this->getJson(route('his.billing.show', $otherVisit))->assertNotFound();

@@ -3,126 +3,91 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\User;
+use App\Notifications\EmailVerificationCodeNotification;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\URL;
-use Laravel\Fortify\Features;
+use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 class EmailVerificationTest extends TestCase
 {
     use RefreshDatabase;
 
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        $this->skipUnlessFortifyHas(Features::emailVerification());
-    }
-
-    public function test_email_verification_screen_can_be_rendered()
+    public function test_unverified_users_are_directed_to_the_code_form(): void
     {
         $user = User::factory()->unverified()->create();
 
-        $response = $this->actingAs($user)->get(route('verification.notice'));
-
-        $response->assertOk();
+        $this->actingAs($user)->get(route('appearance.edit'))->assertRedirect(route('verification.notice'));
+        $this->get(route('verification.notice'))->assertOk();
     }
 
-    public function test_unverified_users_are_redirected_to_the_email_verification_prompt(): void
+    public function test_the_correct_code_verifies_the_email_and_opens_the_dashboard(): void
     {
-        $user = User::factory()->unverified()->create();
+        Notification::fake();
+        Event::fake([Verified::class]);
+        $user = User::factory()->unverified()->create(['csytid' => 1]);
+        $code = $this->issueCode($user);
 
-        $response = $this->actingAs($user)->get(route('appearance.edit'));
+        $this->post(route('verification.verify'), ['code' => $code])
+            ->assertRedirect(route('dashboard', absolute: false));
 
-        $response->assertRedirect(route('verification.notice'));
-    }
-
-    public function test_email_can_be_verified()
-    {
-        $user = User::factory()->unverified()->create();
-
-        Event::fake();
-
-        $verificationUrl = URL::temporarySignedRoute(
-            'verification.verify',
-            now()->addMinutes(60),
-            ['id' => $user->id, 'hash' => sha1($user->email)],
-        );
-
-        $response = $this->actingAs($user)->get($verificationUrl);
-
-        Event::assertDispatched(Verified::class);
-
+        $this->assertAuthenticatedAs($user);
         $this->assertTrue($user->fresh()->hasVerifiedEmail());
-        $response->assertRedirect(route('dashboard', absolute: false).'?verified=1');
+        $this->get(route('dashboard'))->assertOk();
+        $this->post(route('verification.verify'), ['code' => $code])->assertRedirect();
+        Event::assertDispatchedTimes(Verified::class, 1);
     }
 
-    public function test_email_is_not_verified_with_invalid_hash()
+    public function test_five_incorrect_codes_invalidate_the_challenge(): void
     {
+        Notification::fake();
         $user = User::factory()->unverified()->create();
+        $code = $this->issueCode($user);
+        $wrongCode = $code === '123456' ? '654321' : '123456';
 
-        Event::fake();
+        for ($attempt = 0; $attempt < 5; $attempt++) {
+            $this->post(route('verification.verify'), ['code' => $wrongCode])->assertSessionHasErrors('code');
+        }
 
-        $verificationUrl = URL::temporarySignedRoute(
-            'verification.verify',
-            now()->addMinutes(60),
-            ['id' => $user->id, 'hash' => sha1('wrong-email')],
-        );
-
-        $this->actingAs($user)->get($verificationUrl);
-
-        Event::assertNotDispatched(Verified::class);
+        $this->post(route('verification.verify'), ['code' => $code])->assertSessionHasErrors('code');
         $this->assertFalse($user->fresh()->hasVerifiedEmail());
     }
 
-    public function test_email_is_not_verified_with_invalid_user_id(): void
+    public function test_expired_codes_cannot_verify_an_email(): void
     {
+        Notification::fake();
         $user = User::factory()->unverified()->create();
+        $code = $this->issueCode($user);
 
-        Event::fake();
-
-        $verificationUrl = URL::temporarySignedRoute(
-            'verification.verify',
-            now()->addMinutes(60),
-            ['id' => 123, 'hash' => sha1($user->email)],
-        );
-
-        $this->actingAs($user)->get($verificationUrl);
-
-        Event::assertNotDispatched(Verified::class);
+        $this->travel(6)->minutes();
+        $this->post(route('verification.verify'), ['code' => $code])->assertSessionHasErrors('code');
         $this->assertFalse($user->fresh()->hasVerifiedEmail());
     }
 
-    public function test_verified_user_is_redirected_to_dashboard_from_verification_prompt(): void
+    public function test_a_code_for_one_account_cannot_verify_another_account(): void
     {
-        $user = User::factory()->create();
+        Notification::fake();
+        $code = $this->issueCode(User::factory()->unverified()->create());
+        $other = User::factory()->unverified()->create();
 
-        Event::fake();
-
-        $response = $this->actingAs($user)->get(route('verification.notice'));
-
-        Event::assertNotDispatched(Verified::class);
-        $response->assertRedirect(route('dashboard', absolute: false));
+        $this->actingAs($other)->post(route('verification.verify'), ['code' => $code])
+            ->assertSessionHasErrors('code');
+        $this->assertFalse($other->fresh()->hasVerifiedEmail());
     }
 
-    public function test_already_verified_user_visiting_verification_link_is_redirected_without_firing_event_again(): void
+    public function test_verified_users_are_redirected_from_the_code_form(): void
     {
         $user = User::factory()->create();
 
-        Event::fake();
+        $this->actingAs($user)->get(route('verification.notice'))
+            ->assertRedirect(route('dashboard', absolute: false));
+    }
 
-        $verificationUrl = URL::temporarySignedRoute(
-            'verification.verify',
-            now()->addMinutes(60),
-            ['id' => $user->id, 'hash' => sha1($user->email)],
-        );
+    private function issueCode(User $user): string
+    {
+        $this->actingAs($user)->post(route('verification.send'))->assertRedirect();
 
-        $this->actingAs($user)->get($verificationUrl)
-            ->assertRedirect(route('dashboard', absolute: false).'?verified=1');
-
-        Event::assertNotDispatched(Verified::class);
-        $this->assertTrue($user->fresh()->hasVerifiedEmail());
+        return Notification::sent($user, EmailVerificationCodeNotification::class)->last()->code;
     }
 }
