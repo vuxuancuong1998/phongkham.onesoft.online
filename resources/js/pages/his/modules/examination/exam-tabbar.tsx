@@ -3,8 +3,9 @@ import type { ReactNode } from 'react';
 const tabs = [
     ['danh-sach-benh-nhan', 'Danh sách bệnh nhân'],
     ['kham-lamsan', 'Khám lâm sàng'],
+     ['chidinh-thuoc-vt', 'Chỉ định thuốc, vật tư'],
     ['chidinh-dv', 'Chỉ định dịch vụ'],
-    ['chidinh-thuoc-vt', 'Chỉ định thuốc, vật tư'],
+   
     ['ket-qua', 'Kết quả khám tổng hợp'],
 ] as const;
 

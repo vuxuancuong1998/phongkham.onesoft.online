@@ -26,7 +26,7 @@ class NationalPrescriptionRepository
     public function lines(int $facility, int $order): Builder
     {
         return DB::table('chitiet_chidinh_thuoc as l')
-            ->join('DMC_DUC_DUOC as d', 'd.id', '=', 'l.thuoc_id')
-            ->where('d.csytid', $facility)->where('l.phieu_id', $order)->orderBy('l.id');
+            ->leftJoin('DMC_DUC_DUOC as d', fn ($join) => $join->on('d.id', '=', 'l.thuoc_id')->where('d.csytid', $facility))
+            ->where('l.phieu_id', $order)->orderBy('l.id');
     }
 }

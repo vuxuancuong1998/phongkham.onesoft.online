@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Config;
 use App\Models\Duoc;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -12,6 +13,45 @@ use Tests\TestCase;
 class ChiDinhKhamBenhTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_manual_prescription_uses_facility_setting_and_calculates_saved_prices(): void
+    {
+        $facility = DB::table('CSYT')->insertGetId(['tencsyt' => 'Phòng khám minh họa']);
+        $doctor = User::factory()->create(['csytid' => $facility]);
+        $exam = $this->actingAs($doctor)->postJson(route('his.exam.start'), [
+            'requestKey' => (string) Str::uuid(), 'name' => 'Bệnh nhân minh họa',
+            'birthDate' => '1990-01-01', 'gender' => 'Nam',
+        ])->assertOk()->json('exam.id');
+        $storeUrl = route('his.exam.orders.store', ['exam' => $exam, 'type' => 'thuoc']);
+        $payload = [
+            'requestKey' => (string) Str::uuid(),
+            'rows' => [
+                ['thuoc_id' => null, 'tenthuoc' => 'Thuốc minh họa A', 'dongia' => '1000.25', 'soluong' => '1.5',
+                    'duongdung' => 'Uống', 'songay' => 1, 'cachdung' => 'Theo đơn đã kê'],
+                ['tenthuoc' => 'Thuốc minh họa B', 'dongia' => '2000', 'soluong' => '2',
+                    'duongdung' => 'Uống', 'songay' => 2, 'cachdung' => 'Theo đơn đã kê'],
+            ],
+        ];
+        $this->postJson($storeUrl, $payload)->assertUnprocessable()->assertJsonValidationErrors('rows.0.thuoc_id');
+        Config::initializeManualPrescription($facility);
+        Config::where('csytid', $facility)->where('ma_cau_hinh', Config::MANUAL_PRESCRIPTION)->update(['gia_tri' => '1']);
+
+        $order = $this->postJson($storeUrl, $payload)->assertOk()->json('id');
+        $this->assertDatabaseHas('chitiet_chidinh_thuoc', [
+            'phieu_id' => $order, 'thuoc_id' => null, 'tenthuoc' => 'Thuốc minh họa A', 'dongia' => 1000.25, 'thanhtien' => 1500.38,
+        ]);
+        $this->getJson(route('his.exam.orders.show', $exam))->assertOk()
+            ->assertJsonPath('manualPrescription', true)->assertJsonCount(0, 'drugCatalog')
+            ->assertJsonPath('costs.drugs', '5500.38');
+
+        $payload['rows'][0]['dongia'] = '2000';
+        $this->patchJson(route('his.exam.orders.update', ['exam' => $exam, 'type' => 'thuoc', 'order' => $order]), [
+            'rows' => $payload['rows'],
+        ])->assertOk();
+        $this->getJson(route('his.exam.orders.show', $exam))->assertOk()->assertJsonPath('costs.drugs', '7000.00');
+        $this->get(route('his.exam.orders.print', ['exam' => $exam, 'type' => 'thuoc', 'order' => $order]))
+            ->assertOk()->assertSee('Thuốc minh họa A');
+    }
 
     public function test_orders_use_saved_clinical_context_and_catalog_prices_without_issuing_stock(): void
     {

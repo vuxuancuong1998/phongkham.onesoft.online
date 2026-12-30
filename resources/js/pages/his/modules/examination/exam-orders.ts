@@ -9,7 +9,8 @@ export type ServiceDraft = {
     dichvu_id: number; soluong: string; ghichu: string; loaimau: string; phongthuchien: string; vitri_pttt: string;
 };
 export type DrugDraft = {
-    thuoc_id: number; duongdung: string; songay: string; lieusang: string; lieutrua: string; lieuchieu: string;
+    thuoc_id: number | null; tenthuoc?: string; donvi?: string; dongia?: string;
+    duongdung: string; songay: string; lieusang: string; lieutrua: string; lieuchieu: string;
     lieutoi: string; soluong: string; lieudung: string; cachdung: string; ghichu: string;
 };
 type OrderBase = {
@@ -20,12 +21,13 @@ export type ServiceOrder = OrderBase & {
     type: 'dich_vu'; rows: (ServiceDraft & { id: number; madichvu: string; tendichvu: string; dongia: string; thanhtien: string })[];
 };
 export type DrugOrder = OrderBase & {
-    type: 'thuoc'; rows: (DrugDraft & { id: number; mathuoc: string; tenthuoc: string; donvi: string; dongia: string | null; thanhtien: string | null })[];
+    type: 'thuoc'; rows: (Omit<DrugDraft, 'dongia'> & { id: number; mathuoc: string; tenthuoc: string; donvi: string; dongia: string | null; thanhtien: string | null })[];
 };
 export type OrderContext = {
     exam: ExamVisit; doctor: string | null; fields: ClinicalFields; primary: IcdEntry | null; secondary: IcdEntry[];
     orders: (ServiceOrder | DrugOrder)[]; serviceCatalog: ServiceCatalogRow[]; drugCatalog: DrugCatalogRow[];
     remainingDrugs: { id: number; code: string; name: string; orderCode: string; issuedDate: string; daysLeft: number }[];
+    manualPrescription: boolean;
     templates: ({ id: number; name: string } & ({ type: 'dich_vu'; rows: ServiceDraft[] } | { type: 'thuoc'; rows: DrugDraft[] }))[];
     total: string | null;
     totalIncomplete: boolean;

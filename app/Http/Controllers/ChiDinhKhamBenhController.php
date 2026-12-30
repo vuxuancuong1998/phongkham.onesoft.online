@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Config;
 use App\Models\KhamBenh;
 use App\Models\NationalPrescriptionSync;
 use App\Models\PhieuThanhToan;
@@ -55,7 +56,8 @@ class ChiDinhKhamBenhController extends Controller
             ->where('dv.csytid', $facility)->where('dv.trangthai', true)
             ->where('nhom.manhom', '<>', DanhMucCongKham::MA_NHOM)->orderBy('dv.tendichvu')
             ->get(['dv.id', 'dv.madichvu', 'dv.tendichvu', 'dv.donvitinh', 'dv.gia', 'nhom.tennhom']);
-        $drugCatalog = DB::table('DMC_DUC_DUOC')->where('csytid', $facility)->where('trangthai', true)->orderBy('tenthuoc')
+        $manualPrescription = Config::usesManualPrescription($facility);
+        $drugCatalog = $manualPrescription ? [] : DB::table('DMC_DUC_DUOC')->where('csytid', $facility)->where('trangthai', true)->orderBy('tenthuoc')
             ->get(['id', 'mathuoc', 'tenthuoc', 'donvi', 'duongdung', 'cachdung', 'gia_ban']);
         $templates = DB::table('mau_chidinh')->where('csytid', $facility)->orderBy('tenmau')->get()
             ->map(fn ($row) => ['id' => $row->id, 'type' => $row->loaiphieu, 'name' => $row->tenmau, 'rows' => json_decode($row->noidung, true)]);
@@ -66,6 +68,7 @@ class ChiDinhKhamBenhController extends Controller
             'orders' => $orders,
             'serviceCatalog' => $serviceCatalog,
             'drugCatalog' => $drugCatalog,
+            'manualPrescription' => $manualPrescription,
             'remainingDrugs' => $this->remainingDrugs($exam),
             'templates' => $templates,
             'total' => (string) $total->toScale(2),
@@ -276,8 +279,11 @@ class ChiDinhKhamBenhController extends Controller
             'rows.*.phongthuchien' => ['nullable', 'string', 'max:150'],
             'rows.*.vitri_pttt' => ['nullable', 'string', 'max:150'],
         ] : [
-            'rows.*' => ['array:thuoc_id,duongdung,songay,lieusang,lieutrua,lieuchieu,lieutoi,soluong,lieudung,cachdung,ghichu'],
-            'rows.*.thuoc_id' => ['required', 'integer', 'min:1'],
+            'rows.*' => ['array:thuoc_id,tenthuoc,donvi,dongia,duongdung,songay,lieusang,lieutrua,lieuchieu,lieutoi,soluong,lieudung,cachdung,ghichu'],
+            'rows.*.thuoc_id' => ['nullable', 'integer', 'min:1'],
+            'rows.*.tenthuoc' => ['required_without:rows.*.thuoc_id', 'nullable', 'string', 'max:255'],
+            'rows.*.donvi' => ['nullable', 'string', 'max:50'],
+            'rows.*.dongia' => ['required_without:rows.*.thuoc_id', 'nullable', 'numeric', 'decimal:0,2', 'between:0,9999999999999.99'],
             'rows.*.duongdung' => ['required', 'string', 'max:100'],
             'rows.*.songay' => ['required', 'integer', 'between:1,65535'],
             'rows.*.soluong' => ['required', 'numeric', 'decimal:0,3', 'between:0.001,999999999.999'],
@@ -292,29 +298,40 @@ class ChiDinhKhamBenhController extends Controller
     {
         $isService = $type === 'dich_vu';
         $idField = $isService ? 'dichvu_id' : 'thuoc_id';
-        $catalog = DB::table($isService ? 'DMC_DICHVU' : 'DMC_DUC_DUOC')->where('csytid', $facility)->where('trangthai', true)
+        $ids = array_filter(array_column($rows, $idField));
+        $manualAllowed = ! $isService && (isset($previous['']) || Config::usesManualPrescription($facility));
+        $catalog = $ids === [] ? collect() : DB::table($isService ? 'DMC_DICHVU' : 'DMC_DUC_DUOC')->where('csytid', $facility)->where('trangthai', true)
             ->when($isService, fn ($query) => $query->whereNotIn('nhom_id', DB::table('DMC_MANHOM')
                 ->where('csytid', $facility)->where('manhom', DanhMucCongKham::MA_NHOM)->select('id')))
-            ->whereIn('id', array_column($rows, $idField))->get()->keyBy('id');
+            ->whereIn('id', $ids)->get()->keyBy('id');
 
-        return array_map(function ($row, $index) use ($catalog, $idField, $isService, $previous) {
-            $item = $catalog->get($row[$idField]);
-            $saved = $previous[$row[$idField]] ?? null;
-            if (! $item && ! $saved) {
-                throw ValidationException::withMessages(["rows.$index.$idField" => 'Mục đã ngừng sử dụng hoặc không thuộc cơ sở y tế.']);
-            }
-            $price = $saved ? $saved->dongia : ($isService ? $item->gia : $item->gia_ban);
-            $amount = $price === null ? null : (string) BigDecimal::of((string) $price)
-                ->multipliedBy((string) $row['soluong'])->toScale(2, RoundingMode::HalfUp);
+        return array_map(function ($row, $index) use ($catalog, $idField, $isService, $previous, $manualAllowed) {
             $defaults = $isService
                 ? ['ghichu' => null, 'loaimau' => null, 'phongthuchien' => null, 'vitri_pttt' => null]
                 : ['lieusang' => null, 'lieutrua' => null, 'lieuchieu' => null, 'lieutoi' => null, 'lieudung' => null, 'ghichu' => null];
-            $source = $saved ?? $item;
-            $snapshot = $isService
-                ? ['madichvu' => $source->madichvu, 'tendichvu' => $source->tendichvu, 'donvitinh' => $source->donvitinh]
-                : ['mathuoc' => $source->mathuoc, 'tenthuoc' => $source->tenthuoc, 'donvi' => $source->donvi];
+            $id = $row[$idField] ?? null;
+            if ($id === null) {
+                if (! $manualAllowed) {
+                    throw ValidationException::withMessages(["rows.$index.thuoc_id" => 'Cơ sở chưa bật kê thuốc thủ công.']);
+                }
+                $price = (string) BigDecimal::of((string) $row['dongia'])->toScale(2);
+                $snapshot = ['thuoc_id' => null, 'mathuoc' => '', 'tenthuoc' => $row['tenthuoc'], 'donvi' => $row['donvi'] ?? ''];
+            } else {
+                $item = $catalog->get($id);
+                $saved = $previous[$id] ?? null;
+                if (! $item && ! $saved) {
+                    throw ValidationException::withMessages(["rows.$index.$idField" => 'Mục đã ngừng sử dụng hoặc không thuộc cơ sở y tế.']);
+                }
+                $price = $saved ? $saved->dongia : ($isService ? $item->gia : $item->gia_ban);
+                $source = $saved ?? $item;
+                $snapshot = $isService
+                    ? ['madichvu' => $source->madichvu, 'tendichvu' => $source->tendichvu, 'donvitinh' => $source->donvitinh]
+                    : ['mathuoc' => $source->mathuoc, 'tenthuoc' => $source->tenthuoc, 'donvi' => $source->donvi];
+            }
+            $amount = $price === null ? null : (string) BigDecimal::of((string) $price)
+                ->multipliedBy((string) $row['soluong'])->toScale(2, RoundingMode::HalfUp);
 
-            return $row + $defaults + $snapshot + ['dongia' => $price, 'thanhtien' => $amount];
+            return array_replace($row + $defaults, $snapshot, ['dongia' => $price, 'thanhtien' => $amount]);
         }, $rows, array_keys($rows));
     }
 }

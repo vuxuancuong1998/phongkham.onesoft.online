@@ -63,7 +63,8 @@ class CauHinhThamSoController extends Controller
                     'maCauHinh' => ['required', 'string', 'max:80', 'regex:/^[A-Z0-9_.-]+$/D', $unique],
                     'nhom' => ['required', Rule::in(self::GROUPS)],
                     'tenCauHinh' => ['required', 'string', 'max:255'],
-                    'giaTri' => ['nullable', 'string', 'max:4000'],
+                    'giaTri' => $request->input('maCauHinh') === Config::MANUAL_PRESCRIPTION
+                        ? ['required', 'string', Rule::in(['0', '1'])] : ['nullable', 'string', 'max:4000'],
                     'moTa' => ['nullable', 'string', 'max:4000'],
                     'khoaChinhSua' => ['required', 'boolean'],
                 ], [
@@ -72,6 +73,7 @@ class CauHinhThamSoController extends Controller
                     'maCauHinh.unique' => 'Mã cấu hình đã tồn tại tại cơ sở này.',
                     'tenCauHinh.required' => 'Vui lòng nhập tên cấu hình.',
                     'nhom.in' => 'Nhóm cấu hình không hợp lệ.',
+                    'giaTri.in' => 'Kê thuốc thủ công chỉ nhận giá trị 0 hoặc 1.',
                 ]);
 
                 $config->fill([

@@ -6,7 +6,7 @@ import { DiagnosisChips } from '../diagnosis-chips';
 import { diagnosisText, showAmount } from '../exam-orders';
 import type { DrugCatalogRow, DrugDraft, DrugOrder, OrderUi } from '../exam-orders';
 import { PrescriptionFollowUp } from './prescription-follow-up';
-import { fromSaved, PrescriptionRow, PrescriptionTableHeader } from './prescription-row';
+import { formatPrescriptionUsage, fromSaved, prescriptionLineAmount, PrescriptionRow, PrescriptionTableHeader, withPrescriptionUsage } from './prescription-row';
 
 const emptyDrug: DrugDraft = {
     thuoc_id: 0, duongdung: '', songay: '', lieusang: '', lieutrua: '', lieuchieu: '', lieutoi: '',
@@ -51,6 +51,7 @@ export function PrescriptionOrders({ data, editable, save, reload, notify, editi
     const [showRemainingDrugs, setShowRemainingDrugs] = useState(false);
     const [pending, setPending] = useState(false);
     const catalog = data?.drugCatalog ?? [];
+    const manualEntry = Boolean(data?.manualPrescription || editing?.rows.some((row) => row.thuoc_id === null));
     const templates = data?.templates.filter((template) => template.type === 'thuoc') ?? [];
     const orders = data?.orders.filter((order): order is DrugOrder => order.type === 'thuoc') ?? [];
     const viewed = orders.find(({ id }) => String(id) === oldOrder);
@@ -84,7 +85,7 @@ export function PrescriptionOrders({ data, editable, save, reload, notify, editi
             ...current,
             thuoc_id: drug.id,
             duongdung: drug.duongdung ?? current.duongdung ?? '',
-            cachdung: drug.cachdung ?? current.cachdung ?? '',
+            cachdung: formatPrescriptionUsage(current, drug.donvi) || drug.cachdung || current.cachdung,
         }));
         setDrugQuery(`${drug.mathuoc} — ${drug.tenthuoc}`);
         setDropdownOpen(false);
@@ -93,7 +94,7 @@ export function PrescriptionOrders({ data, editable, save, reload, notify, editi
 
     function updateEntry(patch: Partial<DrugDraft>) {
         setEntry((current) => {
-            const next = { ...current, ...patch };
+            const next = withPrescriptionUsage(current, patch, selectedDrug?.donvi);
             if (!qtyManual && ('songay' in patch || 'lieusang' in patch || 'lieutrua' in patch || 'lieuchieu' in patch || 'lieutoi' in patch)) {
                 const autoQty = calcAutoQuantity(next);
                 if (autoQty) next.soluong = autoQty;
@@ -107,7 +108,9 @@ export function PrescriptionOrders({ data, editable, save, reload, notify, editi
         if (editDisabled) return;
 
         let toAdd = entry;
-        if (!toAdd.thuoc_id) {
+        if (manualEntry) {
+            toAdd = { ...toAdd, thuoc_id: null, tenthuoc: drugQuery.trim() };
+        } else if (!toAdd.thuoc_id) {
             const q = drugQuery.trim().toLowerCase();
             const exact = q ? catalog.find((item) => item.mathuoc.toLowerCase() === q || item.tenthuoc.toLowerCase() === q) : undefined;
             const picked = exact ?? (filteredDrugs.length === 1 && q ? filteredDrugs[0] : undefined);
@@ -121,11 +124,16 @@ export function PrescriptionOrders({ data, editable, save, reload, notify, editi
                 ...toAdd,
                 thuoc_id: picked.id,
                 duongdung: toAdd.duongdung || picked.duongdung || '',
-                cachdung: toAdd.cachdung || picked.cachdung || '',
+                cachdung: toAdd.cachdung === formatPrescriptionUsage(toAdd)
+                    ? formatPrescriptionUsage(toAdd, picked.donvi) || picked.cachdung || ''
+                    : toAdd.cachdung,
             };
         }
 
         const invalid = [
+            { label: 'Tên thuốc', error: manualEntry && !toAdd.tenthuoc, message: 'Vui lòng nhập tên thuốc.' },
+            { label: 'Đơn giá', error: manualEntry && (!/^\d+(?:\.\d{1,2})?$/.test(toAdd.dongia ?? '') || Number(toAdd.dongia) > 9999999999999.99),
+                message: 'Nhập đơn giá từ 0 trở lên, tối đa 2 chữ số thập phân.' },
             { label: 'Đường dùng', error: !toAdd.duongdung.trim(), message: 'Vui lòng chọn đường dùng.' },
             { label: 'Số ngày', error: !/^\d+$/.test(toAdd.songay) || Number(toAdd.songay) < 1 || Number(toAdd.songay) > 65535,
                 message: 'Số ngày phải là số nguyên từ 1 đến 65.535.' },
@@ -153,6 +161,10 @@ export function PrescriptionOrders({ data, editable, save, reload, notify, editi
     }
 
     function handleSearchKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+        if (manualEntry) {
+            handleFieldKeyDown(event);
+            return;
+        }
         if (event.key === 'ArrowDown') {
             event.preventDefault();
             setDropdownOpen(true);
@@ -207,9 +219,9 @@ export function PrescriptionOrders({ data, editable, save, reload, notify, editi
         return draft.reduce((sum, { row }) => {
             const drug = catalog.find(({ id }) => id === row.thuoc_id);
             const previous = editing?.rows.find((saved) => saved.thuoc_id === row.thuoc_id);
-            const price = Number((previous ? previous.dongia : drug?.gia_ban) ?? 0);
-            const qty = Number(row.soluong) || 0;
-            return sum + price * qty;
+            const price = row.thuoc_id === null ? row.dongia : previous ? previous.dongia : drug?.gia_ban;
+
+            return sum + (prescriptionLineAmount(price, row.soluong) ?? 0);
         }, 0);
     }, [viewed, draft, catalog, editing]);
 
@@ -330,9 +342,9 @@ export function PrescriptionOrders({ data, editable, save, reload, notify, editi
                 </div> */}
 
                 {/* Direct quick-entry prescription bar */}
-                <div className="rx-entry-box">
+                <div className={manualEntry ? 'rx-entry-box rx-entry--manual' : 'rx-entry-box'}>
                     <div className="rx-entry-grid rx-entry-head" aria-hidden="true">
-                        <span>Tên thuốc/ mã thuốc <em className="rx-req">(*)</em></span>
+                        <span>{manualEntry ? 'Tên thuốc / ĐVT' : 'Tên thuốc/ mã thuốc'} <em className="rx-req">(*)</em></span>
                         <span>Đường dùng <em className="rx-req">(*)</em></span>
                         <span>S.ngày <em className="rx-req">(*)</em></span>
                         <span>Sáng</span>
@@ -340,36 +352,49 @@ export function PrescriptionOrders({ data, editable, save, reload, notify, editi
                         <span>Chiều</span>
                         <span>Tối</span>
                         <span>SL <em className="rx-req">(*)</em></span>
+                        {manualEntry && <span>Đơn giá <em className="rx-req">(*)</em></span>}
                         <span>Cách dùng <em className="rx-req">(*)</em></span>
                         <span />
                     </div>
                     <div className="rx-entry-grid rx-entry-inputs" ref={entryGridRef}>
-                        <div className="rx-drug-search" ref={searchBoxRef}>
-                            <label className="rx-compact-label" htmlFor={listboxId + '-search'}>Tên hoặc mã thuốc</label>
+                        <div className={manualEntry ? 'rx-drug-search rx-manual-drug' : 'rx-drug-search'} ref={searchBoxRef}>
+                            <div>
+                            <label className="rx-compact-label" htmlFor={listboxId + '-search'}>{manualEntry ? 'Tên thuốc' : 'Tên hoặc mã thuốc'}</label>
                             <input
                                 id={listboxId + '-search'}
                                 ref={searchInputRef}
                                 type="text"
                                 className="his-input rx-drug-input"
-                                role="combobox"
-                                aria-label="Tìm kiếm mã thuốc hoặc tên thuốc"
-                                aria-expanded={dropdownOpen}
-                                aria-controls={listboxId}
-                                aria-autocomplete="list"
-                                placeholder="Nhập mã thuốc hoặc tên thuốc…"
+                                role={manualEntry ? undefined : 'combobox'}
+                                aria-label={manualEntry ? 'Tên thuốc' : 'Tìm kiếm mã thuốc hoặc tên thuốc'}
+                                aria-expanded={manualEntry ? undefined : dropdownOpen}
+                                aria-controls={manualEntry ? undefined : listboxId}
+                                aria-autocomplete={manualEntry ? undefined : 'list'}
+                                placeholder={manualEntry ? 'Nhập tên thuốc' : 'Nhập mã thuốc hoặc tên thuốc…'}
+                                maxLength={255}
                                 value={drugQuery}
                                 disabled={editDisabled}
-                                onFocus={() => setDropdownOpen(true)}
+                                onFocus={() => { if (!manualEntry) setDropdownOpen(true); }}
                                 onChange={(event) => {
                                     setDrugQuery(event.target.value);
                                     setEntry((current) => ({ ...current, thuoc_id: 0 }));
-                                    setDropdownOpen(true);
+                                    setDropdownOpen(!manualEntry);
                                     setHighlightIndex(0);
                                     setEntryHint('');
                                 }}
                                 onKeyDown={handleSearchKeyDown}
                             />
-                            {dropdownOpen && !editDisabled && (
+                            </div>
+                            {manualEntry && (
+                                <label className="rx-entry-field">
+                                    <span className="rx-compact-label">Đơn vị tính</span>
+                                    <input className="his-input" aria-label="Đơn vị tính" placeholder="ĐVT"
+                                        maxLength={50} value={entry.donvi ?? ''} disabled={editDisabled}
+                                        onChange={(event) => updateEntry({ donvi: event.target.value })}
+                                        onKeyDown={handleFieldKeyDown} />
+                                </label>
+                            )}
+                            {!manualEntry && dropdownOpen && !editDisabled && (
                                 <div id={listboxId} role="listbox" className="rx-drug-dropdown">
                                     {filteredDrugs.length > 0 ? filteredDrugs.map((drug, idx) => (
                                         <button
@@ -505,6 +530,15 @@ export function PrescriptionOrders({ data, editable, save, reload, notify, editi
                             />
                         </label>
 
+                        {manualEntry && (
+                            <label className="rx-entry-field">
+                                <span className="rx-compact-label">Đơn giá</span>
+                                <input className="his-input" type="number" min="0" max="9999999999999.99" step="0.01"
+                                    aria-label="Đơn giá" placeholder="Đơn giá" value={entry.dongia ?? ''} disabled={editDisabled}
+                                    onChange={(event) => updateEntry({ dongia: event.target.value })}
+                                    onKeyDown={handleFieldKeyDown} />
+                            </label>
+                        )}
                         <div className="rx-usage-group">
                             <label className="rx-entry-field">
                                 <span className="rx-compact-label">Liều dùng</span>
@@ -570,18 +604,18 @@ export function PrescriptionOrders({ data, editable, save, reload, notify, editi
                                     disabled onRemove={() => {}} onChange={() => {}} />
                             )) : draft.map(({ key, row }, index) => (
                                 <PrescriptionRow key={key} row={row} position={index} catalog={catalog} disabled={disabled}
-                                    saved={editing?.rows.find((saved) => saved.thuoc_id === row.thuoc_id)}
+                                    saved={row.thuoc_id === null ? undefined : editing?.rows.find((saved) => saved.thuoc_id === row.thuoc_id)}
                                     onChange={(change) => setDraft((current) => current.map((item) => item.key === key ? { key, row: { ...item.row, ...change } } : item))}
                                     onRemove={() => setDraft((current) => current.filter((item) => item.key !== key))} />
                             ))}
-                            {!viewed && !draft.length && <tr><td colSpan={18} className="his-table-empty">Không có dữ liệu</td></tr>}
+                            {!viewed && !draft.length && <tr><td colSpan={16} className="his-table-empty">Không có dữ liệu</td></tr>}
                         </tbody>
                         {(viewed ? viewed.rows.length > 0 : draft.length > 0) && (
                             <tfoot>
                                 <tr className="rx-table-summary">
                                     <td colSpan={12} style={{ textAlign: 'right', fontWeight: 700 }}>Tổng cộng:</td>
                                     <td style={{ fontWeight: 700, color: '#d92626' }}>{showAmount(totalAmount)}</td>
-                                    <td colSpan={5} />
+                                    <td colSpan={3} />
                                 </tr>
                             </tfoot>
                         )}
@@ -621,7 +655,7 @@ export function PrescriptionOrders({ data, editable, save, reload, notify, editi
                     </div>
                     {remainingDrugs.map((drug) => (
                         <div className="bhyt-med-summary__item" key={drug.id}>
-                            {drug.code} — {drug.name} · {drug.orderCode} ({drug.issuedDate}) ·{' '}
+                            {drug.code ? `${drug.code} — ` : ''}{drug.name} · {drug.orderCode} ({drug.issuedDate}) ·{' '}
                             <span className="bhyt-med-summary__days">Còn {drug.daysLeft} ngày</span>
                         </div>
                     ))}

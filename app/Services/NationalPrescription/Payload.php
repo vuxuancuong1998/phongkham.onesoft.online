@@ -45,6 +45,9 @@ class Payload
             $this->invalid('Đơn chưa có dòng thuốc.');
         }
         $items = $lines->map(function ($line) {
+            if ($line->thuoc_id === null) {
+                $this->invalid('Đơn có thuốc kê thủ công chưa có mã thuốc quốc gia.');
+            }
             if (blank($line->ma_thuoc_quoc_gia) || blank($line->hoatchat) || blank($line->cachdung)
                 || blank($line->tenthuoc) || blank($line->donvi) || (float) $line->soluong <= 0) {
                 $this->invalid('Mỗi thuốc cần mã quốc gia, hoạt chất, tên, đơn vị, số lượng và cách dùng hợp lệ.');

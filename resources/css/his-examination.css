@@ -476,9 +476,13 @@
 
 .his-exam-source .rx-entry-grid {
   display: grid;
-  grid-template-columns: minmax(200px, 2.4fr) minmax(96px, 0.9fr) minmax(56px, 0.55fr) repeat(4, minmax(50px, 0.5fr)) minmax(60px, 0.6fr) minmax(270px, 2.5fr) 36px;
+  grid-template-columns: minmax(200px, 2.4fr) minmax(96px, 0.9fr) minmax(56px, 0.55fr) repeat(4, minmax(50px, 0.5fr)) minmax(60px, 0.6fr) var(--rx-price-column,) minmax(270px, 2.5fr) 36px;
   gap: 6px;
   align-items: center;
+}
+
+.his-exam-source .rx-entry--manual {
+  --rx-price-column: minmax(85px, 0.85fr);
 }
 
 .his-exam-source .rx-entry-head {
@@ -509,6 +513,12 @@
 .his-exam-source .rx-drug-search {
   position: relative;
   min-width: 0;
+}
+
+.his-exam-source .rx-manual-drug {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(4.5rem, 0.45fr);
+  gap: 6px;
 }
 
 .his-exam-source .rx-drug-input:focus {
@@ -1241,7 +1251,7 @@
   }
 }
 
-@container (max-width: 65rem) {
+@container (max-width: 69rem) {
   .his-exam-source .rx-entry-head {
     display: none;
   }

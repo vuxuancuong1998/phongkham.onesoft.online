@@ -14,7 +14,7 @@
             @foreach ($rows as $row)
                 <tr>
                     <td>{{ $loop->iteration }}</td>
-                    <td>{{ $row->tenthuoc }} ({{ $row->mathuoc }})</td>
+                    <td>{{ $row->tenthuoc }}@if($row->mathuoc) ({{ $row->mathuoc }})@endif</td>
                     <td>{{ $row->soluong }} {{ $row->donvi }}</td>
                     <td>{{ $row->duongdung }}</td>
                     <td>{{ $row->songay }}</td>

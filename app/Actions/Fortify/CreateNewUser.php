@@ -4,6 +4,7 @@ namespace App\Actions\Fortify;
 
 use App\Concerns\PasswordValidationRules;
 use App\Concerns\ProfileValidationRules;
+use App\Models\Config;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -67,6 +68,8 @@ class CreateNewUser implements CreatesNewUsers
                 'created_at' => $now,
                 'updated_at' => $now,
             ]);
+
+            Config::initializeManualPrescription($facilityId);
 
             return User::query()->forceCreate([
                 'name' => $data['name'],
