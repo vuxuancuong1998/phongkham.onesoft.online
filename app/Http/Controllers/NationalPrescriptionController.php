@@ -57,7 +57,7 @@ class NationalPrescriptionController extends Controller
     {
         $facility = $request->user()->csytid;
         $record = $this->orders->orders($facility)->where('p.id', $order)->first(['p.*']);
-        abort_unless($record, 404);
+        abort_unless($record !== null, 404);
         abort_unless(app(NationalPrescriptionPolicy::class)->manageOrder($request->user(), $record), 403);
         $sync = Sync::where(['csytid' => $facility, 'order_id' => $order])->first();
 

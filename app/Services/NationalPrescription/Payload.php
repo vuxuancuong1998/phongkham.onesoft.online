@@ -7,14 +7,16 @@ use App\Models\NationalPrescriptionConfig;
 use App\Repositories\NationalPrescriptionRepository;
 use Carbon\CarbonImmutable;
 use Illuminate\Validation\ValidationException;
+use stdClass;
 
 class Payload
 {
     public function __construct(private NationalPrescriptionRepository $orders) {}
 
-    public function build(NationalPrescriptionConfig $config, object $order, string $code, ?string $signature, bool $preview = false): array
+    /** @return array<string, mixed> */
+    public function build(NationalPrescriptionConfig $config, stdClass $order, string $code, ?string $signature, bool $preview = false): array
     {
-        $exam = KhamBenh::findOrFail($order->khambenh_id);
+        $exam = KhamBenh::findOrFail((int) $order->khambenh_id);
         $patient = $exam->patient;
         $clinical = $exam->clinicalData();
         if (! $patient->tenbenhnhan || ! $patient->ngaysinh || ! trim((string) $patient->diachi) || ! $clinical['primary']) {

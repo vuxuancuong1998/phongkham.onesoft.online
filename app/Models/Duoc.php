@@ -7,6 +7,11 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use LogicException;
 
+/**
+ * @property string|null $gia_nhap
+ * @property string|null $gia_ban
+ * @property string|null $vat_nhap
+ */
 class Duoc extends Model
 {
     public const CREATED_AT = 'ngaytao';
@@ -45,6 +50,7 @@ class Duoc extends Model
 
     protected $attributes = ['trangthai' => true];
 
+    /** @return array<string, string> */
     protected function casts(): array
     {
         return [

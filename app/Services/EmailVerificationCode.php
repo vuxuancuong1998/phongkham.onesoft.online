@@ -53,7 +53,7 @@ class EmailVerificationCode
             }
 
             $verified = DB::transaction(function () use ($user) {
-                $current = User::query()->lockForUpdate()->find($user->getKey());
+                $current = User::query()->lockForUpdate()->find($user->id);
                 if (! $current || $current->email !== $user->email) {
                     return null;
                 }

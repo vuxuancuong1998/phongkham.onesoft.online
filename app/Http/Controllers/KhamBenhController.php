@@ -32,7 +32,7 @@ class KhamBenhController extends Controller
 
         $visits = KhamBenh::where('benhnhan_id', $patient->getKey())->with(['trangThai', 'dotDieuTri']);
         $exam = isset($filters['luot_kham_id'])
-            ? $visits->findOrFail($filters['luot_kham_id'])
+            ? $visits->findOrFail((int) $filters['luot_kham_id'])
             : $visits->orderByDesc('thoidiemkham')->orderByDesc('id')->first();
 
         return $this->patientRecord($request, $patient, $exam);
@@ -79,10 +79,14 @@ class KhamBenhController extends Controller
         abort_unless((int) $patient->csytid === (int) $request->user()->csytid
             && (int) $exam->benhnhan_id === (int) $patient->id, 404);
 
-        return Inertia::render('his/exam-history-detail', [
+        $response = Inertia::render('his/exam-history-detail', [
             'patient' => array_intersect_key($patient->forExam(), array_flip(['id', 'code', 'name', 'birthDate'])),
             'visit' => $exam->forExam(),
-        ])->toResponse($request)->header('Cache-Control', 'private, no-store')->header('X-Robots-Tag', 'noindex');
+        ])->toResponse($request);
+        $response->headers->set('Cache-Control', 'private, no-store');
+        $response->headers->set('X-Robots-Tag', 'noindex');
+
+        return $response;
     }
 
     public function listPatients(Request $request): JsonResponse
@@ -214,7 +218,7 @@ class KhamBenhController extends Controller
                 $patient = BenhNhan::where('csytid', $facilityId)->lockForUpdate()->findOrFail($exam->benhnhan_id);
             } else {
                 $patient = isset($data['id'])
-                    ? BenhNhan::where('csytid', $facilityId)->lockForUpdate()->findOrFail($data['id'])
+                    ? BenhNhan::where('csytid', $facilityId)->lockForUpdate()->findOrFail((int) $data['id'])
                     : new BenhNhan;
             }
 
@@ -257,7 +261,7 @@ class KhamBenhController extends Controller
 
         $result = $this->visitTransaction($key, function () use ($patient, $facilityId, $userId, $key) {
             $exam = KhamBenh::where('khoa_yeucau', $key)->lockForUpdate()->first();
-            $patient = BenhNhan::where('csytid', $facilityId)->lockForUpdate()->findOrFail($patient->getKey());
+            $patient = BenhNhan::where('csytid', $facilityId)->lockForUpdate()->findOrFail($patient->id);
             if ($exam) {
                 abort_unless((int) $exam->nguoi_kham_id === $userId, 403);
                 if ((int) $exam->benhnhan_id !== (int) $patient->getKey()) {
@@ -292,6 +296,10 @@ class KhamBenhController extends Controller
         return $exam;
     }
 
+    /**
+     * @param  Closure(): array<string, mixed>  $callback
+     * @return array<string, mixed>
+     */
     private function visitTransaction(string $key, Closure $callback): array
     {
         try {
@@ -344,7 +352,7 @@ class KhamBenhController extends Controller
             foreach (array_intersect_key($data, KhamBenh::CLINICAL_COLUMNS) as $field => $value) {
                 $attributes[KhamBenh::CLINICAL_COLUMNS[$field]] = $value;
             }
-            $lockedExam = KhamBenh::lockForUpdate()->findOrFail($exam->getKey());
+            $lockedExam = KhamBenh::lockForUpdate()->findOrFail($exam->id);
             $lockedExam->kiemTraConMo();
             if ((int) $lockedExam->trangthai_id === KhamBenh::CHO_KHAM) {
                 $attributes['trangthai_id'] = KhamBenh::DANG_KHAM;

@@ -15,6 +15,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use stdClass;
 
 class ChiDinhKhamBenhController extends Controller
 {
@@ -81,6 +82,7 @@ class ChiDinhKhamBenhController extends Controller
         ])->header('Cache-Control', 'no-store');
     }
 
+    /** @return list<array<string, mixed>> */
     private function remainingDrugs(KhamBenh $exam): array
     {
         $timezone = 'Asia/Ho_Chi_Minh';
@@ -126,7 +128,7 @@ class ChiDinhKhamBenhController extends Controller
         $service = $type === 'dich_vu';
         $receipt = DB::table('phieu_chidinh')->where('khambenh_id', $exam->getKey())
             ->where('loaiphieu', $type)->where('id', $order)->whereNull('deleted_at')->first();
-        abort_unless($receipt, 404);
+        abort_unless($receipt !== null, 404);
 
         $rows = DB::table($service ? 'chitiet_chidinh_dichvu' : 'chitiet_chidinh_thuoc')
             ->where('phieu_id', $order)->orderBy('id')->get();
@@ -156,7 +158,7 @@ class ChiDinhKhamBenhController extends Controller
         ]);
 
         $id = DB::transaction(function () use ($request, $exam, $type, $facility, $data) {
-            KhamBenh::lockForUpdate()->findOrFail($exam->getKey())->kiemTraConMo();
+            KhamBenh::lockForUpdate()->findOrFail($exam->id)->kiemTraConMo();
             $existing = DB::table('phieu_chidinh')->where('khoa_yeucau', $data['requestKey'])->first();
             if ($existing) {
                 if ((int) $existing->khambenh_id !== (int) $exam->getKey() || $existing->loaiphieu !== $type) {
@@ -190,10 +192,10 @@ class ChiDinhKhamBenhController extends Controller
         $data = $request->validate($this->rules($type) + $this->followUpRules());
 
         DB::transaction(function () use ($exam, $type, $order, $facility, $data) {
-            KhamBenh::lockForUpdate()->findOrFail($exam->getKey())->kiemTraConMo();
+            KhamBenh::lockForUpdate()->findOrFail($exam->id)->kiemTraConMo();
             $header = DB::table('phieu_chidinh')->where('khambenh_id', $exam->getKey())
                 ->where('loaiphieu', $type)->where('id', $order)->whereNull('deleted_at');
-            abort_unless($header->lockForUpdate()->first(), 404);
+            abort_unless($header->lockForUpdate()->first() !== null, 404);
 
             if ($type === 'thuoc') {
                 $sync = NationalPrescriptionSync::where('order_id', $order)->lockForUpdate()->first();
@@ -222,6 +224,7 @@ class ChiDinhKhamBenhController extends Controller
         return response()->json(['id' => $order]);
     }
 
+    /** @return array<string, list<string>> */
     private function followUpRules(): array
     {
         return [
@@ -231,6 +234,10 @@ class ChiDinhKhamBenhController extends Controller
         ];
     }
 
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
     private function followUpAttributes(array $data, string $type): array
     {
         $followUp = $type === 'thuoc' ? ($data['thoigianhen'] ?? null) : null;
@@ -268,6 +275,7 @@ class ChiDinhKhamBenhController extends Controller
         return (int) $facility;
     }
 
+    /** @return array<string, list<string>> */
     private function rules(string $type): array
     {
         return ['rows' => ['required', 'array', 'min:1', 'max:100']] + ($type === 'dich_vu' ? [
@@ -294,6 +302,11 @@ class ChiDinhKhamBenhController extends Controller
         ]);
     }
 
+    /**
+     * @param  array<int, array<string, mixed>>  $rows
+     * @param  array<array-key, stdClass>  $previous
+     * @return array<int, array<string, mixed>>
+     */
     private function pricedRows(array $rows, string $type, int $facility, array $previous = []): array
     {
         $isService = $type === 'dich_vu';

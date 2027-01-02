@@ -12,6 +12,7 @@ use SimpleXMLElement;
 
 class DocTepNhapKho
 {
+    /** @return list<array{dong: int, mathuoc: string, soluong: string, solo: string, handung: string}> */
     public function read(UploadedFile $file): array
     {
         $extension = strtolower($file->getClientOriginalExtension());
@@ -44,12 +45,14 @@ class DocTepNhapKho
             if (! array_filter($row, fn ($value) => trim($value) !== '')) {
                 continue;
             }
-            $line = ['dong' => $index + 2];
-            foreach ($indexes as $field => $column) {
-                $line[$field] = trim($row[$column] ?? '');
-            }
-            $line['handung'] = $this->date($line['handung'], $extension === 'xlsx');
-            $result[] = $line;
+            $cell = fn (string $field): string => trim($row[$indexes[$field]] ?? '');
+            $result[] = [
+                'dong' => $index + 2,
+                'mathuoc' => $cell('mathuoc'),
+                'soluong' => $cell('soluong'),
+                'solo' => $cell('solo'),
+                'handung' => $this->date($cell('handung'), $extension === 'xlsx'),
+            ];
         }
         if (! $result || count($result) > 500) {
             throw $this->invalid('Tệp phải có từ 1 đến 500 dòng thuốc.');
@@ -58,9 +61,13 @@ class DocTepNhapKho
         return $result;
     }
 
+    /** @return list<array<int, string>> */
     private function csv(string $path): array
     {
         $stream = fopen($path, 'rb');
+        if ($stream === false) {
+            throw $this->invalid('Không thể mở tệp CSV.');
+        }
         try {
             $first = fgets($stream) ?: '';
             $delimiter = substr_count($first, ';') > substr_count($first, ',') ? ';' : ',';
@@ -79,6 +86,7 @@ class DocTepNhapKho
         }
     }
 
+    /** @return list<array<int, string>> */
     private function xlsx(string $path): array
     {
         $temp = tempnam(sys_get_temp_dir(), 'his-duoc-');

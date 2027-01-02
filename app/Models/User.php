@@ -47,6 +47,7 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         }
     }
 
+    /** @return Attribute<int|null, never> */
     protected function csytid(): Attribute
     {
         return Attribute::get(function ($value) {

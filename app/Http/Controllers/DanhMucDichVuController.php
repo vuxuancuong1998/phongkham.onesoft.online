@@ -108,6 +108,7 @@ class DanhMucDichVuController extends Controller
         return $rule;
     }
 
+    /** @param array<string, mixed> $values */
     private function saveRow(string $table, string $codeField, int $facility, ?int $id, array $values): void
     {
         $values['ngaycapnhat'] = now();

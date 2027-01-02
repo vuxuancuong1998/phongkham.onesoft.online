@@ -4,8 +4,17 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * @property Carbon $ngay_lap
+ * @property Carbon|null $ngay_duyet
+ * @property Carbon|null $ngay_huy
+ * @property string $tong_chiphi
+ * @property string $miengiam
+ * @property string $sotien
+ */
 class PhieuThanhToan extends Model
 {
     protected $table = 'phieu_thanhtoan';
@@ -14,6 +23,7 @@ class PhieuThanhToan extends Model
 
     protected $guarded = ['id'];
 
+    /** @return array<string, string> */
     protected function casts(): array
     {
         return [
@@ -22,9 +32,10 @@ class PhieuThanhToan extends Model
         ];
     }
 
+    /** @return Builder<PhieuThanhToan> */
     public static function cuaLuotKham(int $examId): Builder
     {
-        return self::where('khambenh_id', $examId);
+        return self::query()->where('khambenh_id', $examId);
     }
 
     public static function kiemTraChuaThanhToan(int $examId): void

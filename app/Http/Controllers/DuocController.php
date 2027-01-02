@@ -10,10 +10,12 @@ use Illuminate\Database\QueryException;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use stdClass;
 
 class DuocController extends Controller
 {
@@ -194,25 +196,30 @@ class DuocController extends Controller
         return (int) $id;
     }
 
-    private function catalog(int $facility, bool $activeOnly = false)
+    /** @return Collection<int, array<string, mixed>> */
+    private function catalog(int $facility, bool $activeOnly = false): Collection
     {
         return DB::table('DMC_DUC_DUOC as d')->join('DMC_DUC_MANHOM as n', 'n.id', '=', 'd.nhom_id')
             ->where('d.csytid', $facility)->when($activeOnly, fn ($query) => $query->where('d.trangthai', true))
-            ->orderBy('d.id')->get(['d.*', 'n.tennhom'])->map(function ($row) {
-                $item = [
-                    'id' => $row->id, 'nhomId' => (string) $row->nhom_id, 'nhom' => $row->tennhom, 'barcode' => $row->barcode ?? '',
-                    'trangThai' => $row->trangthai ? 'Đang hoạt động' : 'Ngừng hoạt động',
-                    'ngayQd' => $row->ngay_qd ? CarbonImmutable::parse($row->ngay_qd)->format('d/m/Y') : '',
-                ];
-                foreach (self::TEXT_FIELDS as $field => [$column]) {
-                    $item[$field] = $row->{$column} ?? '';
-                }
-                foreach (self::PRICES as $field => $column) {
-                    $item[$field] = $row->{$column} === null ? null : (float) $row->{$column};
-                }
+            ->orderBy('d.id')->get(['d.*', 'n.tennhom'])->map(fn (stdClass $row): array => $this->catalogRow($row));
+    }
 
-                return $item;
-            });
+    /** @return array<string, mixed> */
+    private function catalogRow(stdClass $row): array
+    {
+        $item = [
+            'id' => $row->id, 'nhomId' => (string) $row->nhom_id, 'nhom' => $row->tennhom, 'barcode' => $row->barcode ?? '',
+            'trangThai' => $row->trangthai ? 'Đang hoạt động' : 'Ngừng hoạt động',
+            'ngayQd' => $row->ngay_qd ? CarbonImmutable::parse($row->ngay_qd)->format('d/m/Y') : '',
+        ];
+        foreach (self::TEXT_FIELDS as $field => [$column]) {
+            $item[$field] = $row->{$column} ?? '';
+        }
+        foreach (self::PRICES as $field => $column) {
+            $item[$field] = $row->{$column} === null ? null : (float) $row->{$column};
+        }
+
+        return $item;
     }
 
     private function facility(Request $request): int
