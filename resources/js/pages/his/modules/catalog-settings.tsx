@@ -6,7 +6,11 @@ import type { CatalogPage, GroupRow, ServiceRow } from './catalog/types';
 
 type CatalogProps =
     | { catalogTab: 'nhom'; catalogRows: CatalogPage<GroupRow> }
-    | { catalogTab: 'dich-vu'; catalogRows: CatalogPage<ServiceRow>; groupOptions: GroupRow[] };
+    | {
+          catalogTab: 'dich-vu';
+          catalogRows: CatalogPage<ServiceRow>;
+          groupOptions: GroupRow[];
+      };
 
 export function CatalogSettings() {
     const props = usePage<CatalogProps>().props;
@@ -15,14 +19,29 @@ export function CatalogSettings() {
     return (
         <div className="his-module-stack">
             <nav className="his-workflow-nav" aria-label="Loại danh mục">
-                <Link className={`his-catalog-tab${groupsSelected ? ' his-catalog-tab-active' : ''}`}
-                    href={`${catalogUrl}?loai=nhom`} aria-current={groupsSelected ? 'page' : undefined}>Nhóm dịch vụ</Link>
-                <Link className={`his-catalog-tab${groupsSelected ? '' : ' his-catalog-tab-active'}`}
-                    href={`${catalogUrl}?loai=dich-vu`} aria-current={groupsSelected ? undefined : 'page'}>Dịch vụ</Link>
+                <Link
+                    className={`his-catalog-tab${groupsSelected ? ' his-catalog-tab-active' : ''}`}
+                    href={`${catalogUrl}?loai=nhom`}
+                    aria-current={groupsSelected ? 'page' : undefined}
+                >
+                    Nhóm dịch vụ
+                </Link>
+                <Link
+                    className={`his-catalog-tab${groupsSelected ? '' : ' his-catalog-tab-active'}`}
+                    href={`${catalogUrl}?loai=dich-vu`}
+                    aria-current={groupsSelected ? undefined : 'page'}
+                >
+                    Dịch vụ
+                </Link>
             </nav>
-            {props.catalogTab === 'nhom'
-                ? <GroupCatalog page={props.catalogRows} />
-                : <ServiceCatalog page={props.catalogRows} groups={props.groupOptions} />}
+            {props.catalogTab === 'nhom' ? (
+                <GroupCatalog page={props.catalogRows} />
+            ) : (
+                <ServiceCatalog
+                    page={props.catalogRows}
+                    groups={props.groupOptions}
+                />
+            )}
         </div>
     );
 }

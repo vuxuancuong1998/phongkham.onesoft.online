@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Controllers\CauHinhThamSoController;
 use App\Http\Controllers\Admin\ManagementController;
+use App\Http\Controllers\CauHinhThamSoController;
 use App\Http\Controllers\ChiDinhKhamBenhController;
 use App\Http\Controllers\DanhMucDichVuController;
 use App\Http\Controllers\DonBanHangController;

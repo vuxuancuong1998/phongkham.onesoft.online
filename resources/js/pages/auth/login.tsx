@@ -33,7 +33,9 @@ export default function Login({ status, canResetPassword }: Props) {
                     <>
                         <div className="grid gap-6">
                             <div className="grid gap-2">
-                                <Label htmlFor="email">Số điện thoại hoặc email</Label>
+                                <Label htmlFor="email">
+                                    Số điện thoại hoặc email
+                                </Label>
                                 <Input
                                     id="email"
                                     type="text"
@@ -47,9 +49,16 @@ export default function Login({ status, canResetPassword }: Props) {
                                     maxLength={255}
                                     placeholder="VD: 0912 345 678 hoặc ten@example.com"
                                     aria-invalid={Boolean(errors.email)}
-                                    aria-describedby={errors.email ? 'login-identifier-error' : undefined}
+                                    aria-describedby={
+                                        errors.email
+                                            ? 'login-identifier-error'
+                                            : undefined
+                                    }
                                 />
-                                <InputError id="login-identifier-error" message={errors.email} />
+                                <InputError
+                                    id="login-identifier-error"
+                                    message={errors.email}
+                                />
                             </div>
 
                             <div className="grid gap-2">
@@ -82,7 +91,9 @@ export default function Login({ status, canResetPassword }: Props) {
                                     name="remember"
                                     tabIndex={3}
                                 />
-                                <Label htmlFor="remember">Ghi nhớ đăng nhập</Label>
+                                <Label htmlFor="remember">
+                                    Ghi nhớ đăng nhập
+                                </Label>
                             </div>
 
                             <Button
@@ -118,5 +129,6 @@ export default function Login({ status, canResetPassword }: Props) {
 
 Login.layout = {
     title: 'Đăng nhập',
-    description: 'Dùng số điện thoại hoặc email đã đăng ký cùng mật khẩu tài khoản.',
+    description:
+        'Dùng số điện thoại hoặc email đã đăng ký cùng mật khẩu tài khoản.',
 };

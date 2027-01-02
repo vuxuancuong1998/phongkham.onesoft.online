@@ -12,6 +12,7 @@ class NationalPrescriptionRequest extends FormRequest
         return $this->user() && app(NationalPrescriptionPolicy::class)->useModule($this->user());
     }
 
+    /** @return array<string, list<string>> */
     public function rules(): array
     {
         return match ($this->route()->getActionMethod()) {

@@ -66,11 +66,23 @@ export default function Security(props: Props) {
                                     ref={currentPasswordInput}
                                     name="current_password"
                                     className="mt-1 block w-full"
-                                    autoComplete="current-password" required aria-invalid={Boolean(errors.current_password)} aria-describedby={errors.current_password ? "current-password-error" : undefined}
+                                    autoComplete="current-password"
+                                    required
+                                    aria-invalid={Boolean(
+                                        errors.current_password,
+                                    )}
+                                    aria-describedby={
+                                        errors.current_password
+                                            ? 'current-password-error'
+                                            : undefined
+                                    }
                                     placeholder="Mật khẩu hiện tại"
                                 />
 
-                                <InputError id="current-password-error" message={errors.current_password} />
+                                <InputError
+                                    id="current-password-error"
+                                    message={errors.current_password}
+                                />
                             </div>
 
                             <div className="grid gap-2">
@@ -80,14 +92,23 @@ export default function Security(props: Props) {
                                     id="password"
                                     ref={passwordInput}
                                     name="password"
-                                    required aria-invalid={Boolean(errors.password)} aria-describedby={errors.password ? "new-password-error" : undefined}
+                                    required
+                                    aria-invalid={Boolean(errors.password)}
+                                    aria-describedby={
+                                        errors.password
+                                            ? 'new-password-error'
+                                            : undefined
+                                    }
                                     className="mt-1 block w-full"
                                     autoComplete="new-password"
                                     placeholder="Mật khẩu mới"
                                     passwordrules={props.passwordRules}
                                 />
 
-                                <InputError id="new-password-error" message={errors.password} />
+                                <InputError
+                                    id="new-password-error"
+                                    message={errors.password}
+                                />
                             </div>
 
                             <div className="grid gap-2">
@@ -98,14 +119,23 @@ export default function Security(props: Props) {
                                 <PasswordInput
                                     id="password_confirmation"
                                     name="password_confirmation"
-                                    required aria-invalid={Boolean(errors.password_confirmation)} aria-describedby={errors.password_confirmation ? "confirm-password-error" : undefined}
+                                    required
+                                    aria-invalid={Boolean(
+                                        errors.password_confirmation,
+                                    )}
+                                    aria-describedby={
+                                        errors.password_confirmation
+                                            ? 'confirm-password-error'
+                                            : undefined
+                                    }
                                     className="mt-1 block w-full"
                                     autoComplete="new-password"
                                     placeholder="Nhập lại mật khẩu mới"
                                     passwordrules={props.passwordRules}
                                 />
 
-                                <InputError id="confirm-password-error"
+                                <InputError
+                                    id="confirm-password-error"
                                     message={errors.password_confirmation}
                                 />
                             </div>
@@ -113,7 +143,8 @@ export default function Security(props: Props) {
                             <div className="his-settings-form-actions">
                                 <Button
                                     disabled={processing}
-                                    type="submit" data-test="update-password-button"
+                                    type="submit"
+                                    data-test="update-password-button"
                                 >
                                     {processing ? 'Đang lưu…' : 'Lưu mật khẩu'}
                                 </Button>
@@ -136,4 +167,3 @@ export default function Security(props: Props) {
         </>
     );
 }
-

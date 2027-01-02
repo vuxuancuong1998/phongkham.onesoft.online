@@ -3,7 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
+/**
+ * @property array<string, mixed> $payload
+ * @property Carbon|null $queued_at
+ * @property Carbon|null $synced_at
+ * @property Carbon|null $check_after
+ */
 class NationalPrescriptionSync extends Model
 {
     public const DRAFT = 0;
@@ -26,6 +33,7 @@ class NationalPrescriptionSync extends Model
 
     protected $hidden = ['payload', 'cancel_reason'];
 
+    /** @return array<string, string> */
     protected function casts(): array
     {
         return ['payload' => 'encrypted:array', 'cancel_reason' => 'encrypted',

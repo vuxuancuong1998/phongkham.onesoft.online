@@ -10,6 +10,7 @@ class NationalPrescriptionConfig extends Model
 
     protected $hidden = ['password', 'lookup_key'];
 
+    /** @return array<string, string> */
     protected function casts(): array
     {
         return ['password' => 'encrypted', 'lookup_key' => 'encrypted', 'auto_send' => 'boolean'];

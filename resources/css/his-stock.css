@@ -33,7 +33,9 @@
     font-size: 0.92em;
     font-weight: 700;
     cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
 }
 
 .st-filter-toggle:hover {
@@ -86,7 +88,10 @@
     font-weight: 500;
     white-space: nowrap;
     cursor: pointer;
-    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    transition:
+        border-color 0.15s ease,
+        background-color 0.15s ease,
+        color 0.15s ease;
 }
 
 .st-btn:hover:not(:disabled) {
@@ -242,10 +247,18 @@
     display: inline-block;
 }
 
-.st-dot--notice { background: #a3e635; }
-.st-dot--warning { background: #fb923c; }
-.st-dot--danger { background: #facc15; }
-.st-dot--expired { background: #f43f5e; }
+.st-dot--notice {
+    background: #a3e635;
+}
+.st-dot--warning {
+    background: #fb923c;
+}
+.st-dot--danger {
+    background: #facc15;
+}
+.st-dot--expired {
+    background: #f43f5e;
+}
 
 .st-selection-hint {
     color: var(--his-accent, #0369a1);
@@ -450,11 +463,26 @@
     font-weight: 600;
 }
 
-.st-expiry--ok { background: #f0fdf4; color: #15803d; }
-.st-expiry--notice { background: #ecfccb; color: #3f6212; }
-.st-expiry--warning { background: #ffedd5; color: #c2410c; }
-.st-expiry--danger { background: #fef9c3; color: #a16207; }
-.st-expiry--expired { background: #ffe4e6; color: #be123c; }
+.st-expiry--ok {
+    background: #f0fdf4;
+    color: #15803d;
+}
+.st-expiry--notice {
+    background: #ecfccb;
+    color: #3f6212;
+}
+.st-expiry--warning {
+    background: #ffedd5;
+    color: #c2410c;
+}
+.st-expiry--danger {
+    background: #fef9c3;
+    color: #a16207;
+}
+.st-expiry--expired {
+    background: #ffe4e6;
+    color: #be123c;
+}
 
 .st-empty {
     text-align: center;

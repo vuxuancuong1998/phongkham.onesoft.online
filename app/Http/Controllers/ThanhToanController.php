@@ -14,6 +14,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * @phpstan-type ChargeLine array{id: string, group: string, name: mixed, qty: mixed, price: mixed, amount: mixed}
+ */
 class ThanhToanController extends Controller
 {
     public function index(Request $request): JsonResponse
@@ -215,12 +218,13 @@ class ThanhToanController extends Controller
         $exam->forceFill(['trangthai_id' => $statusId])->save();
     }
 
+    /** @return Collection<int, ChargeLine> */
     private function charges(KhamBenh $exam): Collection
     {
-        $lines = collect();
+        $lines = [];
         if ($exam->cong_kham_id !== null) {
-            $lines->push(['id' => 'cong-kham', 'group' => 'Công khám', 'name' => $exam->ten_cong_kham, 'qty' => 1,
-                'price' => $exam->gia_cong_kham, 'amount' => $exam->gia_cong_kham]);
+            $lines[] = ['id' => 'cong-kham', 'group' => 'Công khám', 'name' => $exam->ten_cong_kham, 'qty' => 1,
+                'price' => $exam->gia_cong_kham, 'amount' => $exam->gia_cong_kham];
         }
         foreach ([
             ['chitiet_chidinh_dichvu', 'dich_vu', 'Dịch vụ', 'tendichvu'],
@@ -230,34 +234,43 @@ class ThanhToanController extends Controller
                 ->where('p.khambenh_id', $exam->id)->where('p.loaiphieu', $type)->whereNull('p.deleted_at')->orderBy('d.id')
                 ->get(['d.id', "d.$name as name", 'd.soluong', 'd.dongia', 'd.thanhtien']);
             foreach ($details as $detail) {
-                $lines->push(['id' => "$type-$detail->id", 'group' => $group, 'name' => $detail->name,
-                    'qty' => $detail->soluong, 'price' => $detail->dongia, 'amount' => $detail->thanhtien]);
+                $lines[] = ['id' => "$type-$detail->id", 'group' => $group, 'name' => $detail->name,
+                    'qty' => $detail->soluong, 'price' => $detail->dongia, 'amount' => $detail->thanhtien];
             }
         }
 
-        return $lines;
+        return collect($lines);
     }
 
+    /** @param Collection<int, ChargeLine> $lines */
     private function total(Collection $lines): BigDecimal
     {
         return $lines->reduce(fn (BigDecimal $total, array $line) => $total->plus((string) ($line['amount'] ?? 0)), BigDecimal::zero())->toScale(2);
     }
 
+    /**
+     * @param  Collection<int, PhieuThanhToan>  $receipts
+     * @return array{TAM_UNG: BigDecimal, HOAN_UNG: BigDecimal, THU_TIEN: BigDecimal, discount: BigDecimal, settled: bool}
+     */
     private function ledger(Collection $receipts): array
     {
-        $sums = array_fill_keys(['TAM_UNG', 'HOAN_UNG', 'THU_TIEN', 'discount'], BigDecimal::zero()->toScale(2));
-        $sums['settled'] = false;
+        $discount = BigDecimal::zero()->toScale(2);
+        $sums = array_fill_keys(['TAM_UNG', 'HOAN_UNG', 'THU_TIEN'], $discount);
+        $settled = false;
         foreach ($receipts as $receipt) {
             if ($receipt->ngay_huy === null) {
                 $sums[$receipt->loai] = $sums[$receipt->loai]->plus($receipt->sotien);
                 if ($receipt->loai === 'THU_TIEN') {
-                    $sums['settled'] = true;
-                    $sums['discount'] = $sums['discount']->plus($receipt->miengiam);
+                    $settled = true;
+                    $discount = $discount->plus($receipt->miengiam);
                 }
             }
         }
 
-        return $sums;
+        return [
+            'TAM_UNG' => $sums['TAM_UNG'], 'HOAN_UNG' => $sums['HOAN_UNG'], 'THU_TIEN' => $sums['THU_TIEN'],
+            'discount' => $discount, 'settled' => $settled,
+        ];
     }
 
     private function invalid(string $message): never

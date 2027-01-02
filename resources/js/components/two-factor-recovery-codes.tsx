@@ -60,7 +60,8 @@ export default function TwoFactorRecoveryCodes({
                     Mã khôi phục
                 </CardTitle>
                 <CardDescription>
-                    Dùng mã khôi phục khi mất thiết bị xác thực. Hãy lưu mã ở nơi an toàn.
+                    Dùng mã khôi phục khi mất thiết bị xác thực. Hãy lưu mã ở
+                    nơi an toàn.
                 </CardDescription>
             </CardHeader>
             <CardContent>
@@ -75,7 +76,9 @@ export default function TwoFactorRecoveryCodes({
                             className="size-4"
                             aria-hidden="true"
                         />
-                        {codesAreVisible ? 'Ẩn mã khôi phục' : 'Xem mã khôi phục'}
+                        {codesAreVisible
+                            ? 'Ẩn mã khôi phục'
+                            : 'Xem mã khôi phục'}
                     </Button>
 
                     {canRegenerateCodes && (
@@ -144,7 +147,8 @@ export default function TwoFactorRecoveryCodes({
 
                                 <div className="text-xs text-muted-foreground select-none">
                                     <p id="regenerate-warning">
-                                        Mỗi mã chỉ dùng được một lần. Khi tạo bộ mã mới, bộ mã cũ sẽ hết hiệu lực.
+                                        Mỗi mã chỉ dùng được một lần. Khi tạo bộ
+                                        mã mới, bộ mã cũ sẽ hết hiệu lực.
                                     </p>
                                 </div>
                             </>

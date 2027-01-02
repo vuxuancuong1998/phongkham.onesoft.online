@@ -3,7 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
+/**
+ * @property Carbon|null $ngayban
+ * @property Carbon|null $ngayhuy
+ * @property string|null $thanh_tien
+ */
 class DonBanDuoc extends Model
 {
     public $timestamps = false;
@@ -12,6 +18,7 @@ class DonBanDuoc extends Model
 
     protected $guarded = ['id'];
 
+    /** @return array<string, string> */
     protected function casts(): array
     {
         return ['ngayban' => 'datetime', 'ngayhuy' => 'datetime', 'thanh_tien' => 'decimal:2'];

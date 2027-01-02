@@ -14,7 +14,14 @@ import {
     Unlock,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from '@/components/ui/dialog';
 import { Spinner } from '@/components/ui/spinner';
 import { hisRequest } from '@/lib/his-request';
 import { moneyFormat, quantityFormat } from './drug-catalog/types';
@@ -48,15 +55,23 @@ function getDaysRemaining(isoDate: string): number {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     const target = new Date(`${isoDate}T00:00:00`);
-    return Math.ceil((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+    return Math.ceil(
+        (target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24),
+    );
 }
 
-function getExpiryMeta(isoDate: string): { days: number; level: ExpiryLevel; label: string } {
+function getExpiryMeta(isoDate: string): {
+    days: number;
+    level: ExpiryLevel;
+    label: string;
+} {
     const days = getDaysRemaining(isoDate);
     if (days < 0) return { days, level: 'expired', label: 'Hết hạn' };
     if (days <= 89) return { days, level: 'danger', label: `Còn ${days} ngày` };
-    if (days <= 179) return { days, level: 'warning', label: `Còn ${days} ngày` };
-    if (days <= 364) return { days, level: 'notice', label: `Còn ${days} ngày` };
+    if (days <= 179)
+        return { days, level: 'warning', label: `Còn ${days} ngày` };
+    if (days <= 364)
+        return { days, level: 'notice', label: `Còn ${days} ngày` };
     return { days, level: 'ok', label: `Còn ${days} ngày` };
 }
 
@@ -66,11 +81,29 @@ function formatDateVi(isoDate: string): string {
 }
 
 type ColumnKey =
-    | 'maThuoc' | 'tenThuoc' | 'hoatChat' | 'hamLuong' | 'hangSanXuat' | 'nuocSanXuat'
-    | 'nhomThuoc' | 'donVi' | 'tonKho' | 'giaBan' | 'soLo' | 'hanDung' | 'canhBao'
-    | 'quyCach' | 'maVach' | 'soDangKy';
+    | 'maThuoc'
+    | 'tenThuoc'
+    | 'hoatChat'
+    | 'hamLuong'
+    | 'hangSanXuat'
+    | 'nuocSanXuat'
+    | 'nhomThuoc'
+    | 'donVi'
+    | 'tonKho'
+    | 'giaBan'
+    | 'soLo'
+    | 'hanDung'
+    | 'canhBao'
+    | 'quyCach'
+    | 'maVach'
+    | 'soDangKy';
 
-const COLUMNS: { key: ColumnKey; label: string; numeric?: boolean; width?: string }[] = [
+const COLUMNS: {
+    key: ColumnKey;
+    label: string;
+    numeric?: boolean;
+    width?: string;
+}[] = [
     { key: 'maThuoc', label: 'Mã thuốc', width: '115px' },
     { key: 'tenThuoc', label: 'Tên thuốc', width: '210px' },
     { key: 'hoatChat', label: 'Hoạt chất', width: '220px' },
@@ -107,7 +140,10 @@ export function Stock() {
         return () => controller.abort();
     }, [loadRows]);
 
-    const stockGroups = useMemo(() => [...new Set(rows.map((row) => row.nhomThuoc))].sort(), [rows]);
+    const stockGroups = useMemo(
+        () => [...new Set(rows.map((row) => row.nhomThuoc))].sort(),
+        [rows],
+    );
 
     // Top filters
     const [drugKeyword, setDrugKeyword] = useState('');
@@ -119,7 +155,9 @@ export function Stock() {
 
     // Table controls
     const [quickSearch, setQuickSearch] = useState('');
-    const [colFilters, setColFilters] = useState<Partial<Record<ColumnKey, string>>>({});
+    const [colFilters, setColFilters] = useState<
+        Partial<Record<ColumnKey, string>>
+    >({});
     const [sortKey, setSortKey] = useState<ColumnKey | null>(null);
     const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
     const [pageSize, setPageSize] = useState(25);
@@ -149,36 +187,57 @@ export function Stock() {
 
         const list = rows.filter((row) => {
             const expiry = getExpiryMeta(row.hanDung);
-            if (kw && !row.maThuoc.toLowerCase().includes(kw) && !row.tenThuoc.toLowerCase().includes(kw)) return false;
+            if (
+                kw &&
+                !row.maThuoc.toLowerCase().includes(kw) &&
+                !row.tenThuoc.toLowerCase().includes(kw)
+            )
+                return false;
             if (ing && !row.hoatChat.toLowerCase().includes(ing)) return false;
             if (groupFilter && row.nhomThuoc !== groupFilter) return false;
             if (lockedOnly && !row.daKhoa) return false;
 
             if (qtyFilter === 'gt0' && row.tonKho <= 0) return false;
-            if (qtyFilter === 'low' && (row.tonKho <= 0 || row.tonKho > 20)) return false;
+            if (qtyFilter === 'low' && (row.tonKho <= 0 || row.tonKho > 20))
+                return false;
             if (qtyFilter === 'zero' && row.tonKho !== 0) return false;
 
-            if (expiryFilter === 'expired' && expiry.level !== 'expired') return false;
-            if (expiryFilter === '0-89' && expiry.level !== 'danger') return false;
-            if (expiryFilter === '90-179' && expiry.level !== 'warning') return false;
-            if (expiryFilter === '180-364' && expiry.level !== 'notice') return false;
+            if (expiryFilter === 'expired' && expiry.level !== 'expired')
+                return false;
+            if (expiryFilter === '0-89' && expiry.level !== 'danger')
+                return false;
+            if (expiryFilter === '90-179' && expiry.level !== 'warning')
+                return false;
+            if (expiryFilter === '180-364' && expiry.level !== 'notice')
+                return false;
             if (expiryFilter === '365+' && expiry.level !== 'ok') return false;
 
             if (qs) {
                 const haystack = [
-                    row.maThuoc, row.tenThuoc, row.hoatChat, row.soLo, row.maVach, row.soDangKy, row.hangSanXuat,
-                ].join(' ').toLowerCase();
+                    row.maThuoc,
+                    row.tenThuoc,
+                    row.hoatChat,
+                    row.soLo,
+                    row.maVach,
+                    row.soDangKy,
+                    row.hangSanXuat,
+                ]
+                    .join(' ')
+                    .toLowerCase();
                 if (!haystack.includes(qs)) return false;
             }
 
             for (const [key, raw] of Object.entries(colFilters)) {
                 const q = raw?.trim().toLowerCase();
                 if (!q) continue;
-                const val = key === 'canhBao'
-                    ? expiry.label.toLowerCase()
-                    : key === 'hanDung'
-                        ? formatDateVi(row.hanDung).toLowerCase()
-                        : String(row[key as keyof StockBatch] ?? '').toLowerCase();
+                const val =
+                    key === 'canhBao'
+                        ? expiry.label.toLowerCase()
+                        : key === 'hanDung'
+                          ? formatDateVi(row.hanDung).toLowerCase()
+                          : String(
+                                row[key as keyof StockBatch] ?? '',
+                            ).toLowerCase();
                 if (!val.includes(q)) return false;
             }
             return true;
@@ -193,11 +252,26 @@ export function Stock() {
             } else if (sortKey === 'canhBao') {
                 cmp = getDaysRemaining(a.hanDung) - getDaysRemaining(b.hanDung);
             } else {
-                cmp = String(a[sortKey] ?? '').localeCompare(String(b[sortKey] ?? ''), 'vi');
+                cmp = String(a[sortKey] ?? '').localeCompare(
+                    String(b[sortKey] ?? ''),
+                    'vi',
+                );
             }
             return sortDir === 'asc' ? cmp : -cmp;
         });
-    }, [rows, drugKeyword, ingredient, groupFilter, qtyFilter, expiryFilter, lockedOnly, quickSearch, colFilters, sortKey, sortDir]);
+    }, [
+        rows,
+        drugKeyword,
+        ingredient,
+        groupFilter,
+        qtyFilter,
+        expiryFilter,
+        lockedOnly,
+        quickSearch,
+        colFilters,
+        sortKey,
+        sortDir,
+    ]);
 
     const totalPages = Math.max(1, Math.ceil(filteredRows.length / pageSize));
     const currentPage = Math.min(page, totalPages);
@@ -253,7 +327,11 @@ export function Stock() {
         try {
             await hisRequest(`${stockUrl}/${selectedRow.id}`, {
                 method: 'PATCH',
-                body: JSON.stringify({ soluong: newQty, ton_hien_tai: selectedRow.tonKho, lydo: editReason }),
+                body: JSON.stringify({
+                    soluong: newQty,
+                    ton_hien_tai: selectedRow.tonKho,
+                    lydo: editReason,
+                }),
             });
             setEditQtyOpen(false);
             toast.success('Đã cập nhật số lượng tồn kho.');
@@ -271,9 +349,12 @@ export function Stock() {
         setSaving(true);
         try {
             await hisRequest(`${stockUrl}/${selectedRow.id}/trang-thai`, {
-                method: 'PATCH', body: JSON.stringify({ da_khoa: nextLocked }),
+                method: 'PATCH',
+                body: JSON.stringify({ da_khoa: nextLocked }),
             });
-            toast.success(nextLocked ? 'Đã khóa lô thuốc.' : 'Đã mở khóa lô thuốc.');
+            toast.success(
+                nextLocked ? 'Đã khóa lô thuốc.' : 'Đã mở khóa lô thuốc.',
+            );
             await loadRows();
         } catch (error) {
             toast.error((error as Error).message);
@@ -296,16 +377,24 @@ export function Stock() {
                     <Filter size={16} aria-hidden="true" />
                     <span>Bộ lọc tra cứu thuốc tồn kho</span>
                     {activeFilterCount > 0 && (
-                        <span className="st-filter-badge">{activeFilterCount}</span>
+                        <span className="st-filter-badge">
+                            {activeFilterCount}
+                        </span>
                     )}
                     <ChevronDown
                         size={16}
-                        className={filterOpen ? 'st-chevron is-open' : 'st-chevron'}
+                        className={
+                            filterOpen ? 'st-chevron is-open' : 'st-chevron'
+                        }
                         aria-hidden="true"
                     />
                 </button>
 
-                <div className="st-top-actions" role="toolbar" aria-label="Thao tác tồn kho">
+                <div
+                    className="st-top-actions"
+                    role="toolbar"
+                    aria-label="Thao tác tồn kho"
+                >
                     <button
                         type="button"
                         className="st-btn st-btn--outline-primary"
@@ -317,12 +406,24 @@ export function Stock() {
                     </button>
                     <button
                         type="button"
-                        className={selectedRow?.daKhoa ? 'st-btn st-btn--primary' : 'st-btn st-btn--warn'}
+                        className={
+                            selectedRow?.daKhoa
+                                ? 'st-btn st-btn--primary'
+                                : 'st-btn st-btn--warn'
+                        }
                         disabled={!selectedRow || saving || loading}
                         onClick={handleToggleLock}
                     >
-                        {selectedRow?.daKhoa ? <Unlock size={15} aria-hidden="true" /> : <Lock size={15} aria-hidden="true" />}
-                        <span>{selectedRow?.daKhoa ? 'Mở khóa thuốc' : 'Khóa thuốc'}</span>
+                        {selectedRow?.daKhoa ? (
+                            <Unlock size={15} aria-hidden="true" />
+                        ) : (
+                            <Lock size={15} aria-hidden="true" />
+                        )}
+                        <span>
+                            {selectedRow?.daKhoa
+                                ? 'Mở khóa thuốc'
+                                : 'Khóa thuốc'}
+                        </span>
                     </button>
                     <button
                         type="button"
@@ -331,10 +432,18 @@ export function Stock() {
                         aria-busy={loading}
                         onClick={handleRefresh}
                     >
-                        {loading ? <Spinner aria-hidden="true" /> : <RefreshCw size={15} aria-hidden="true" />}
+                        {loading ? (
+                            <Spinner aria-hidden="true" />
+                        ) : (
+                            <RefreshCw size={15} aria-hidden="true" />
+                        )}
                         <span>{loading ? 'Đang tải…' : 'Lấy dữ liệu'}</span>
                     </button>
-                    <button type="button" className="st-btn" onClick={resetFilters}>
+                    <button
+                        type="button"
+                        className="st-btn"
+                        onClick={resetFilters}
+                    >
                         <RotateCcw size={15} aria-hidden="true" />
                         <span>Đặt lại lọc</span>
                     </button>
@@ -343,7 +452,11 @@ export function Stock() {
 
             {/* Collapsible Filter Panel */}
             {filterOpen && (
-                <section id="st-filter-panel" className="st-filter-panel" aria-label="Bộ lọc tra cứu thuốc tồn kho">
+                <section
+                    id="st-filter-panel"
+                    className="st-filter-panel"
+                    aria-label="Bộ lọc tra cứu thuốc tồn kho"
+                >
                     <div className="st-filter-grid">
                         <label className="st-field">
                             <span className="st-label">Thuốc / vật tư</span>
@@ -352,7 +465,10 @@ export function Stock() {
                                 className="st-input"
                                 placeholder="Nhập tên hoặc mã thuốc"
                                 value={drugKeyword}
-                                onChange={(e) => { setDrugKeyword(e.target.value); setPage(1); }}
+                                onChange={(e) => {
+                                    setDrugKeyword(e.target.value);
+                                    setPage(1);
+                                }}
                             />
                         </label>
                         <label className="st-field">
@@ -362,7 +478,10 @@ export function Stock() {
                                 className="st-input"
                                 placeholder="Nhập hoạt chất"
                                 value={ingredient}
-                                onChange={(e) => { setIngredient(e.target.value); setPage(1); }}
+                                onChange={(e) => {
+                                    setIngredient(e.target.value);
+                                    setPage(1);
+                                }}
                             />
                         </label>
                         <label className="st-field">
@@ -370,10 +489,17 @@ export function Stock() {
                             <select
                                 className="st-select"
                                 value={groupFilter}
-                                onChange={(e) => { setGroupFilter(e.target.value); setPage(1); }}
+                                onChange={(e) => {
+                                    setGroupFilter(e.target.value);
+                                    setPage(1);
+                                }}
                             >
                                 <option value="">Tất cả nhóm</option>
-                                {stockGroups.map((g) => <option key={g} value={g}>{g}</option>)}
+                                {stockGroups.map((g) => (
+                                    <option key={g} value={g}>
+                                        {g}
+                                    </option>
+                                ))}
                             </select>
                         </label>
 
@@ -382,7 +508,10 @@ export function Stock() {
                             <select
                                 className="st-select"
                                 value={qtyFilter}
-                                onChange={(e) => { setQtyFilter(e.target.value); setPage(1); }}
+                                onChange={(e) => {
+                                    setQtyFilter(e.target.value);
+                                    setPage(1);
+                                }}
                             >
                                 <option value="">Tất cả</option>
                                 <option value="gt0">Còn hàng (&gt; 0)</option>
@@ -395,7 +524,10 @@ export function Stock() {
                             <select
                                 className="st-select"
                                 value={expiryFilter}
-                                onChange={(e) => { setExpiryFilter(e.target.value); setPage(1); }}
+                                onChange={(e) => {
+                                    setExpiryFilter(e.target.value);
+                                    setPage(1);
+                                }}
                             >
                                 <option value="">Tất cả hạn dùng</option>
                                 <option value="expired">Đã hết hạn</option>
@@ -410,7 +542,10 @@ export function Stock() {
                                 <input
                                     type="checkbox"
                                     checked={lockedOnly}
-                                    onChange={(e) => { setLockedOnly(e.target.checked); setPage(1); }}
+                                    onChange={(e) => {
+                                        setLockedOnly(e.target.checked);
+                                        setPage(1);
+                                    }}
                                 />
                                 <span>Chỉ hiển thị thuốc đã khóa</span>
                             </label>
@@ -423,11 +558,25 @@ export function Stock() {
             <div className="st-legend-bar">
                 <div className="st-legend-items">
                     <span className="st-legend-title">Cảnh báo hạn SD:</span>
-                    <span className="st-legend-item"><i className="st-dot st-dot--notice" />180-364 ngày</span>
-                    <span className="st-legend-item"><i className="st-dot st-dot--warning" />90-179 ngày</span>
-                    <span className="st-legend-item"><i className="st-dot st-dot--danger" />0-89 ngày</span>
-                    <span className="st-legend-item"><i className="st-dot st-dot--expired" />Hết hạn</span>
-                    <span className="st-legend-item st-legend-strike">Gạch ngang: Đã khóa</span>
+                    <span className="st-legend-item">
+                        <i className="st-dot st-dot--notice" />
+                        180-364 ngày
+                    </span>
+                    <span className="st-legend-item">
+                        <i className="st-dot st-dot--warning" />
+                        90-179 ngày
+                    </span>
+                    <span className="st-legend-item">
+                        <i className="st-dot st-dot--danger" />
+                        0-89 ngày
+                    </span>
+                    <span className="st-legend-item">
+                        <i className="st-dot st-dot--expired" />
+                        Hết hạn
+                    </span>
+                    <span className="st-legend-item st-legend-strike">
+                        Gạch ngang: Đã khóa
+                    </span>
                 </div>
                 <span className="st-selection-hint">
                     {selectedRow
@@ -439,7 +588,9 @@ export function Stock() {
             {/* Table Card */}
             <section className="st-card" aria-labelledby="st-table-title">
                 <header className="st-card-header">
-                    <h2 id="st-table-title">Danh sách chi tiết thuốc vật tư tồn kho</h2>
+                    <h2 id="st-table-title">
+                        Danh sách chi tiết thuốc vật tư tồn kho
+                    </h2>
                 </header>
 
                 <div className="st-table-toolbar">
@@ -449,7 +600,10 @@ export function Stock() {
                             className="st-select st-page-size"
                             aria-label="Số lô hiển thị mỗi trang"
                             value={pageSize}
-                            onChange={(e) => { setPageSize(Number(e.target.value)); setPage(1); }}
+                            onChange={(e) => {
+                                setPageSize(Number(e.target.value));
+                                setPage(1);
+                            }}
                         >
                             <option value={10}>10</option>
                             <option value={25}>25</option>
@@ -467,28 +621,53 @@ export function Stock() {
                                 type="search"
                                 placeholder="Nhập từ khóa tìm nhanh..."
                                 value={quickSearch}
-                                onChange={(e) => { setQuickSearch(e.target.value); setPage(1); }}
+                                onChange={(e) => {
+                                    setQuickSearch(e.target.value);
+                                    setPage(1);
+                                }}
                             />
                         </span>
                     </label>
                 </div>
 
-                <div className="st-table-scroll" role="region" aria-label="Bảng tồn kho thuốc vật tư" tabIndex={0}>
+                <div
+                    className="st-table-scroll"
+                    role="region"
+                    aria-label="Bảng tồn kho thuốc vật tư"
+                    tabIndex={0}
+                >
                     <table className="st-table">
                         <thead>
                             <tr>
-                                <th scope="col" className="st-col-radio">Chọn</th>
+                                <th scope="col" className="st-col-radio">
+                                    Chọn
+                                </th>
                                 {COLUMNS.map((col) => (
                                     <th
                                         key={col.key}
                                         scope="col"
-                                        className={col.numeric ? 'is-num' : undefined}
+                                        className={
+                                            col.numeric ? 'is-num' : undefined
+                                        }
                                         style={{ minWidth: col.width }}
-                                        aria-sort={sortKey === col.key ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}
+                                        aria-sort={
+                                            sortKey === col.key
+                                                ? sortDir === 'asc'
+                                                    ? 'ascending'
+                                                    : 'descending'
+                                                : 'none'
+                                        }
                                     >
-                                        <button type="button" className="st-sort-btn" onClick={() => toggleSort(col.key)}>
+                                        <button
+                                            type="button"
+                                            className="st-sort-btn"
+                                            onClick={() => toggleSort(col.key)}
+                                        >
                                             <span>{col.label}</span>
-                                            <ArrowUpDown size={12} aria-hidden="true" />
+                                            <ArrowUpDown
+                                                size={12}
+                                                aria-hidden="true"
+                                            />
                                         </button>
                                     </th>
                                 ))}
@@ -504,7 +683,10 @@ export function Stock() {
                                             aria-label={`Lọc theo ${col.label}`}
                                             value={colFilters[col.key] ?? ''}
                                             onChange={(e) => {
-                                                setColFilters((current) => ({ ...current, [col.key]: e.target.value }));
+                                                setColFilters((current) => ({
+                                                    ...current,
+                                                    [col.key]: e.target.value,
+                                                }));
                                                 setPage(1);
                                             }}
                                         />
@@ -519,7 +701,9 @@ export function Stock() {
                                 const rowClasses = [
                                     isSelected ? 'is-selected' : '',
                                     row.daKhoa ? 'is-locked' : '',
-                                ].filter(Boolean).join(' ');
+                                ]
+                                    .filter(Boolean)
+                                    .join(' ');
 
                                 return (
                                     <tr
@@ -533,23 +717,37 @@ export function Stock() {
                                                 name="stock-row-select"
                                                 aria-label={`Chọn ${row.tenThuoc} lô ${row.soLo}`}
                                                 checked={isSelected}
-                                                onChange={() => setSelectedId(row.id)}
+                                                onChange={() =>
+                                                    setSelectedId(row.id)
+                                                }
                                             />
                                         </td>
                                         <td>{row.maThuoc}</td>
                                         <td>{row.tenThuoc}</td>
-                                        <td className="st-cell-wrap">{row.hoatChat}</td>
+                                        <td className="st-cell-wrap">
+                                            {row.hoatChat}
+                                        </td>
                                         <td>{row.hamLuong}</td>
                                         <td>{row.hangSanXuat}</td>
                                         <td>{row.nuocSanXuat}</td>
                                         <td>{row.nhomThuoc}</td>
                                         <td>{row.donVi}</td>
-                                        <td className="is-num st-qty-cell">{quantityFormat.format(row.tonKho)}</td>
-                                        <td className="is-num">{row.giaBan === null ? '—' : moneyFormat.format(row.giaBan)}</td>
+                                        <td className="is-num st-qty-cell">
+                                            {quantityFormat.format(row.tonKho)}
+                                        </td>
+                                        <td className="is-num">
+                                            {row.giaBan === null
+                                                ? '—'
+                                                : moneyFormat.format(
+                                                      row.giaBan,
+                                                  )}
+                                        </td>
                                         <td>{row.soLo}</td>
                                         <td>{formatDateVi(row.hanDung)}</td>
                                         <td>
-                                            <span className={`st-expiry-badge st-expiry--${expiry.level}`}>
+                                            <span
+                                                className={`st-expiry-badge st-expiry--${expiry.level}`}
+                                            >
                                                 {expiry.label}
                                             </span>
                                         </td>
@@ -561,8 +759,12 @@ export function Stock() {
                             })}
                             {pageRows.length === 0 && (
                                 <tr>
-                                    <td colSpan={COLUMNS.length + 1} className="st-empty">
-                                        Không tìm thấy lô thuốc nào phù hợp với điều kiện lọc.
+                                    <td
+                                        colSpan={COLUMNS.length + 1}
+                                        className="st-empty"
+                                    >
+                                        Không tìm thấy lô thuốc nào phù hợp với
+                                        điều kiện lọc.
                                     </td>
                                 </tr>
                             )}
@@ -577,7 +779,10 @@ export function Stock() {
                             ? '0 / 0 lô'
                             : `Hiển thị ${startIndex + 1} – ${Math.min(startIndex + pageSize, filteredRows.length)} / ${filteredRows.length} lô`}
                     </span>
-                    <div className="st-page-buttons" aria-label="Điều hướng trang">
+                    <div
+                        className="st-page-buttons"
+                        aria-label="Điều hướng trang"
+                    >
                         <button
                             type="button"
                             className="st-page-btn"
@@ -587,12 +792,21 @@ export function Stock() {
                         >
                             <ChevronLeft size={15} aria-hidden="true" />
                         </button>
-                        {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+                        {Array.from(
+                            { length: totalPages },
+                            (_, i) => i + 1,
+                        ).map((p) => (
                             <button
                                 key={p}
                                 type="button"
-                                className={p === currentPage ? 'st-page-btn is-current' : 'st-page-btn'}
-                                aria-current={p === currentPage ? 'page' : undefined}
+                                className={
+                                    p === currentPage
+                                        ? 'st-page-btn is-current'
+                                        : 'st-page-btn'
+                                }
+                                aria-current={
+                                    p === currentPage ? 'page' : undefined
+                                }
                                 onClick={() => setPage(p)}
                             >
                                 {p}
@@ -617,7 +831,9 @@ export function Stock() {
                     <DialogHeader>
                         <DialogTitle>Sửa số lượng tồn kho</DialogTitle>
                         <DialogDescription>
-                            {selectedRow ? `${selectedRow.maThuoc} — ${selectedRow.tenThuoc} (Lô ${selectedRow.soLo})` : ''}
+                            {selectedRow
+                                ? `${selectedRow.maThuoc} — ${selectedRow.tenThuoc} (Lô ${selectedRow.soLo})`
+                                : ''}
                         </DialogDescription>
                     </DialogHeader>
                     <form className="grid gap-4" onSubmit={handleSaveQty}>
@@ -644,8 +860,19 @@ export function Stock() {
                             />
                         </label>
                         <DialogFooter>
-                            <button type="button" className="st-btn" onClick={() => setEditQtyOpen(false)}>Hủy</button>
-                            <button type="submit" className="st-btn st-btn--primary">Lưu số lượng</button>
+                            <button
+                                type="button"
+                                className="st-btn"
+                                onClick={() => setEditQtyOpen(false)}
+                            >
+                                Hủy
+                            </button>
+                            <button
+                                type="submit"
+                                className="st-btn st-btn--primary"
+                            >
+                                Lưu số lượng
+                            </button>
                         </DialogFooter>
                     </form>
                 </DialogContent>
@@ -653,4 +880,3 @@ export function Stock() {
         </div>
     );
 }
-

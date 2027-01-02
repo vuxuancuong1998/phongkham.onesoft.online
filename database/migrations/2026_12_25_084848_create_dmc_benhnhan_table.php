@@ -26,7 +26,7 @@ return new class extends Migration
             $table->string('dienthoainguoithan', 20)->nullable();
             $table->string('diachinguoithan', 255)->nullable();
             $table->unsignedBigInteger('csytid')->nullable();
-            $table->string('sdtbenhnhan', 20)->nullable(); 
+            $table->string('sdtbenhnhan', 20)->nullable();
         });
     }
 

@@ -45,6 +45,7 @@ class Gateway
             ['ma_lien_thong_bac_si' => $doctorCode]);
     }
 
+    /** @param array<string, mixed> $payload */
     public function submit(string $token, array $payload): Response
     {
         return $this->request(self::API)->withToken($token)->post('/api/v1/gui-don-thuoc', $payload);

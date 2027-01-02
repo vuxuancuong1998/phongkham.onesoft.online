@@ -49,6 +49,7 @@ class ManagementController extends Controller
                 ->when($keyword !== '', fn ($query) => $query->where(fn ($q) => $q->where('b.tenbenhnhan', 'like', $like)
                     ->when(preg_match('/^(?:BN)?[0-9]+$/iD', $keyword), fn ($q) => $q->orWhere('b.id', (int) preg_replace('/^BN/i', '', $keyword)))))
                 ->orderByDesc('b.id'),
+            default => abort(404),
         };
 
         return Inertia::render('admin/index', [
@@ -135,7 +136,7 @@ class ManagementController extends Controller
                 'password' => $data['password'],
                 'remember_token' => Str::random(60),
             ])->save();
-            Password::broker()->deleteToken($target);
+            Password::deleteToken($target);
             $this->revokeSessions($target);
         });
         Log::notice('Admin reset account password', ['admin_id' => $request->user()->id, 'account_id' => $account->id]);

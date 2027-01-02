@@ -77,6 +77,7 @@ return new class extends Migration
         Schema::dropIfExists('trangthai');
     }
 
+    /** @param array<string, string> $columns */
     private function renameColumns(array $columns): void
     {
         Schema::table('khambenh', function (Blueprint $table) use ($columns) {

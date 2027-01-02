@@ -11,15 +11,15 @@ Bản thiết kế dùng Laravel 13, Fortify, Inertia và React 19. Mẫu giao d
 
 ## Màn hình và quyền
 
-| Màn hình | Tác vụ | Quyền phía Laravel |
-| --- | --- | --- |
-| Đăng nhập | Email, mật khẩu, đặt lại mật khẩu | Fortify, giới hạn số lần thử. Quản trị viên cấp tài khoản nhân viên. |
-| Tổng quan | Ca chờ, ca đang khám, đơn chờ cấp, tồn dưới ngưỡng | Lọc dữ liệu theo vai trò và kho được phân công. |
-| Khám bệnh | Tìm hoặc lập hồ sơ, tạo lượt khám, nhập sinh hiệu, triệu chứng, dị ứng, chẩn đoán và lưu | Lễ tân tạo lượt khám. Bác sĩ phụ trách xem và cập nhật phần lâm sàng. |
-| Kê đơn | Chọn thuốc theo số GPLH hoặc tên, nhập liều, đường dùng, tần suất, số ngày, số lượng và hướng dẫn | Bác sĩ lập và xác nhận đơn. Dược sĩ xem đơn đã xác nhận để cấp. |
-| Kho thuốc | Tra cứu tồn theo kho, mặt hàng, lô và hạn dùng. Xem sổ giao dịch và xử lý cấp thuốc | Dược sĩ xem và thực hiện xuất kho trong phạm vi được phân công. |
-| Nhập thuốc | Nhập nhà cung cấp, chứng từ, mặt hàng, số lô, hạn dùng, đơn vị, số lượng và đơn giá | Nhân viên kho lưu nháp. Người có quyền xác nhận ghi sổ. |
-| Danh mục thuốc | Tra cứu tên, hoạt chất, hàm lượng, dạng bào chế, số GPLH, nguồn và ngày đồng bộ | Nhân viên tra cứu theo vai trò. Quản trị dữ liệu duyệt cập nhật. |
+| Màn hình       | Tác vụ                                                                                            | Quyền phía Laravel                                                    |
+| -------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Đăng nhập      | Email, mật khẩu, đặt lại mật khẩu                                                                 | Fortify, giới hạn số lần thử. Quản trị viên cấp tài khoản nhân viên.  |
+| Tổng quan      | Ca chờ, ca đang khám, đơn chờ cấp, tồn dưới ngưỡng                                                | Lọc dữ liệu theo vai trò và kho được phân công.                       |
+| Khám bệnh      | Tìm hoặc lập hồ sơ, tạo lượt khám, nhập sinh hiệu, triệu chứng, dị ứng, chẩn đoán và lưu          | Lễ tân tạo lượt khám. Bác sĩ phụ trách xem và cập nhật phần lâm sàng. |
+| Kê đơn         | Chọn thuốc theo số GPLH hoặc tên, nhập liều, đường dùng, tần suất, số ngày, số lượng và hướng dẫn | Bác sĩ lập và xác nhận đơn. Dược sĩ xem đơn đã xác nhận để cấp.       |
+| Kho thuốc      | Tra cứu tồn theo kho, mặt hàng, lô và hạn dùng. Xem sổ giao dịch và xử lý cấp thuốc               | Dược sĩ xem và thực hiện xuất kho trong phạm vi được phân công.       |
+| Nhập thuốc     | Nhập nhà cung cấp, chứng từ, mặt hàng, số lô, hạn dùng, đơn vị, số lượng và đơn giá               | Nhân viên kho lưu nháp. Người có quyền xác nhận ghi sổ.               |
+| Danh mục thuốc | Tra cứu tên, hoạt chất, hàm lượng, dạng bào chế, số GPLH, nguồn và ngày đồng bộ                   | Nhân viên tra cứu theo vai trò. Quản trị dữ liệu duyệt cập nhật.      |
 
 ## Luồng nghiệp vụ
 
@@ -30,16 +30,16 @@ Bản thiết kế dùng Laravel 13, Fortify, Inertia và React 19. Mẫu giao d
 
 ## Mô hình dữ liệu
 
-| Bảng | Trường và ràng buộc chính |
-| --- | --- |
-| `users`, `roles`, `role_user` | Nhân viên, vai trò, phạm vi kho. Dùng Laravel Policies cho từng hồ sơ và thao tác. |
-| `patients`, `encounters` | Mã hồ sơ duy nhất, mã lượt khám duy nhất, bác sĩ phụ trách, sinh hiệu, trạng thái và mốc thời gian. |
-| `drug_catalog`, `drug_catalog_versions` | Nguồn, số GPLH chuẩn hóa, tên, hoạt chất, hàm lượng, dạng thuốc, quy cách, trạng thái đối chiếu, ngày lấy và lịch sử thay đổi. |
-| `prescriptions`, `prescription_items` | Lượt khám, người kê, trạng thái, phiên bản thay thế, chỉ dẫn và bản chụp thông tin thuốc. |
-| `warehouses`, `suppliers`, `stock_items`, `stock_batches` | Mã nội bộ liên kết danh mục, đơn vị tồn cơ sở, quy đổi, số lô, hạn dùng và số tồn. |
-| `stock_receipts`, `stock_receipt_items` | Số phiếu, chứng từ, kho, nhà cung cấp và các dòng nhận thuốc. |
-| `dispensations`, `dispensation_items`, `stock_movements` | Cấp thuốc theo dòng đơn và lô, bút toán tăng hoặc giảm, khóa chống ghi trùng, liên kết với chứng từ nguồn. |
-| `catalog_imports`, `audit_events` | Lịch sử lần nhập danh mục, kết quả duyệt, người thực hiện, đối tượng và thời điểm thao tác. |
+| Bảng                                                      | Trường và ràng buộc chính                                                                                                      |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `users`, `roles`, `role_user`                             | Nhân viên, vai trò, phạm vi kho. Dùng Laravel Policies cho từng hồ sơ và thao tác.                                             |
+| `patients`, `encounters`                                  | Mã hồ sơ duy nhất, mã lượt khám duy nhất, bác sĩ phụ trách, sinh hiệu, trạng thái và mốc thời gian.                            |
+| `drug_catalog`, `drug_catalog_versions`                   | Nguồn, số GPLH chuẩn hóa, tên, hoạt chất, hàm lượng, dạng thuốc, quy cách, trạng thái đối chiếu, ngày lấy và lịch sử thay đổi. |
+| `prescriptions`, `prescription_items`                     | Lượt khám, người kê, trạng thái, phiên bản thay thế, chỉ dẫn và bản chụp thông tin thuốc.                                      |
+| `warehouses`, `suppliers`, `stock_items`, `stock_batches` | Mã nội bộ liên kết danh mục, đơn vị tồn cơ sở, quy đổi, số lô, hạn dùng và số tồn.                                             |
+| `stock_receipts`, `stock_receipt_items`                   | Số phiếu, chứng từ, kho, nhà cung cấp và các dòng nhận thuốc.                                                                  |
+| `dispensations`, `dispensation_items`, `stock_movements`  | Cấp thuốc theo dòng đơn và lô, bút toán tăng hoặc giảm, khóa chống ghi trùng, liên kết với chứng từ nguồn.                     |
+| `catalog_imports`, `audit_events`                         | Lịch sử lần nhập danh mục, kết quả duyệt, người thực hiện, đối tượng và thời điểm thao tác.                                    |
 
 Số lượng dùng kiểu decimal theo đơn vị cơ sở, kể cả khi nhập theo hộp hoặc vỉ. Khi xác nhận nhập hoặc cấp, khóa các dòng tồn liên quan trong giao dịch, kiểm tra tồn âm và xử lý an toàn nếu người dùng gửi lại. Ghi nhật ký thao tác theo định danh nội bộ, giới hạn quyền truy cập nhật ký và tránh đưa nội dung hồ sơ vào log kỹ thuật.
 

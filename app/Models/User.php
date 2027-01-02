@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use App\Services\EmailVerificationCode;
 use App\Http\Middleware\ResolveAccountAccess;
+use App\Services\EmailVerificationCode;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -16,6 +16,7 @@ use Illuminate\Support\Carbon;
 use Laravel\Fortify\Contracts\PasskeyUser;
 use Laravel\Fortify\PasskeyAuthenticatable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 /**
  * @property int $id
@@ -41,11 +42,12 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     {
         try {
             app(EmailVerificationCode::class)->send($this);
-        } catch (\Symfony\Component\Mailer\Exception\TransportExceptionInterface $exception) {
+        } catch (TransportExceptionInterface $exception) {
             report($exception);
         }
     }
 
+    /** @return Attribute<int|null, never> */
     protected function csytid(): Attribute
     {
         return Attribute::get(function ($value) {

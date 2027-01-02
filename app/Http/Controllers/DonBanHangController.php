@@ -201,6 +201,7 @@ class DonBanHangController extends Controller
         ])->header('Cache-Control', 'private, no-store');
     }
 
+    /** @return array<string, mixed> */
     private function summary(DonBanDuoc $sale, float $quantity): array
     {
         return [

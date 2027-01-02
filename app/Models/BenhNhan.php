@@ -11,12 +11,14 @@ class BenhNhan extends Model
 
     public const GENDERS = [1 => 'Nam', 2 => 'Nữ', 3 => 'Khác'];
 
+    /** @return HasOne<KhamBenh, $this> */
     public function latestExam(): HasOne
     {
         return $this->hasOne(KhamBenh::class, 'benhnhan_id')
             ->ofMany(['id' => 'max'], fn ($query) => $query->whereNotNull('cannang'));
     }
 
+    /** @return array<string, mixed> */
     public function forExam(): array
     {
         return [
@@ -29,7 +31,7 @@ class BenhNhan extends Model
             'guardian' => $this->tennguoithan ?? '',
             'phone' => $this->sdtbenhnhan ?? '',
             'guardianPhone' => $this->dienthoainguoithan ?? '',
-            'weight' => (string) ($this->latestExam?->cannang ?? ''),
+            'weight' => (string) ($this->latestExam->cannang ?? ''),
         ];
     }
 }

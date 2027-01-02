@@ -10,7 +10,11 @@ type HisSidebarProps = {
     onMobileOpenChange: (open: boolean) => void;
 };
 
-export function HisSidebar({ active, mobileOpen, onMobileOpenChange }: HisSidebarProps) {
+export function HisSidebar({
+    active,
+    mobileOpen,
+    onMobileOpenChange,
+}: HisSidebarProps) {
     const [openGroup, setOpenGroup] = useState<string | null>(null);
     const containerRef = useRef<HTMLDivElement>(null);
 
@@ -20,7 +24,10 @@ export function HisSidebar({ active, mobileOpen, onMobileOpenChange }: HisSideba
 
     useEffect(() => {
         const handlePointerDown = (event: MouseEvent) => {
-            if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+            if (
+                containerRef.current &&
+                !containerRef.current.contains(event.target as Node)
+            ) {
                 setOpenGroup(null);
             }
         };
@@ -62,10 +69,18 @@ export function HisSidebar({ active, mobileOpen, onMobileOpenChange }: HisSideba
                     className="his-nav-toggle"
                     aria-expanded={mobileOpen}
                     aria-controls="his-primary-nav"
-                    aria-label={mobileOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
+                    aria-label={
+                        mobileOpen
+                            ? 'Đóng menu điều hướng'
+                            : 'Mở menu điều hướng'
+                    }
                     onClick={() => onMobileOpenChange(!mobileOpen)}
                 >
-                    {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+                    {mobileOpen ? (
+                        <X size={20} aria-hidden="true" />
+                    ) : (
+                        <Menu size={20} aria-hidden="true" />
+                    )}
                     <span>{mobileOpen ? 'Đóng' : 'Menu'}</span>
                 </button>
             </div>
@@ -82,7 +97,9 @@ export function HisSidebar({ active, mobileOpen, onMobileOpenChange }: HisSideba
                                 key={item.section}
                                 href={sectionUrl(item.section)}
                                 className="his-nav-link"
-                                aria-current={active === item.section ? 'page' : undefined}
+                                aria-current={
+                                    active === item.section ? 'page' : undefined
+                                }
                                 onClick={() => {
                                     setOpenGroup(null);
                                     onMobileOpenChange(false);
@@ -93,12 +110,18 @@ export function HisSidebar({ active, mobileOpen, onMobileOpenChange }: HisSideba
                         );
                     }
 
-                    const isGroupActive = item.children.some((section) => active === section);
+                    const isGroupActive = item.children.some(
+                        (section) => active === section,
+                    );
                     const isOpen = openGroup === item.title;
 
                     return (
                         <div
-                            className={isOpen ? 'his-nav-group is-open' : 'his-nav-group'}
+                            className={
+                                isOpen
+                                    ? 'his-nav-group is-open'
+                                    : 'his-nav-group'
+                            }
                             key={item.title}
                         >
                             <button
@@ -107,19 +130,35 @@ export function HisSidebar({ active, mobileOpen, onMobileOpenChange }: HisSideba
                                 aria-expanded={isOpen}
                                 aria-haspopup="true"
                                 data-active={isGroupActive ? 'true' : undefined}
-                                onClick={() => setOpenGroup((prev) => (prev === item.title ? null : item.title))}
+                                onClick={() =>
+                                    setOpenGroup((prev) =>
+                                        prev === item.title ? null : item.title,
+                                    )
+                                }
                             >
                                 <span>{item.title}</span>
-                                <ChevronDown size={16} className="his-nav-chevron" aria-hidden="true" />
+                                <ChevronDown
+                                    size={16}
+                                    className="his-nav-chevron"
+                                    aria-hidden="true"
+                                />
                             </button>
 
-                            <div className="his-nav-group-items" role="group" aria-label={item.title}>
+                            <div
+                                className="his-nav-group-items"
+                                role="group"
+                                aria-label={item.title}
+                            >
                                 {item.children.map((section) => (
                                     <Link
                                         key={section}
                                         href={sectionUrl(section)}
                                         className="his-nav-sublink"
-                                        aria-current={active === section ? 'page' : undefined}
+                                        aria-current={
+                                            active === section
+                                                ? 'page'
+                                                : undefined
+                                        }
                                         onClick={() => {
                                             setOpenGroup(null);
                                             onMobileOpenChange(false);

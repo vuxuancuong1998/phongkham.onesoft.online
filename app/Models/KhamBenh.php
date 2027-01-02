@@ -5,9 +5,19 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use stdClass;
 
+/**
+ * @property string $khoa_yeucau
+ * @property Carbon $thoidiemkham
+ * @property string|null $gia_cong_kham
+ * @property array<int, array<string, mixed>>|null $chandoan_kemtheo
+ * @property int|null $icd_chinh_id
+ * @property float|string|null $cannang
+ */
 class KhamBenh extends Model
 {
     public const CREATED_AT = 'ngaytao';
@@ -30,6 +40,7 @@ class KhamBenh extends Model
 
     protected $table = 'khambenh';
 
+    /** @return array<string, string> */
     protected function casts(): array
     {
         return [
@@ -39,26 +50,31 @@ class KhamBenh extends Model
         ];
     }
 
+    /** @return BelongsTo<BenhNhan, $this> */
     public function patient(): BelongsTo
     {
         return $this->belongsTo(BenhNhan::class, 'benhnhan_id');
     }
 
+    /** @return BelongsTo<TrangThai, $this> */
     public function trangThai(): BelongsTo
     {
         return $this->belongsTo(TrangThai::class, 'trangthai_id');
     }
 
+    /** @return BelongsTo<User, $this> */
     public function bacSi(): BelongsTo
     {
         return $this->belongsTo(User::class, 'nguoi_kham_id');
     }
 
+    /** @return HasOne<DotDieuTri, $this> */
     public function dotDieuTri(): HasOne
     {
         return $this->hasOne(DotDieuTri::class, 'khambenh_id');
     }
 
+    /** @return array<string, mixed> */
     public function forExam(): array
     {
         return [
@@ -99,6 +115,7 @@ class KhamBenh extends Model
         }
     }
 
+    /** @return array{fields: array<string, mixed>, primary: stdClass|null, secondary: array<int, array<string, mixed>>} */
     public function clinicalData(): array
     {
         return [

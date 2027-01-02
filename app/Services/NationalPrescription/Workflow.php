@@ -12,6 +12,7 @@ use App\Policies\NationalPrescriptionPolicy;
 use App\Repositories\NationalPrescriptionRepository;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use stdClass;
 
 class Workflow
 {
@@ -77,7 +78,7 @@ class Workflow
 
                 return;
             }
-            KhamBenh::findOrFail($order->khambenh_id)->kiemTraConMo();
+            KhamBenh::findOrFail((int) $order->khambenh_id)->kiemTraConMo();
             if ($action !== 'CANCEL' || ($sync && ($sync->sync_status !== Sync::DRAFT || $sync->retry_count > 0))) {
                 $this->invalid('Cần xác minh kết quả liên thông trước khi hủy, sửa hoặc thay thế.');
             }
@@ -93,6 +94,7 @@ class Workflow
         }, 3);
     }
 
+    /** @return array<string, mixed> */
     public function preview(User $user, int $id): array
     {
         return DB::transaction(function () use ($user, $id) {
@@ -116,15 +118,15 @@ class Workflow
         return $config->code_prefix.str_pad($serial, 7, '0', STR_PAD_LEFT).'-c';
     }
 
-    private function lockedOrder(User $user, int $id): object
+    private function lockedOrder(User $user, int $id): stdClass
     {
         $query = $this->orders->orders($user->csytid)->where('p.id', $id)->whereNull('p.deleted_at');
         $order = $query->first(['p.*']);
-        abort_unless($order, 404);
+        abort_unless($order !== null, 404);
         abort_unless($this->policy->manageOrder($user, $order), 403);
-        KhamBenh::lockForUpdate()->findOrFail($order->khambenh_id);
+        KhamBenh::lockForUpdate()->findOrFail((int) $order->khambenh_id);
         $locked = DB::table('phieu_chidinh')->where('id', $id)->whereNull('deleted_at')->lockForUpdate()->first();
-        abort_unless($locked, 404);
+        abort_unless($locked !== null, 404);
 
         return $locked;
     }

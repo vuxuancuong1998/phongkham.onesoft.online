@@ -23,19 +23,44 @@ import { SummaryClinical } from './examination/source/summary-clinical';
 import { SummaryFees } from './examination/source/summary-fees';
 import { SummaryMedication } from './examination/source/summary-medication';
 import { examRequest } from './examination/exam-api';
-import type { ClinicalFields, ExamFee, ExamVisit, IcdEntry, PatientRecord } from './examination/exam-api';
-import { diagnosisText, orderPrintUrl, useExamOrders } from './examination/exam-orders';
-import type { DrugOrder, OrderUi, ServiceOrder } from './examination/exam-orders';
+import type {
+    ClinicalFields,
+    ExamFee,
+    ExamVisit,
+    IcdEntry,
+    PatientRecord,
+} from './examination/exam-api';
+import {
+    diagnosisText,
+    orderPrintUrl,
+    useExamOrders,
+} from './examination/exam-orders';
+import type {
+    DrugOrder,
+    OrderUi,
+    ServiceOrder,
+} from './examination/exam-orders';
 import '../../../../css/his-examination.css';
 
-const initiallyCollapsed = ['kq-mat', 'kq-rhm', 'kq-tmh', 'kq-thai', 'kq-ravien'];
+const initiallyCollapsed = [
+    'kq-mat',
+    'kq-rhm',
+    'kq-tmh',
+    'kq-thai',
+    'kq-ravien',
+];
 
 export function Examination() {
-    const { auth, adminClinic } = usePage<{ auth: Auth; adminClinic?: { id: number } | null }>().props;
+    const { auth, adminClinic } = usePage<{
+        auth: Auth;
+        adminClinic?: { id: number } | null;
+    }>().props;
     const clinicId = adminClinic?.id;
     const userId = auth.user.id;
     const [patient, setPatient] = useState(emptyPatient);
-    const [requestKey, setRequestKey] = useState<string>(() => crypto.randomUUID());
+    const [requestKey, setRequestKey] = useState<string>(() =>
+        crypto.randomUUID(),
+    );
     const [formVersion, setFormVersion] = useState(0);
     const [fields, setFields] = useState<ClinicalFields>({});
     const [visit, setVisit] = useState<ExamVisit>();
@@ -44,9 +69,14 @@ export function Examination() {
     const [busy, setBusy] = useState(false);
     const [busyLabel, setBusyLabel] = useState('');
     const [error, setError] = useState('');
-    const [activeTab, setActiveTab] = useState<ExamTab>(() => getExamTab(new URLSearchParams(window.location.search).get('tab')));
+    const [activeTab, setActiveTab] = useState<ExamTab>(() =>
+        getExamTab(new URLSearchParams(window.location.search).get('tab')),
+    );
     const [serviceTab, setServiceTab] = useState('dang-cd');
-    const [editingOrder, setEditingOrder] = useState<{ order: ServiceOrder | DrugOrder; version: number }>();
+    const [editingOrder, setEditingOrder] = useState<{
+        order: ServiceOrder | DrugOrder;
+        version: number;
+    }>();
     const [summaryTab, setSummaryTab] = useState('kham-tong-hop');
     const [collapsed, setCollapsed] = useState(initiallyCollapsed);
     const [primary, setPrimary] = useState<IcdEntry>();
@@ -55,13 +85,21 @@ export function Examination() {
     const pendingVisitKeys = useRef(new Map<number, string>());
     const [examFees, setExamFees] = useState<ExamFee[]>();
     const orderSession = useExamOrders(visit?.id);
-    const services = orderSession.data?.orders.filter((order): order is ServiceOrder => order.type === 'dich_vu') ?? [];
-    const prescriptions = orderSession.data?.orders.filter((order): order is DrugOrder => order.type === 'thuoc') ?? [];
+    const services =
+        orderSession.data?.orders.filter(
+            (order): order is ServiceOrder => order.type === 'dich_vu',
+        ) ?? [];
+    const prescriptions =
+        orderSession.data?.orders.filter(
+            (order): order is DrugOrder => order.type === 'thuoc',
+        ) ?? [];
 
     useEffect(() => {
         const request = new AbortController();
         examRequest<ExamFee[]>('cong-kham', { signal: request.signal })
-            .then((fees) => { if (!request.signal.aborted) setExamFees(fees); })
+            .then((fees) => {
+                if (!request.signal.aborted) setExamFees(fees);
+            })
             .catch((failure: Error) => {
                 if (request.signal.aborted) return;
                 setExamFees([]);
@@ -86,16 +124,29 @@ export function Examination() {
             const preview = print ? window.open('about:blank', '_blank') : null;
             if (preview) preview.opener = null;
             setBusy(true);
-            setBusyLabel(type === 'thuoc' ? 'Đang lưu chỉ định thuốc, vật tư…' : 'Đang lưu chỉ định dịch vụ…');
+            setBusyLabel(
+                type === 'thuoc'
+                    ? 'Đang lưu chỉ định thuốc, vật tư…'
+                    : 'Đang lưu chỉ định dịch vụ…',
+            );
             setError('');
             setStatus('');
             try {
-                const savedId = await orderSession.save(type, payload, templateName, orderId);
+                const savedId = await orderSession.save(
+                    type,
+                    payload,
+                    templateName,
+                    orderId,
+                );
                 if (preview && visit && savedId) {
-                    preview.location.replace(orderPrintUrl(visit.id, type, savedId));
+                    preview.location.replace(
+                        orderPrintUrl(visit.id, type, savedId),
+                    );
                 } else if (print) {
                     preview?.close();
-                    toast.info('Có thể mở lại bản in từ tab Kết quả khám tổng hợp.');
+                    toast.info(
+                        'Có thể mở lại bản in từ tab Kết quả khám tổng hợp.',
+                    );
                 }
             } catch (failure) {
                 preview?.close();
@@ -107,52 +158,87 @@ export function Examination() {
         },
     };
 
-    const chips = <DiagnosisChips items={secondary.map(({ code, name }) => `${code} - ${name}`)} onRemove={readOnly ? undefined : (index) => {
-        setSecondary((current) => current.filter((_, position) => position !== index));
-    }} />;
+    const chips = (
+        <DiagnosisChips
+            items={secondary.map(({ code, name }) => `${code} - ${name}`)}
+            onRemove={
+                readOnly
+                    ? undefined
+                    : (index) => {
+                          setSecondary((current) =>
+                              current.filter(
+                                  (_, position) => position !== index,
+                              ),
+                          );
+                      }
+            }
+        />
+    );
 
-    const selectVisit = useCallback((exam: ExamVisit | undefined) => {
-        setVisit(exam);
-        const key = activeVisitKey(userId, clinicId);
-        if (exam) {
-            sessionStorage.setItem(key, String(exam.id));
-        } else {
-            sessionStorage.removeItem(key);
-        }
-    }, [userId, clinicId]);
+    const selectVisit = useCallback(
+        (exam: ExamVisit | undefined) => {
+            setVisit(exam);
+            const key = activeVisitKey(userId, clinicId);
+            if (exam) {
+                sessionStorage.setItem(key, String(exam.id));
+            } else {
+                sessionStorage.removeItem(key);
+            }
+        },
+        [userId, clinicId],
+    );
 
-    const openExam = useCallback((selected: ExamPatient, record?: PatientRecord, tab: ExamTab = 'kham-lamsan') => {
-        setPatient({ ...selected, weight: String(record?.fields.weight ?? '') });
-        setRequestKey(record?.requestKey ?? crypto.randomUUID());
-        setFormVersion((current) => current + 1);
-        setFields(record?.fields ?? {});
-        selectVisit(record?.exam ?? undefined);
-        setOtherClinician(Boolean(record?.exam && !record.requestKey));
-        setEditingOrder(undefined);
-        setServiceTab('dang-cd');
-        setSummaryTab('kham-tong-hop');
-        setCollapsed(initiallyCollapsed);
-        setPrimary(record?.primary ?? undefined);
-        setSecondary(record?.secondary ?? []);
-        setActiveTab(tab);
-        setStatus('');
-        setError('');
-    }, [selectVisit]);
+    const openExam = useCallback(
+        (
+            selected: ExamPatient,
+            record?: PatientRecord,
+            tab: ExamTab = 'kham-lamsan',
+        ) => {
+            setPatient({
+                ...selected,
+                weight: String(record?.fields.weight ?? ''),
+            });
+            setRequestKey(record?.requestKey ?? crypto.randomUUID());
+            setFormVersion((current) => current + 1);
+            setFields(record?.fields ?? {});
+            selectVisit(record?.exam ?? undefined);
+            setOtherClinician(Boolean(record?.exam && !record.requestKey));
+            setEditingOrder(undefined);
+            setServiceTab('dang-cd');
+            setSummaryTab('kham-tong-hop');
+            setCollapsed(initiallyCollapsed);
+            setPrimary(record?.primary ?? undefined);
+            setSecondary(record?.secondary ?? []);
+            setActiveTab(tab);
+            setStatus('');
+            setError('');
+        },
+        [selectVisit],
+    );
 
     useEffect(() => {
-        const activeVisitId = Number(sessionStorage.getItem(activeVisitKey(userId, clinicId)));
+        const activeVisitId = Number(
+            sessionStorage.getItem(activeVisitKey(userId, clinicId)),
+        );
         if (!Number.isSafeInteger(activeVisitId) || activeVisitId < 1) return;
 
         const controller = new AbortController();
-        const tab = getExamTab(new URLSearchParams(window.location.search).get('tab'));
+        const tab = getExamTab(
+            new URLSearchParams(window.location.search).get('tab'),
+        );
         setBusy(true);
         setBusyLabel('Đang tải lại lượt khám đang mở…');
-        examRequest<PatientRecord>(`luot-kham/${activeVisitId}/ho-so`, { signal: controller.signal })
+        examRequest<PatientRecord>(`luot-kham/${activeVisitId}/ho-so`, {
+            signal: controller.signal,
+        })
             .then((record) => {
-                if (!controller.signal.aborted) openExam(record.patient, record, tab);
-            }).catch((failure: Error) => {
+                if (!controller.signal.aborted)
+                    openExam(record.patient, record, tab);
+            })
+            .catch((failure: Error) => {
                 if (!controller.signal.aborted) setError(failure.message);
-            }).finally(() => {
+            })
+            .finally(() => {
                 if (controller.signal.aborted) return;
                 setBusy(false);
                 setBusyLabel('');
@@ -173,7 +259,9 @@ export function Examination() {
         setStatus('');
         const query = selected.examId ? `?luot_kham_id=${selected.examId}` : '';
         try {
-            const record = await examRequest<PatientRecord>(`benh-nhan/${selected.id}/ho-so-kham${query}`);
+            const record = await examRequest<PatientRecord>(
+                `benh-nhan/${selected.id}/ho-so-kham${query}`,
+            );
             openExam(record.patient, record);
         } catch (failure) {
             const message = (failure as Error).message;
@@ -185,15 +273,22 @@ export function Examination() {
         }
     }
 
-    async function savePatient(updated: ExamPatient, congKhamId: number | null) {
+    async function savePatient(
+        updated: ExamPatient,
+        congKhamId: number | null,
+    ) {
         if (busy || readOnly) return;
         setBusy(true);
         setBusyLabel('Đang lưu hồ sơ bệnh nhân…');
         setError('');
         setStatus('');
         try {
-            const result = await examRequest<{ patient: ExamPatient; exam: ExamVisit }>('luot-kham', {
-                method: 'POST', body: JSON.stringify({ ...updated, requestKey, congKhamId }),
+            const result = await examRequest<{
+                patient: ExamPatient;
+                exam: ExamVisit;
+            }>('luot-kham', {
+                method: 'POST',
+                body: JSON.stringify({ ...updated, requestKey, congKhamId }),
             });
             setPatient({ ...result.patient, weight: updated.weight });
             selectVisit(result.exam);
@@ -214,19 +309,29 @@ export function Examination() {
     async function startNewVisit() {
         if (busy || patient.id === null) return;
         const patientId = patient.id;
-        const key = pendingVisitKeys.current.get(patientId) ?? crypto.randomUUID();
+        const key =
+            pendingVisitKeys.current.get(patientId) ?? crypto.randomUUID();
         pendingVisitKeys.current.set(patientId, key);
         setBusy(true);
         setBusyLabel('Đang tạo lượt khám mới…');
         setError('');
         setStatus('');
         try {
-            const result = await examRequest<{ patient: ExamPatient; exam: ExamVisit }>(`benh-nhan/${patientId}/luot-kham`, {
+            const result = await examRequest<{
+                patient: ExamPatient;
+                exam: ExamVisit;
+            }>(`benh-nhan/${patientId}/luot-kham`, {
                 method: 'POST',
                 body: JSON.stringify({ requestKey: key }),
             });
             pendingVisitKeys.current.delete(patientId);
-            openExam(result.patient, { ...result, requestKey: key, fields: {}, primary: null, secondary: [] });
+            openExam(result.patient, {
+                ...result,
+                requestKey: key,
+                fields: {},
+                primary: null,
+                secondary: [],
+            });
             const message = 'Đã tạo lượt khám và đợt điều trị mới.';
             setStatus(message);
             toast.success(message);
@@ -247,10 +352,17 @@ export function Examination() {
         setError('');
         setStatus('');
         try {
-            const updated = await examRequest<ExamVisit>(`luot-kham/${visit.id}`, {
-                method: 'PATCH',
-                body: JSON.stringify({ ...fields, primary_icd_id: primary?.id ?? null, secondary_icd_ids: secondary.map(({ id }) => id) }),
-            });
+            const updated = await examRequest<ExamVisit>(
+                `luot-kham/${visit.id}`,
+                {
+                    method: 'PATCH',
+                    body: JSON.stringify({
+                        ...fields,
+                        primary_icd_id: primary?.id ?? null,
+                        secondary_icd_ids: secondary.map(({ id }) => id),
+                    }),
+                },
+            );
             setVisit(updated);
             orderSession.reload();
             const message = 'Đã lưu thông tin khám lâm sàng.';
@@ -277,7 +389,10 @@ export function Examination() {
         setBusyLabel('Đang mở lại bệnh án…');
         setError('');
         try {
-            const { exam } = await examRequest<{ exam: ExamVisit }>(`luot-kham/${visit.id}/xu-tri/mo-lai`, { method: 'PATCH' });
+            const { exam } = await examRequest<{ exam: ExamVisit }>(
+                `luot-kham/${visit.id}/xu-tri/mo-lai`,
+                { method: 'PATCH' },
+            );
             selectVisit(exam);
             orderSession.reload();
             toast.success('Đã mở lại bệnh án.');
@@ -293,10 +408,15 @@ export function Examination() {
 
     function editOrder(order: ServiceOrder | DrugOrder) {
         if (!orderUi.editable) return;
-        setEditingOrder((current) => ({ order, version: (current?.version ?? 0) + 1 }));
+        setEditingOrder((current) => ({
+            order,
+            version: (current?.version ?? 0) + 1,
+        }));
         setStatus('');
         setError('');
-        setActiveTab(order.type === 'thuoc' ? 'chidinh-thuoc-vt' : 'chidinh-dv');
+        setActiveTab(
+            order.type === 'thuoc' ? 'chidinh-thuoc-vt' : 'chidinh-dv',
+        );
         if (order.type === 'dich_vu') setServiceTab('dang-cd');
     }
 
@@ -305,8 +425,10 @@ export function Examination() {
         setActiveTab('ket-qua');
     }
 
-    const editingService = editingOrder?.order.type === 'dich_vu' ? editingOrder : undefined;
-    const editingDrug = editingOrder?.order.type === 'thuoc' ? editingOrder : undefined;
+    const editingService =
+        editingOrder?.order.type === 'dich_vu' ? editingOrder : undefined;
+    const editingDrug =
+        editingOrder?.order.type === 'thuoc' ? editingOrder : undefined;
 
     function handleAction(event: MouseEvent<HTMLDivElement>) {
         if (!(event.target instanceof Element)) return;
@@ -321,41 +443,93 @@ export function Examination() {
         } else if (kqSubtab) {
             setSummaryTab(kqSubtab);
         } else if (collapseTarget) {
-            setCollapsed((current) => current.includes(collapseTarget)
-                ? current.filter((id) => id !== collapseTarget)
-                : [...current, collapseTarget]);
+            setCollapsed((current) =>
+                current.includes(collapseTarget)
+                    ? current.filter((id) => id !== collapseTarget)
+                    : [...current, collapseTarget],
+            );
         } else {
-            setStatus('Thao tác này chưa kết nối với nghiệp vụ Laravel. Dữ liệu mẫu chưa được lưu.');
+            setStatus(
+                'Thao tác này chưa kết nối với nghiệp vụ Laravel. Dữ liệu mẫu chưa được lưu.',
+            );
         }
     }
 
     return (
         <div className="his-exam-source" onClick={handleAction}>
             <div className="kb-workspace" aria-busy={busy}>
-                <ExamTabbar active={activeTab} onSelect={(tab) => { setActiveTab(tab); setStatus(''); }}
-                    onPayment={visit && !busy ? () => goToPayment(visit) : undefined}>
+                <ExamTabbar
+                    active={activeTab}
+                    onSelect={(tab) => {
+                        setActiveTab(tab);
+                        setStatus('');
+                    }}
+                    onPayment={
+                        visit && !busy ? () => goToPayment(visit) : undefined
+                    }
+                >
                     <PatientSearch onSelect={selectPatient} disabled={busy} />
                 </ExamTabbar>
                 {busy && (
-                    <div className="his-processing-bar" role="status" aria-live="polite">
+                    <div
+                        className="his-processing-bar"
+                        role="status"
+                        aria-live="polite"
+                    >
                         <Spinner aria-hidden="true" />
                         <span>{busyLabel || 'Đang xử lý dữ liệu…'}</span>
                     </div>
                 )}
-                {(error || orderSession.error) && <p className="his-exam-status" role="alert">{error || orderSession.error}</p>}
+                {(error || orderSession.error) && (
+                    <p className="his-exam-status" role="alert">
+                        {error || orderSession.error}
+                    </p>
+                )}
                 <div className="kb-layout">
-                    {activeTab === 'danh-sach-benh-nhan' && <PatientList onSelect={selectPatient} disabled={busy} />}
-                    <section key={formVersion} className="kb-content" aria-label="Hồ sơ khám bệnh"
-                        hidden={activeTab === 'danh-sach-benh-nhan'}>
-                        <PatientBanner patient={patient} visit={visit} total={orderSession.data?.total}
-                            totalIncomplete={orderSession.data?.totalIncomplete} costs={orderSession.data?.costs} />
-                        {status && <p className="his-exam-status" role="status">{status}</p>}
+                    {activeTab === 'danh-sach-benh-nhan' && (
+                        <PatientList onSelect={selectPatient} disabled={busy} />
+                    )}
+                    <section
+                        key={formVersion}
+                        className="kb-content"
+                        aria-label="Hồ sơ khám bệnh"
+                        hidden={activeTab === 'danh-sach-benh-nhan'}
+                    >
+                        <PatientBanner
+                            patient={patient}
+                            visit={visit}
+                            total={orderSession.data?.total}
+                            totalIncomplete={orderSession.data?.totalIncomplete}
+                            costs={orderSession.data?.costs}
+                        />
+                        {status && (
+                            <p className="his-exam-status" role="status">
+                                {status}
+                            </p>
+                        )}
                         <div hidden={activeTab !== 'kham-lamsan'}>
-                            {otherClinician && <p className="his-exam-status">Lượt khám do tài khoản khác lập. Bạn có thể xem hồ sơ hoặc tạo lượt mới.</p>}
-                            {visit?.closed && <p className="his-exam-status">Lượt khám đã kết thúc. Mở lại bệnh án để chỉnh sửa.</p>}
-                            <PatientDetails patient={patient} visit={visit} examFees={examFees}
-                                onSave={savePatient} onNew={() => openExam(emptyPatient())}
-                                onNewVisit={visit ? startNewVisit : undefined} busy={busy} readOnly={readOnly} />
+                            {otherClinician && (
+                                <p className="his-exam-status">
+                                    Lượt khám do tài khoản khác lập. Bạn có thể
+                                    xem hồ sơ hoặc tạo lượt mới.
+                                </p>
+                            )}
+                            {visit?.closed && (
+                                <p className="his-exam-status">
+                                    Lượt khám đã kết thúc. Mở lại bệnh án để
+                                    chỉnh sửa.
+                                </p>
+                            )}
+                            <PatientDetails
+                                patient={patient}
+                                visit={visit}
+                                examFees={examFees}
+                                onSave={savePatient}
+                                onNew={() => openExam(emptyPatient())}
+                                onNewVisit={visit ? startNewVisit : undefined}
+                                busy={busy}
+                                readOnly={readOnly}
+                            />
                             <ClinicalExam
                                 fields={fields}
                                 readOnly={readOnly}
@@ -363,35 +537,111 @@ export function Examination() {
                                 primary={primary}
                                 secondary={secondary}
                                 onPrimary={setPrimary}
-                                onSecondary={(entry) => setSecondary((current) => [...current, entry])}
+                                onSecondary={(entry) =>
+                                    setSecondary((current) => [
+                                        ...current,
+                                        entry,
+                                    ])
+                                }
                                 collapsed={collapsed}
                                 weight={patient.weight}
-                                onWeightChange={(weight) => setPatient((current) => ({ ...current, weight }))}
+                                onWeightChange={(weight) =>
+                                    setPatient((current) => ({
+                                        ...current,
+                                        weight,
+                                    }))
+                                }
                                 visit={visit}
                                 busy={busy}
                                 onSave={saveClinical}
                                 onProcessed={goToPayment}
-                                onReopen={visit?.closed && !otherClinician ? reopenVisit : undefined}
+                                onReopen={
+                                    visit?.closed && !otherClinician
+                                        ? reopenVisit
+                                        : undefined
+                                }
                             />
                         </div>
                         <div hidden={activeTab !== 'chidinh-dv'}>
-                            <SourceServiceOrders key={editingService?.version ?? 'new'} {...orderUi} subTab={serviceTab}
-                                editing={editingService?.order.type === 'dich_vu' ? editingService.order : undefined}
-                                onAdd={() => setServiceTab('dang-cd')} onCancel={finishOrderEdit}
-                                onSaved={editingService ? finishOrderEdit : () => setServiceTab('da-cd')} />
+                            <SourceServiceOrders
+                                key={editingService?.version ?? 'new'}
+                                {...orderUi}
+                                subTab={serviceTab}
+                                editing={
+                                    editingService?.order.type === 'dich_vu'
+                                        ? editingService.order
+                                        : undefined
+                                }
+                                onAdd={() => setServiceTab('dang-cd')}
+                                onCancel={finishOrderEdit}
+                                onSaved={
+                                    editingService
+                                        ? finishOrderEdit
+                                        : () => setServiceTab('da-cd')
+                                }
+                            />
                         </div>
                         <div hidden={activeTab !== 'chidinh-thuoc-vt'}>
-                            <PrescriptionOrders key={editingDrug?.version ?? 'new'} {...orderUi}
-                                editing={editingDrug?.order.type === 'thuoc' ? editingDrug.order : undefined}
-                                onCancel={finishOrderEdit} onUpdated={finishOrderEdit} />
+                            <PrescriptionOrders
+                                key={editingDrug?.version ?? 'new'}
+                                {...orderUi}
+                                editing={
+                                    editingDrug?.order.type === 'thuoc'
+                                        ? editingDrug.order
+                                        : undefined
+                                }
+                                onCancel={finishOrderEdit}
+                                onUpdated={finishOrderEdit}
+                            />
                         </div>
                         <div hidden={activeTab !== 'ket-qua'}>
-                            <SourceVisitSummary subTab={summaryTab} serviceCount={services.reduce((sum, order) => sum + order.rows.length, 0) + (visit?.examFee ? 1 : 0)} drugCount={prescriptions.length} body={
-                                summaryTab === 'cong-kham' ? <SummaryFees orders={services} visit={visit} doctor={orderSession.data?.doctor} onEdit={orderUi.editable ? editOrder : undefined} />
-                                    : summaryTab === 'thuoc' ? <SummaryMedication orders={prescriptions} visitId={visit?.id} onEdit={orderUi.editable ? editOrder : undefined} />
-                                        : <SummaryClinical collapsed={collapsed} data={orderSession.data}
-                                            readOnlyDiagnoses={<DiagnosisChips items={(orderSession.data?.secondary ?? []).map(diagnosisText)} />} />
-                            } />
+                            <SourceVisitSummary
+                                subTab={summaryTab}
+                                serviceCount={
+                                    services.reduce(
+                                        (sum, order) => sum + order.rows.length,
+                                        0,
+                                    ) + (visit?.examFee ? 1 : 0)
+                                }
+                                drugCount={prescriptions.length}
+                                body={
+                                    summaryTab === 'cong-kham' ? (
+                                        <SummaryFees
+                                            orders={services}
+                                            visit={visit}
+                                            doctor={orderSession.data?.doctor}
+                                            onEdit={
+                                                orderUi.editable
+                                                    ? editOrder
+                                                    : undefined
+                                            }
+                                        />
+                                    ) : summaryTab === 'thuoc' ? (
+                                        <SummaryMedication
+                                            orders={prescriptions}
+                                            visitId={visit?.id}
+                                            onEdit={
+                                                orderUi.editable
+                                                    ? editOrder
+                                                    : undefined
+                                            }
+                                        />
+                                    ) : (
+                                        <SummaryClinical
+                                            collapsed={collapsed}
+                                            data={orderSession.data}
+                                            readOnlyDiagnoses={
+                                                <DiagnosisChips
+                                                    items={(
+                                                        orderSession.data
+                                                            ?.secondary ?? []
+                                                    ).map(diagnosisText)}
+                                                />
+                                            }
+                                        />
+                                    )
+                                }
+                            />
                         </div>
                     </section>
                 </div>

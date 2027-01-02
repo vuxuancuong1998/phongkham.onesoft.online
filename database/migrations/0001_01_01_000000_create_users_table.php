@@ -20,7 +20,7 @@ return new class extends Migration
             $table->integer('csytid')->unique();
             $table->rememberToken();
             $table->timestamps();
-            
+
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {

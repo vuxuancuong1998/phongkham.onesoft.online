@@ -61,6 +61,5 @@ export default function ConfirmPassword() {
 
 ConfirmPassword.layout = {
     title: 'Xác nhận mật khẩu',
-    description:
-        'Xác nhận mật khẩu để mở phần cài đặt bảo mật.',
+    description: 'Xác nhận mật khẩu để mở phần cài đặt bảo mật.',
 };

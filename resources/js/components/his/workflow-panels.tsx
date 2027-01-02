@@ -7,7 +7,10 @@ type WorkflowPanel = {
     content: ReactNode;
 };
 
-export function WorkflowPanels({ label, panels }: {
+export function WorkflowPanels({
+    label,
+    panels,
+}: {
     label: string;
     panels: [WorkflowPanel, ...WorkflowPanel[]];
 }) {
@@ -30,7 +33,12 @@ export function WorkflowPanels({ label, panels }: {
                 ))}
             </div>
             {panels.map(({ id, label: panelLabel, content }) => (
-                <section key={id} id={`${prefix}-${id}`} aria-label={panelLabel} hidden={active !== id}>
+                <section
+                    key={id}
+                    id={`${prefix}-${id}`}
+                    aria-label={panelLabel}
+                    hidden={active !== id}
+                >
                     {content}
                 </section>
             ))}

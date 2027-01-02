@@ -1,11 +1,28 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, Download, MoreVertical, Printer } from 'lucide-react';
+import {
+    ChevronLeft,
+    ChevronRight,
+    Download,
+    MoreVertical,
+    Printer,
+} from 'lucide-react';
 import { toast } from 'sonner';
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from '@/components/ui/dialog';
 import { DrugDetailTab } from './drug-catalog/drug-detail-tab';
 import { hisRequest } from '@/lib/his-request';
 import { formatPrice, moneyFormat } from './drug-catalog/types';
-import type { DrugCatalogItem, DrugGroup, DrugLogEntry } from './drug-catalog/types';
+import type {
+    DrugCatalogItem,
+    DrugGroup,
+    DrugLogEntry,
+} from './drug-catalog/types';
 import '../../../../css/his-drug-catalog.css';
 
 type DrugTab = 'danh-sach' | 'chi-tiet' | 'tuong-tac' | 'log' | 'lien-thong';
@@ -39,7 +56,12 @@ const COLUMNS: ColumnDef[] = [
     { key: 'giaBan', label: 'Giá bán', numeric: true, width: '92px' },
     { key: 'giaNhanDan', label: 'Giá nhân dân', numeric: true, width: '108px' },
     { key: 'nhomThau', label: 'Nhóm thầu', width: '88px' },
-    { key: 'giaNuocNgoai', label: 'Giá nước ngoài', numeric: true, width: '112px' },
+    {
+        key: 'giaNuocNgoai',
+        label: 'Giá nước ngoài',
+        numeric: true,
+        width: '112px',
+    },
     { key: 'trangThai', label: 'Trạng thái', width: '126px' },
     { key: 'goiThau', label: 'Gói thầu', width: '78px' },
     { key: 'qdThau', label: 'QĐ thầu', width: '112px' },
@@ -59,16 +81,22 @@ const catalogUrl = '/his/duoc/danh-muc';
 
 export function DrugCatalog() {
     const [activeTab, setActiveTab] = useState<DrugTab>('danh-sach');
-    const [{ items, groups, logs, autoCode }, setCatalog] = useState<CatalogData>({
-        items: [], groups: [], logs: [], autoCode: false,
-    });
+    const [{ items, groups, logs, autoCode }, setCatalog] =
+        useState<CatalogData>({
+            items: [],
+            groups: [],
+            logs: [],
+            autoCode: false,
+        });
     const [busy, setBusy] = useState(false);
 
     useEffect(() => {
         const controller = new AbortController();
-        hisRequest<CatalogData>(catalogUrl, { signal: controller.signal }).then(setCatalog).catch((error: Error) => {
-            if (!controller.signal.aborted) toast.error(error.message);
-        });
+        hisRequest<CatalogData>(catalogUrl, { signal: controller.signal })
+            .then(setCatalog)
+            .catch((error: Error) => {
+                if (!controller.signal.aborted) toast.error(error.message);
+            });
         return () => controller.abort();
     }, []);
 
@@ -76,7 +104,9 @@ export function DrugCatalog() {
     const [groupFilter, setGroupFilter] = useState('');
     const [keyword, setKeyword] = useState('');
     const [statusFilter, setStatusFilter] = useState('Đang hoạt động');
-    const [colFilters, setColFilters] = useState<Partial<Record<keyof DrugCatalogItem, string>>>({});
+    const [colFilters, setColFilters] = useState<
+        Partial<Record<keyof DrugCatalogItem, string>>
+    >({});
 
     // Selection & pagination
     const [selectedIds, setSelectedIds] = useState<number[]>([]);
@@ -84,8 +114,12 @@ export function DrugCatalog() {
     const [page, setPage] = useState(1);
 
     // Detail tab state & dialogs
-    const [detailMode, setDetailMode] = useState<'create' | 'edit' | 'copy'>('create');
-    const [detailItem, setDetailItem] = useState<DrugCatalogItem | undefined>(undefined);
+    const [detailMode, setDetailMode] = useState<'create' | 'edit' | 'copy'>(
+        'create',
+    );
+    const [detailItem, setDetailItem] = useState<DrugCatalogItem | undefined>(
+        undefined,
+    );
     const [barcodeOpen, setBarcodeOpen] = useState(false);
     const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
 
@@ -94,13 +128,20 @@ export function DrugCatalog() {
         return items.filter((item) => {
             if (groupFilter && item.nhom !== groupFilter) return false;
             if (statusFilter && item.trangThai !== statusFilter) return false;
-            if (kw && !item.maTvt.toLowerCase().includes(kw) && !item.tenTvt.toLowerCase().includes(kw) && !item.hoatChat.toLowerCase().includes(kw)) {
+            if (
+                kw &&
+                !item.maTvt.toLowerCase().includes(kw) &&
+                !item.tenTvt.toLowerCase().includes(kw) &&
+                !item.hoatChat.toLowerCase().includes(kw)
+            ) {
                 return false;
             }
             for (const [key, raw] of Object.entries(colFilters)) {
                 const q = raw?.trim().toLowerCase();
                 if (!q) continue;
-                const val = String(item[key as keyof DrugCatalogItem] ?? '').toLowerCase();
+                const val = String(
+                    item[key as keyof DrugCatalogItem] ?? '',
+                ).toLowerCase();
                 if (!val.includes(q)) return false;
             }
             return true;
@@ -112,37 +153,59 @@ export function DrugCatalog() {
     const startIndex = (currentPage - 1) * pageSize;
     const pageRows = filteredItems.slice(startIndex, startIndex + pageSize);
 
-    const allPageSelected = pageRows.length > 0 && pageRows.every((row) => selectedIds.includes(row.id));
+    const allPageSelected =
+        pageRows.length > 0 &&
+        pageRows.every((row) => selectedIds.includes(row.id));
     const selectedItems = items.filter((item) => selectedIds.includes(item.id));
-    const singleSelected = selectedItems.length === 1 ? selectedItems[0] : undefined;
+    const singleSelected =
+        selectedItems.length === 1 ? selectedItems[0] : undefined;
 
     function toggleAllOnPage() {
         if (allPageSelected) {
             const pageIdSet = new Set(pageRows.map((r) => r.id));
-            setSelectedIds((current) => current.filter((id) => !pageIdSet.has(id)));
+            setSelectedIds((current) =>
+                current.filter((id) => !pageIdSet.has(id)),
+            );
         } else {
-            const merged = new Set([...selectedIds, ...pageRows.map((r) => r.id)]);
+            const merged = new Set([
+                ...selectedIds,
+                ...pageRows.map((r) => r.id),
+            ]);
             setSelectedIds(Array.from(merged));
         }
     }
 
     function toggleRow(id: number) {
-        setSelectedIds((current) => (current.includes(id) ? current.filter((x) => x !== id) : [...current, id]));
+        setSelectedIds((current) =>
+            current.includes(id)
+                ? current.filter((x) => x !== id)
+                : [...current, id],
+        );
     }
 
-    function openDetail(mode: 'create' | 'edit' | 'copy', item?: DrugCatalogItem) {
+    function openDetail(
+        mode: 'create' | 'edit' | 'copy',
+        item?: DrugCatalogItem,
+    ) {
         setDetailMode(mode);
         setDetailItem(item);
         setActiveTab('chi-tiet');
     }
 
-    async function handleSaveDetail(value: Omit<DrugCatalogItem, 'id'>, editId?: number) {
+    async function handleSaveDetail(
+        value: Omit<DrugCatalogItem, 'id'>,
+        editId?: number,
+    ) {
         if (busy) return;
         setBusy(true);
         try {
-            const saved = await hisRequest<{ maTvt: string }>(editId ? `${catalogUrl}/${editId}` : catalogUrl, {
-                method: editId ? 'PATCH' : 'POST', body: JSON.stringify(value),
-            });
+            const saved = await hisRequest<{ maTvt: string }>(
+                editId ? `${catalogUrl}/${editId}` : catalogUrl,
+                {
+                    method: editId ? 'PATCH' : 'POST',
+                    body: JSON.stringify(value),
+                },
+            );
             setActiveTab('danh-sach');
             toast.success(`Đã lưu thuốc ${saved.maTvt}.`);
             setCatalog(await hisRequest<CatalogData>(catalogUrl));
@@ -157,9 +220,13 @@ export function DrugCatalog() {
         if (!selectedIds.length || busy) return;
         setBusy(true);
         try {
-            const { deleted } = await hisRequest<{ deleted: number }>(catalogUrl, {
-                method: 'DELETE', body: JSON.stringify({ ids: selectedIds }),
-            });
+            const { deleted } = await hisRequest<{ deleted: number }>(
+                catalogUrl,
+                {
+                    method: 'DELETE',
+                    body: JSON.stringify({ ids: selectedIds }),
+                },
+            );
             setSelectedIds([]);
             setDeleteConfirmOpen(false);
             toast.success(`Đã xóa ${deleted} thuốc/vật tư.`);
@@ -187,24 +254,38 @@ export function DrugCatalog() {
         link.download = 'danh-muc-thuoc-vat-tu.csv';
         link.click();
         URL.revokeObjectURL(url);
-        toast.success(`Đã xuất ${filteredItems.length} dòng ra tệp Excel (CSV).`);
+        toast.success(
+            `Đã xuất ${filteredItems.length} dòng ra tệp Excel (CSV).`,
+        );
     }
 
-    const hasColumnFilters = Object.values(colFilters).some((v) => v && v.trim());
+    const hasColumnFilters = Object.values(colFilters).some(
+        (v) => v && v.trim(),
+    );
 
     return (
         <div className="dc-root">
             {/* Top Tabs */}
-            <div className="dc-tabs" role="tablist" aria-label="Chức năng danh mục thuốc vật tư">
+            <div
+                className="dc-tabs"
+                role="tablist"
+                aria-label="Chức năng danh mục thuốc vật tư"
+            >
                 {TABS.map((tab) => (
                     <button
                         key={tab.id}
                         type="button"
                         role="tab"
                         aria-selected={activeTab === tab.id}
-                        className={activeTab === tab.id ? 'dc-tab is-active' : 'dc-tab'}
+                        className={
+                            activeTab === tab.id ? 'dc-tab is-active' : 'dc-tab'
+                        }
                         onClick={() => {
-                            if (tab.id === 'chi-tiet' && !detailItem && singleSelected) {
+                            if (
+                                tab.id === 'chi-tiet' &&
+                                !detailItem &&
+                                singleSelected
+                            ) {
                                 setDetailMode('edit');
                                 setDetailItem(singleSelected);
                             }
@@ -231,12 +312,18 @@ export function DrugCatalog() {
                                 }}
                             >
                                 <option value="">Chọn nhóm</option>
-                                {groups.map((g) => <option key={g.value} value={g.name}>{g.name}</option>)}
+                                {groups.map((g) => (
+                                    <option key={g.value} value={g.name}>
+                                        {g.name}
+                                    </option>
+                                ))}
                             </select>
                         </label>
 
                         <label className="dc-filter-item dc-filter-item--wide">
-                            <span className="dc-filter-label">Thuốc vật tư :</span>
+                            <span className="dc-filter-label">
+                                Thuốc vật tư :
+                            </span>
                             <input
                                 type="search"
                                 className="dc-input"
@@ -250,7 +337,9 @@ export function DrugCatalog() {
                         </label>
 
                         <label className="dc-filter-item">
-                            <span className="dc-filter-label">Trạng thái :</span>
+                            <span className="dc-filter-label">
+                                Trạng thái :
+                            </span>
                             <select
                                 className="dc-select"
                                 value={statusFilter}
@@ -259,8 +348,12 @@ export function DrugCatalog() {
                                     setPage(1);
                                 }}
                             >
-                                <option value="Đang hoạt động">Đang hoạt động</option>
-                                <option value="Ngừng hoạt động">Ngừng hoạt động</option>
+                                <option value="Đang hoạt động">
+                                    Đang hoạt động
+                                </option>
+                                <option value="Ngừng hoạt động">
+                                    Ngừng hoạt động
+                                </option>
                                 <option value="">Tất cả trạng thái</option>
                             </select>
                         </label>
@@ -270,9 +363,13 @@ export function DrugCatalog() {
                     <div className="dc-card">
                         <div className="dc-toolbar">
                             <div className="dc-toolbar__left">
-                                <h2 className="dc-toolbar__title">DANH SÁCH THUỐC VẬT TƯ</h2>
+                                <h2 className="dc-toolbar__title">
+                                    DANH SÁCH THUỐC VẬT TƯ
+                                </h2>
                                 {selectedIds.length > 0 && (
-                                    <span className="dc-selected-badge">Đã chọn {selectedIds.length}</span>
+                                    <span className="dc-selected-badge">
+                                        Đã chọn {selectedIds.length}
+                                    </span>
                                 )}
                                 {hasColumnFilters && (
                                     <button
@@ -288,14 +385,21 @@ export function DrugCatalog() {
                                 )}
                             </div>
                             <div className="dc-toolbar__actions">
-                                <button type="button" className="dc-btn dc-btn--outline-primary" onClick={() => openDetail('create')}>
+                                <button
+                                    type="button"
+                                    className="dc-btn dc-btn--outline-primary"
+                                    onClick={() => openDetail('create')}
+                                >
                                     Thêm
                                 </button>
                                 <button
                                     type="button"
                                     className="dc-btn"
                                     disabled={!singleSelected}
-                                    onClick={() => singleSelected && openDetail('edit', singleSelected)}
+                                    onClick={() =>
+                                        singleSelected &&
+                                        openDetail('edit', singleSelected)
+                                    }
                                 >
                                     Sửa
                                 </button>
@@ -303,7 +407,10 @@ export function DrugCatalog() {
                                     type="button"
                                     className="dc-btn"
                                     disabled={!singleSelected}
-                                    onClick={() => singleSelected && openDetail('copy', singleSelected)}
+                                    onClick={() =>
+                                        singleSelected &&
+                                        openDetail('copy', singleSelected)
+                                    }
                                 >
                                     Sao chép
                                 </button>
@@ -333,18 +440,34 @@ export function DrugCatalog() {
                                 >
                                     Xóa
                                 </button>
-                                <button type="button" className="dc-btn dc-btn--icon" aria-label="Tùy chọn khác" title="Tùy chọn khác">
-                                    <MoreVertical size={15} aria-hidden="true" />
+                                <button
+                                    type="button"
+                                    className="dc-btn dc-btn--icon"
+                                    aria-label="Tùy chọn khác"
+                                    title="Tùy chọn khác"
+                                >
+                                    <MoreVertical
+                                        size={15}
+                                        aria-hidden="true"
+                                    />
                                 </button>
                             </div>
                         </div>
 
                         {/* Data Table */}
-                        <div className="dc-table-scroll" role="region" aria-label="Bảng danh sách thuốc vật tư" tabIndex={0}>
+                        <div
+                            className="dc-table-scroll"
+                            role="region"
+                            aria-label="Bảng danh sách thuốc vật tư"
+                            tabIndex={0}
+                        >
                             <table className="dc-table">
                                 <thead>
                                     <tr>
-                                        <th scope="col" className="dc-col-check">
+                                        <th
+                                            scope="col"
+                                            className="dc-col-check"
+                                        >
                                             <input
                                                 type="checkbox"
                                                 aria-label="Chọn tất cả dòng trên trang"
@@ -356,7 +479,11 @@ export function DrugCatalog() {
                                             <th
                                                 key={col.key}
                                                 scope="col"
-                                                className={col.numeric ? 'is-num' : undefined}
+                                                className={
+                                                    col.numeric
+                                                        ? 'is-num'
+                                                        : undefined
+                                                }
                                                 style={{ minWidth: col.width }}
                                             >
                                                 {col.label}
@@ -372,9 +499,19 @@ export function DrugCatalog() {
                                                     className="dc-col-filter"
                                                     placeholder="Tìm"
                                                     aria-label={`Lọc theo ${col.label}`}
-                                                    value={colFilters[col.key] ?? ''}
+                                                    value={
+                                                        colFilters[col.key] ??
+                                                        ''
+                                                    }
                                                     onChange={(e) => {
-                                                        setColFilters((current) => ({ ...current, [col.key]: e.target.value }));
+                                                        setColFilters(
+                                                            (current) => ({
+                                                                ...current,
+                                                                [col.key]:
+                                                                    e.target
+                                                                        .value,
+                                                            }),
+                                                        );
                                                         setPage(1);
                                                     }}
                                                 />
@@ -384,37 +521,65 @@ export function DrugCatalog() {
                                 </thead>
                                 <tbody>
                                     {pageRows.map((row) => {
-                                        const isSelected = selectedIds.includes(row.id);
+                                        const isSelected = selectedIds.includes(
+                                            row.id,
+                                        );
                                         return (
                                             <tr
                                                 key={row.id}
-                                                className={isSelected ? 'is-selected' : undefined}
-                                                onDoubleClick={() => openDetail('edit', row)}
+                                                className={
+                                                    isSelected
+                                                        ? 'is-selected'
+                                                        : undefined
+                                                }
+                                                onDoubleClick={() =>
+                                                    openDetail('edit', row)
+                                                }
                                             >
                                                 <td className="dc-col-check">
                                                     <input
                                                         type="checkbox"
                                                         aria-label={`Chọn ${row.tenTvt}`}
                                                         checked={isSelected}
-                                                        onChange={() => toggleRow(row.id)}
+                                                        onChange={() =>
+                                                            toggleRow(row.id)
+                                                        }
                                                     />
                                                 </td>
                                                 {COLUMNS.map((col) => {
                                                     const raw = row[col.key];
-                                                    const text = col.numeric && typeof raw === 'number'
-                                                        ? moneyFormat.format(raw)
-                                                        : String(raw ?? '');
+                                                    const text =
+                                                        col.numeric &&
+                                                        typeof raw === 'number'
+                                                            ? moneyFormat.format(
+                                                                  raw,
+                                                              )
+                                                            : String(raw ?? '');
                                                     return (
                                                         <td
                                                             key={col.key}
-                                                            className={col.numeric ? 'is-num' : undefined}
+                                                            className={
+                                                                col.numeric
+                                                                    ? 'is-num'
+                                                                    : undefined
+                                                            }
                                                             title={text}
                                                         >
-                                                            {col.key === 'trangThai' ? (
-                                                                <span className={row.trangThai === 'Đang hoạt động' ? 'dc-status is-active' : 'dc-status is-inactive'}>
+                                                            {col.key ===
+                                                            'trangThai' ? (
+                                                                <span
+                                                                    className={
+                                                                        row.trangThai ===
+                                                                        'Đang hoạt động'
+                                                                            ? 'dc-status is-active'
+                                                                            : 'dc-status is-inactive'
+                                                                    }
+                                                                >
                                                                     {text}
                                                                 </span>
-                                                            ) : text}
+                                                            ) : (
+                                                                text
+                                                            )}
                                                         </td>
                                                     );
                                                 })}
@@ -423,8 +588,12 @@ export function DrugCatalog() {
                                     })}
                                     {pageRows.length === 0 && (
                                         <tr>
-                                            <td colSpan={COLUMNS.length + 1} className="dc-empty">
-                                                Không tìm thấy thuốc hoặc vật tư phù hợp với điều kiện lọc.
+                                            <td
+                                                colSpan={COLUMNS.length + 1}
+                                                className="dc-empty"
+                                            >
+                                                Không tìm thấy thuốc hoặc vật tư
+                                                phù hợp với điều kiện lọc.
                                             </td>
                                         </tr>
                                     )}
@@ -450,7 +619,10 @@ export function DrugCatalog() {
                                     <option value={100}>100 / trang</option>
                                 </select>
 
-                                <div className="dc-page-buttons" aria-label="Điều hướng trang">
+                                <div
+                                    className="dc-page-buttons"
+                                    aria-label="Điều hướng trang"
+                                >
                                     <button
                                         type="button"
                                         className="dc-page-btn"
@@ -458,14 +630,28 @@ export function DrugCatalog() {
                                         disabled={currentPage <= 1}
                                         onClick={() => setPage(currentPage - 1)}
                                     >
-                                        <ChevronLeft size={15} aria-hidden="true" />
+                                        <ChevronLeft
+                                            size={15}
+                                            aria-hidden="true"
+                                        />
                                     </button>
-                                    {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+                                    {Array.from(
+                                        { length: totalPages },
+                                        (_, i) => i + 1,
+                                    ).map((p) => (
                                         <button
                                             key={p}
                                             type="button"
-                                            className={p === currentPage ? 'dc-page-btn is-current' : 'dc-page-btn'}
-                                            aria-current={p === currentPage ? 'page' : undefined}
+                                            className={
+                                                p === currentPage
+                                                    ? 'dc-page-btn is-current'
+                                                    : 'dc-page-btn'
+                                            }
+                                            aria-current={
+                                                p === currentPage
+                                                    ? 'page'
+                                                    : undefined
+                                            }
                                             onClick={() => setPage(p)}
                                         >
                                             {p}
@@ -478,7 +664,10 @@ export function DrugCatalog() {
                                         disabled={currentPage >= totalPages}
                                         onClick={() => setPage(currentPage + 1)}
                                     >
-                                        <ChevronRight size={15} aria-hidden="true" />
+                                        <ChevronRight
+                                            size={15}
+                                            aria-hidden="true"
+                                        />
                                     </button>
                                 </div>
 
@@ -509,7 +698,9 @@ export function DrugCatalog() {
             {activeTab === 'tuong-tac' && (
                 <div className="dc-card">
                     <div className="dc-toolbar">
-                        <h2 className="dc-toolbar__title">TƯƠNG TÁC THUỐC VẬT TƯ</h2>
+                        <h2 className="dc-toolbar__title">
+                            TƯƠNG TÁC THUỐC VẬT TƯ
+                        </h2>
                     </div>
                     <div className="dc-subtab-body">
                         <p className="dc-muted">
@@ -524,7 +715,9 @@ export function DrugCatalog() {
             {activeTab === 'log' && (
                 <div className="dc-card">
                     <div className="dc-toolbar">
-                        <h2 className="dc-toolbar__title">LOG CẬP NHẬT THUỐC VẬT TƯ</h2>
+                        <h2 className="dc-toolbar__title">
+                            LOG CẬP NHẬT THUỐC VẬT TƯ
+                        </h2>
                     </div>
                     <div className="dc-table-scroll">
                         <table className="dc-table">
@@ -556,11 +749,14 @@ export function DrugCatalog() {
             {activeTab === 'lien-thong' && (
                 <div className="dc-card">
                     <div className="dc-toolbar">
-                        <h2 className="dc-toolbar__title">LIÊN THÔNG DƯỢC QUỐC GIA 4.0 - 4.0</h2>
+                        <h2 className="dc-toolbar__title">
+                            LIÊN THÔNG DƯỢC QUỐC GIA 4.0 - 4.0
+                        </h2>
                     </div>
                     <div className="dc-subtab-body">
                         <p>
-                            Tra cứu đối chiếu số đăng ký lưu hành và hoạt chất chuẩn tại cổng dịch vụ công:{' '}
+                            Tra cứu đối chiếu số đăng ký lưu hành và hoạt chất
+                            chuẩn tại cổng dịch vụ công:{' '}
                             <a
                                 className="his-source"
                                 href="https://dichvucong.dav.gov.vn/congbothuoc/index"
@@ -570,7 +766,9 @@ export function DrugCatalog() {
                                 Cục Quản lý Dược (DAV)
                             </a>
                         </p>
-                        <p className="dc-muted">Chưa kết nối API đồng bộ danh mục dược.</p>
+                        <p className="dc-muted">
+                            Chưa kết nối API đồng bộ danh mục dược.
+                        </p>
                     </div>
                 </div>
             )}
@@ -587,16 +785,30 @@ export function DrugCatalog() {
                         </DialogDescription>
                     </DialogHeader>
                     <div className="dc-barcode-list">
-                        {(selectedItems.length > 0 ? selectedItems : pageRows.slice(0, 3)).map((item) => (
+                        {(selectedItems.length > 0
+                            ? selectedItems
+                            : pageRows.slice(0, 3)
+                        ).map((item) => (
                             <div key={item.id} className="dc-barcode-card">
                                 <strong>{item.tenTvt}</strong>
-                                <div className="dc-barcode-bars">{item.barcode || 'Chưa có mã vạch'}</div>
-                                <span>{item.maTvt} · {item.donVi} · {formatPrice(item.giaBan)}</span>
+                                <div className="dc-barcode-bars">
+                                    {item.barcode || 'Chưa có mã vạch'}
+                                </div>
+                                <span>
+                                    {item.maTvt} · {item.donVi} ·{' '}
+                                    {formatPrice(item.giaBan)}
+                                </span>
                             </div>
                         ))}
                     </div>
                     <DialogFooter>
-                        <button type="button" className="dc-btn" onClick={() => setBarcodeOpen(false)}>Đóng</button>
+                        <button
+                            type="button"
+                            className="dc-btn"
+                            onClick={() => setBarcodeOpen(false)}
+                        >
+                            Đóng
+                        </button>
                         <button
                             type="button"
                             className="dc-btn dc-btn--primary"
@@ -612,21 +824,36 @@ export function DrugCatalog() {
             </Dialog>
 
             {/* Delete Confirmation Dialog */}
-            <Dialog open={deleteConfirmOpen} onOpenChange={setDeleteConfirmOpen}>
+            <Dialog
+                open={deleteConfirmOpen}
+                onOpenChange={setDeleteConfirmOpen}
+            >
                 <DialogContent className="sm:max-w-md">
                     <DialogHeader>
                         <DialogTitle>Xác nhận xóa thuốc / vật tư</DialogTitle>
                         <DialogDescription>
-                            Bạn có chắc muốn xóa {selectedIds.length} mục đã chọn khỏi danh sách hiện tại không?
+                            Bạn có chắc muốn xóa {selectedIds.length} mục đã
+                            chọn khỏi danh sách hiện tại không?
                         </DialogDescription>
                     </DialogHeader>
                     <DialogFooter>
-                        <button type="button" className="dc-btn" onClick={() => setDeleteConfirmOpen(false)}>Hủy</button>
-                        <button type="button" className="dc-btn dc-btn--danger-solid" onClick={handleDeleteSelected}>Xác nhận xóa</button>
+                        <button
+                            type="button"
+                            className="dc-btn"
+                            onClick={() => setDeleteConfirmOpen(false)}
+                        >
+                            Hủy
+                        </button>
+                        <button
+                            type="button"
+                            className="dc-btn dc-btn--danger-solid"
+                            onClick={handleDeleteSelected}
+                        >
+                            Xác nhận xóa
+                        </button>
                     </DialogFooter>
                 </DialogContent>
             </Dialog>
         </div>
     );
 }
-

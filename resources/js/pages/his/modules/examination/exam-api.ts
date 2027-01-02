@@ -35,6 +35,9 @@ export function examHistoryDetailUrl(patientId: number, visitId: number) {
     return `/his/kham-benh/benh-nhan/${patientId}/lich-su/${visitId}`;
 }
 
-export function examRequest<T>(path: string, options: RequestInit = {}): Promise<T> {
+export function examRequest<T>(
+    path: string,
+    options: RequestInit = {},
+): Promise<T> {
     return hisRequest<T>(`/his/kham-benh/${path}`, options);
 }

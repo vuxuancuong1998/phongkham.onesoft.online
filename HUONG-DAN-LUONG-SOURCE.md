@@ -14,19 +14,19 @@ Môi trường dùng Laravel **13.49.0**, React **19.3.1** và PHP **8.5.12** c�
 
 2. Mở PowerShell thứ hai để chạy Laravel. Mật khẩu của tài khoản MySQL cục bộ nằm trong `.env`.
 
-   ```powershell
-   $env:Path = "C:\xampp\php;$env:Path"
-   php -m | Select-String 'mbstring|pdo_mysql'
-   php artisan migrate
-   php artisan serve --host=127.0.0.1 --port=8010
-   ```
+    ```powershell
+    $env:Path = "C:\xampp\php;$env:Path"
+    php -m | Select-String 'mbstring|pdo_mysql'
+    php artisan migrate
+    php artisan serve --host=127.0.0.1 --port=8010
+    ```
 
 3. Mở PowerShell thứ ba để bật cập nhật giao diện khi sửa mã.
 
-   ```powershell
-   $env:Path = "C:\xampp\php;$env:Path"
-   npm.cmd run dev
-   ```
+    ```powershell
+    $env:Path = "C:\xampp\php;$env:Path"
+    npm.cmd run dev
+    ```
 
 4. Mở [trang đăng nhập CareOne](http://127.0.0.1:8010/login). Tài khoản thử nghiệm trên máy này nằm trong `.local/his-login.txt`. Nếu đã chạy `npm.cmd run build`, Laravel có thể phục vụ giao diện đã biên dịch mà không cần tiến trình Vite.
 
@@ -51,14 +51,14 @@ Các phân hệ HIS hiện dùng dữ liệu minh họa để thử tìm kiếm,
 
 ## Nơi chỉnh sửa theo nhu cầu
 
-| Công việc | Tệp hoặc thư mục |
-| --- | --- |
-| Thêm URL và phân quyền | `routes/web.php`, `routes/settings.php` |
-| Thay đổi đăng ký, đăng nhập, đặt lại mật khẩu | `config/fortify.php`, `app/Providers/FortifyServiceProvider.php`, `app/Actions/Fortify/` |
-| Thay đổi truy vấn hoặc cấu trúc dữ liệu | `app/Models/`, `database/migrations/` |
-| Thêm màn hình hoặc chỉnh thành phần giao diện | `resources/js/pages/`, `resources/js/components/`, `resources/js/layouts/` |
-| Thay đổi dữ liệu chia sẻ giữa các trang Inertia | `app/Http/Middleware/HandleInertiaRequests.php` |
-| Điều chỉnh build và các hàm gọi route do Wayfinder sinh | `vite.config.ts`. Sửa route PHP rồi chạy lại Vite thay vì sửa tệp sinh tự động. |
+| Công việc                                               | Tệp hoặc thư mục                                                                         |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Thêm URL và phân quyền                                  | `routes/web.php`, `routes/settings.php`                                                  |
+| Thay đổi đăng ký, đăng nhập, đặt lại mật khẩu           | `config/fortify.php`, `app/Providers/FortifyServiceProvider.php`, `app/Actions/Fortify/` |
+| Thay đổi truy vấn hoặc cấu trúc dữ liệu                 | `app/Models/`, `database/migrations/`                                                    |
+| Thêm màn hình hoặc chỉnh thành phần giao diện           | `resources/js/pages/`, `resources/js/components/`, `resources/js/layouts/`               |
+| Thay đổi dữ liệu chia sẻ giữa các trang Inertia         | `app/Http/Middleware/HandleInertiaRequests.php`                                          |
+| Điều chỉnh build và các hàm gọi route do Wayfinder sinh | `vite.config.ts`. Sửa route PHP rồi chạy lại Vite thay vì sửa tệp sinh tự động.          |
 
 - [Laravel React Starter Kit chính thức](https://github.com/laravel/react-starter-kit)
 - [Tài liệu Laravel 13 về starter kit](https://laravel.com/php/docs/13.x/starter-kits)

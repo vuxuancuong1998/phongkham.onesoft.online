@@ -91,6 +91,7 @@ class CauHinhThamSoController extends Controller
         return response()->json($this->forScreen($config), $id === null ? 201 : 200);
     }
 
+    /** @return array<string, mixed> */
     private function forScreen(Config $config): array
     {
         return [
