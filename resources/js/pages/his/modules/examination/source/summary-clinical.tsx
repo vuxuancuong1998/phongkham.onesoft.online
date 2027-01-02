@@ -4,7 +4,11 @@ import { ClinicalExam } from './clinical-exam';
 
 const ignoreChange = () => {};
 
-export function SummaryClinical({ collapsed, readOnlyDiagnoses, data }: {
+export function SummaryClinical({
+    collapsed,
+    readOnlyDiagnoses,
+    data,
+}: {
     collapsed: string[];
     readOnlyDiagnoses: ReactNode;
     data?: OrderContext;
@@ -30,11 +34,27 @@ export function SummaryClinical({ collapsed, readOnlyDiagnoses, data }: {
                 visit={visit}
                 busy={false}
             />
-            {visit?.disposition && <section className="kb-panel-body" aria-label="Xử trí đã lưu">
-                <p><strong>Xử trí:</strong> {visit.disposition}</p>
-                {visit.appointmentDate && <p>Ngày hẹn khám: {visit.appointmentDate.split('-').reverse().join('/')}</p>}
-                {visit.appointmentNotes && <p className="whitespace-pre-wrap">Lời dặn: {visit.appointmentNotes}</p>}
-            </section>}
+            {visit?.disposition && (
+                <section className="kb-panel-body" aria-label="Xử trí đã lưu">
+                    <p>
+                        <strong>Xử trí:</strong> {visit.disposition}
+                    </p>
+                    {visit.appointmentDate && (
+                        <p>
+                            Ngày hẹn khám:{' '}
+                            {visit.appointmentDate
+                                .split('-')
+                                .reverse()
+                                .join('/')}
+                        </p>
+                    )}
+                    {visit.appointmentNotes && (
+                        <p className="whitespace-pre-wrap">
+                            Lời dặn: {visit.appointmentNotes}
+                        </p>
+                    )}
+                </section>
+            )}
         </>
     );
 }

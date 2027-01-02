@@ -73,7 +73,9 @@
     background: var(--his-surface, #ffffff);
     color: var(--his-ink, #163344);
     font-size: var(--his-control-font, 0.875rem);
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
 }
 
 .rc-input:focus {
@@ -213,7 +215,10 @@
     font-weight: 500;
     white-space: nowrap;
     cursor: pointer;
-    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    transition:
+        border-color 0.15s ease,
+        background-color 0.15s ease,
+        color 0.15s ease;
 }
 
 .rc-btn:hover:not(:disabled) {

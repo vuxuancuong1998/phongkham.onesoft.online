@@ -13,15 +13,35 @@ export type ExamPatient = {
 };
 
 export function emptyPatient(): ExamPatient {
-    return { id: null, code: '', name: '', birthDate: '', gender: '', address: '', guardian: '', phone: '', guardianPhone: '', weight: '' };
+    return {
+        id: null,
+        code: '',
+        name: '',
+        birthDate: '',
+        gender: '',
+        address: '',
+        guardian: '',
+        phone: '',
+        guardianPhone: '',
+        weight: '',
+    };
 }
 
 export function vietnamToday(date = new Date()): string {
-    return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' }).format(date);
+    return new Intl.DateTimeFormat('sv-SE', {
+        timeZone: 'Asia/Ho_Chi_Minh',
+    }).format(date);
 }
 
-export function patientAge(birthDate: string, today = vietnamToday()): number | null {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(birthDate) || birthDate < '0001-01-01' || birthDate > today) {
+export function patientAge(
+    birthDate: string,
+    today = vietnamToday(),
+): number | null {
+    if (
+        !/^\d{4}-\d{2}-\d{2}$/.test(birthDate) ||
+        birthDate < '0001-01-01' ||
+        birthDate > today
+    ) {
         return null;
     }
 

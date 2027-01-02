@@ -1,207 +1,611 @@
 <!doctype html>
 <html lang="vi">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CareOne · Phòng khám</title>
-<style>
-  :root {
-    color-scheme: light;
-    --surface: #fff; --canvas: #eef3f1; --ink: #142d29; --muted: #4e6862;
-    --border: #d4e0dc; --accent: #116054; --accent-soft: #e2f2ed;
-    --warning: #713d12; --warning-soft: #fcebd7;
-    font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--canvas); color: var(--ink); }
-  a { color: var(--accent); }
-  :focus-visible { outline: 3px solid #275ade; outline-offset: 3px; }
-  .shell { display: grid; grid-template-columns: 234px minmax(0, 1fr); min-height: 100vh; }
-  aside { background: var(--surface); border-right: 1px solid var(--border); padding: 24px 16px; }
-  .brand { display: flex; gap: 12px; align-items: center; margin: 0 8px 36px; }
-  .mark { padding: 7px 12px; border-radius: 10px; background: var(--accent); color: white; font-size: 22px; }
-  .brand small { display: block; color: var(--muted); }
-  nav { display: grid; gap: 4px; }
-  nav a { text-decoration: none; padding: 10px 12px; border-radius: 8px; color: var(--ink); }
-  nav a:hover, nav a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
-  main { width: 100%; max-width: 1380px; padding: clamp(16px, 4vw, 50px); }
-  .top { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 28px; }
-  h1 { margin: 0 0 4px; font-size: clamp(30px, 4vw, 44px); line-height: 1.15; letter-spacing: -.035em; }
-  h2 { margin: 0; font-size: 20px; }
-  p { color: var(--muted); margin: 8px 0 20px; }
-  .badge { display: inline-block; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: 650; }
-  .warning { color: var(--warning); background: var(--warning-soft); }
-  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 16px; margin: 24px 0; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
-  .metric { display: block; text-decoration: none; color: var(--ink); }
-  .metric:hover { border-color: var(--accent); }
-  .metric strong { display: block; font-size: 32px; font-variant-numeric: tabular-nums; }
-  .panel { margin-top: 16px; }
-  .table-scroll { overflow: auto; }
-  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; text-align: left; }
-  th, td { padding: 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
-  th { color: var(--muted); font-weight: 650; }
-  tbody tr:last-child td { border: 0; }
-  label { display: grid; gap: 5px; font-size: 14px; font-weight: 600; }
-  input, select, textarea, button { font: inherit; }
-  input, select, textarea { width: 100%; padding: 10px; color: var(--ink); background: var(--surface); border: 1px solid #8ba49d; border-radius: 7px; }
-  textarea { min-height: 90px; }
-  .button, button { display: inline-block; background: var(--accent); color: white; border: 0; padding: 10px 15px; border-radius: 8px; cursor: pointer; text-decoration: none; }
-  .status { min-height: 1.5em; margin: 10px 0 0; }
-  .narrow { max-width: 460px; }
-  section[hidden] { display: none; }
-  @media (max-width: 720px) {
-    .shell { grid-template-columns: 1fr; }
-    aside { border-right: 0; border-bottom: 1px solid var(--border); padding: 12px; }
-    .brand { margin: 0 0 8px; }
-    nav { display: flex; overflow-x: auto; }
-    nav a { white-space: nowrap; }
-  }
-</style>
-<div class="shell">
-  <aside>
-    <div class="brand"><span class="mark" aria-hidden="true">+</span><div><strong>CareOne</strong><small>Phòng khám</small></div></div>
-    <nav aria-label="Chức năng">
-      <a href="#tong-quan">Tổng quan</a>
-      <a href="#kham">Khám bệnh</a>
-      <a href="#ke-don">Kê đơn</a>
-      <a href="#kho">Kho thuốc</a>
-      <a href="#nhap">Nhập thuốc</a>
-      <a href="#danh-muc">Danh mục thuốc</a>
-      <a href="#dang-nhap">Đăng nhập</a>
-    </nav>
-  </aside>
-  <main>
-    <header class="top"><span class="badge">Bản mẫu · dữ liệu giả</span><a href="THIET-KE-HIS.md">Tài liệu thiết kế</a></header>
-    <section id="tong-quan" aria-labelledby="title-home">
-      <h1 id="title-home">Tổng quan phòng khám</h1>
-      <p>Hàng chờ và công việc của bộ phận khám bệnh, dược và kho.</p>
-      <div class="grid">
-        <a class="card metric" href="#kham"><strong>02</strong>Chờ khám</a>
-        <a class="card metric" href="#kham"><strong>01</strong>Đang khám</a>
-        <a class="card metric" href="#ke-don"><strong>01</strong>Đơn chờ cấp</a>
-        <a class="card metric" href="#kho"><strong>01</strong>Mặt hàng dưới ngưỡng</a>
-      </div>
-      <div class="card panel">
-        <div class="row"><h2>Hàng chờ khám</h2><a href="#kham">Mở màn hình khám</a></div>
-        <div class="table-scroll"><table><thead><tr><th>Mã lượt</th><th>Hồ sơ mẫu</th><th>Tiếp nhận</th><th>Trạng thái</th></tr></thead>
-        <tbody><tr><td>LK-001</td><td>Bệnh nhân mẫu A</td><td>08:15</td><td><span class="badge">Đang khám</span></td></tr>
-        <tr><td>LK-002</td><td>Bệnh nhân mẫu B</td><td>08:28</td><td><span class="badge warning">Chờ khám</span></td></tr>
-        <tr><td>LK-003</td><td>Bệnh nhân mẫu C</td><td>08:41</td><td><span class="badge warning">Chờ khám</span></td></tr></tbody></table></div>
-      </div>
-    </section>
-    <section id="kham" hidden>
-      <h1>Khám bệnh</h1><p>Ghi nhận thông tin lâm sàng và lập đơn từ lượt đang khám.</p>
-      <form class="card">
-        <div class="grid">
-          <label>Lượt khám<select><option>LK-001 · Bệnh nhân mẫu A</option><option>LK-002 · Bệnh nhân mẫu B</option><option>LK-003 · Bệnh nhân mẫu C</option></select></label>
-          <label>Trạng thái<select><option>Đang khám</option><option>Hoàn tất</option></select></label>
-          <label>Mạch (lần/phút)<input type="number" min="1"></label>
-          <label>Huyết áp (mmHg)<input placeholder="Tâm thu / tâm trương"></label>
-        </div>
-        <div class="grid"><label>Triệu chứng<textarea></textarea></label><label>Dị ứng đã ghi nhận<textarea></textarea></label><label>Chẩn đoán<textarea required></textarea></label></div>
-        <div class="row"><button>Lưu phiếu khám</button><a href="#ke-don">Mở kê đơn</a></div><p class="status" role="status"></p>
-      </form>
-    </section>
-    <section id="ke-don" hidden>
-      <h1>Kê đơn</h1><p>Lượt LK-001 · Bệnh nhân mẫu A</p>
-      <form class="card">
-        <h2>Đơn nháp</h2>
-        <div class="grid">
-          <label>Thuốc<select required><option value="">Chọn thuốc</option><option>Thuốc mẫu A · DEMO-001</option><option>Thuốc mẫu B · DEMO-002</option></select></label>
-          <label>Liều mỗi lần<input required></label><label>Đường dùng<input required></label>
-          <label>Tần suất<input required></label><label>Số ngày<input type="number" min="1" required></label>
-          <label>Số lượng cấp<input type="number" min="1" required></label>
-        </div>
-        <label>Hướng dẫn sử dụng<textarea></textarea></label>
-        <div class="row panel"><button>Xác nhận đơn</button><a href="#danh-muc">Tra cứu danh mục</a></div><p class="status" role="status"></p>
-      </form>
-    </section>
-    <section id="kho" hidden>
-      <h1>Kho thuốc</h1><p>Kho chính · Số lượng theo đơn vị tồn cơ sở.</p>
-      <div class="card">
-        <div class="row"><h2>Tồn theo lô</h2><a class="button" href="#nhap">Lập phiếu nhập</a></div>
-        <div class="table-scroll"><table><thead><tr><th>Thuốc</th><th>Số lô</th><th>Hạn dùng</th><th>Tồn</th><th>Trạng thái</th></tr></thead>
-        <tbody><tr><td>Thuốc mẫu A</td><td>LO-A01</td><td>30/06/2028</td><td>120 viên</td><td><span class="badge">Có tồn</span></td></tr>
-        <tr><td>Thuốc mẫu B</td><td>LO-B02</td><td>31/12/2027</td><td>8 chai</td><td><span class="badge warning">Dưới ngưỡng</span></td></tr></tbody></table></div>
-      </div>
-    </section>
-    <section id="nhap" hidden>
-      <h1>Nhập thuốc vào kho</h1><p>Nhập chứng từ và thông tin lô. Tồn kho tăng sau khi phiếu được ghi sổ.</p>
-      <form class="card">
-        <div class="grid">
-          <label>Kho nhận<select><option>Kho chính</option></select></label>
-          <label>Nhà cung cấp<input required></label><label>Số chứng từ<input required></label>
-        </div>
-        <h2>Chi tiết nhập</h2>
-        <div class="grid">
-          <label>Thuốc<select><option>Thuốc mẫu A</option><option>Thuốc mẫu B</option></select></label>
-          <label>Số lô<input required></label><label>Hạn dùng<input type="date" required></label>
-          <label>Đơn vị<select><option>Viên</option><option>Chai</option></select></label>
-          <label>Số lượng<input type="number" min="1" required></label><label>Đơn giá (đồng)<input type="number" min="0" required></label>
-        </div>
-        <button>Xác nhận phiếu nhập</button><p class="status" role="status"></p>
-      </form>
-    </section>
-    <section id="danh-muc" hidden>
-      <h1>Danh mục thuốc</h1>
-      <p><a href="https://dichvucong.dav.gov.vn/congbothuoc/index">Tra cứu trên cổng Cục Quản lý Dược</a> · Chưa đồng bộ trong bản mẫu.</p>
-      <div class="card">
-        <label>Tìm theo tên hoặc số GPLH<input id="drug-search" type="search"></label>
-        <div class="table-scroll"><table><thead><tr><th>Tên thuốc</th><th>Số GPLH mẫu</th><th>Dạng bào chế</th><th>Nguồn</th></tr></thead>
-        <tbody id="drug-results"><tr><td>Thuốc mẫu A</td><td>DEMO-001</td><td>Viên</td><td>Dữ liệu giả</td></tr>
-        <tr><td>Thuốc mẫu B</td><td>DEMO-002</td><td>Dung dịch</td><td>Dữ liệu giả</td></tr></tbody></table></div>
-        <p class="status" id="drug-empty" role="status"></p>
-      </div>
-    </section>
-    <section id="dang-nhap" hidden>
-      <h1>Đăng nhập</h1><p>Màn hình dành cho nhân viên phòng khám.</p>
-      <div class="card narrow">
-        <label>Email nhân viên<input type="email" value="nhanvien@example.invalid" readonly></label>
-        <label class="panel">Mật khẩu mẫu<input type="password" value="demo-only" readonly></label>
-        <p>Phiên xem thử dùng tài khoản mẫu và không gửi thông tin đăng nhập.</p>
-        <a class="button" href="#tong-quan">Mở phiên mẫu</a>
-      </div>
-    </section>
-  </main>
-</div>
-<script>
-  const pages = [...document.querySelectorAll('main section')];
-  const links = [...document.querySelectorAll('nav a')];
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CareOne · Phòng khám</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --surface: #fff;
+            --canvas: #eef3f1;
+            --ink: #142d29;
+            --muted: #4e6862;
+            --border: #d4e0dc;
+            --accent: #116054;
+            --accent-soft: #e2f2ed;
+            --warning: #713d12;
+            --warning-soft: #fcebd7;
+            font:
+                16px/1.5 'Segoe UI',
+                system-ui,
+                sans-serif;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            background: var(--canvas);
+            color: var(--ink);
+        }
+        a {
+            color: var(--accent);
+        }
+        :focus-visible {
+            outline: 3px solid #275ade;
+            outline-offset: 3px;
+        }
+        .shell {
+            display: grid;
+            grid-template-columns: 234px minmax(0, 1fr);
+            min-height: 100vh;
+        }
+        aside {
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 24px 16px;
+        }
+        .brand {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin: 0 8px 36px;
+        }
+        .mark {
+            padding: 7px 12px;
+            border-radius: 10px;
+            background: var(--accent);
+            color: white;
+            font-size: 22px;
+        }
+        .brand small {
+            display: block;
+            color: var(--muted);
+        }
+        nav {
+            display: grid;
+            gap: 4px;
+        }
+        nav a {
+            text-decoration: none;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: var(--ink);
+        }
+        nav a:hover,
+        nav a[aria-current='page'] {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+        main {
+            width: 100%;
+            max-width: 1380px;
+            padding: clamp(16px, 4vw, 50px);
+        }
+        .top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+        h1 {
+            margin: 0 0 4px;
+            font-size: clamp(30px, 4vw, 44px);
+            line-height: 1.15;
+            letter-spacing: -0.035em;
+        }
+        h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+        p {
+            color: var(--muted);
+            margin: 8px 0 20px;
+        }
+        .badge {
+            display: inline-block;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 13px;
+            font-weight: 650;
+        }
+        .warning {
+            color: var(--warning);
+            background: var(--warning-soft);
+        }
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(min(170px, 100%), 1fr)
+            );
+            gap: 16px;
+            margin: 24px 0;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+        }
+        .metric {
+            display: block;
+            text-decoration: none;
+            color: var(--ink);
+        }
+        .metric:hover {
+            border-color: var(--accent);
+        }
+        .metric strong {
+            display: block;
+            font-size: 32px;
+            font-variant-numeric: tabular-nums;
+        }
+        .panel {
+            margin-top: 16px;
+        }
+        .table-scroll {
+            overflow: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 14px;
+            text-align: left;
+        }
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+        th {
+            color: var(--muted);
+            font-weight: 650;
+        }
+        tbody tr:last-child td {
+            border: 0;
+        }
+        label {
+            display: grid;
+            gap: 5px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        input,
+        select,
+        textarea,
+        button {
+            font: inherit;
+        }
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            color: var(--ink);
+            background: var(--surface);
+            border: 1px solid #8ba49d;
+            border-radius: 7px;
+        }
+        textarea {
+            min-height: 90px;
+        }
+        .button,
+        button {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            border: 0;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .status {
+            min-height: 1.5em;
+            margin: 10px 0 0;
+        }
+        .narrow {
+            max-width: 460px;
+        }
+        section[hidden] {
+            display: none;
+        }
+        @media (max-width: 720px) {
+            .shell {
+                grid-template-columns: 1fr;
+            }
+            aside {
+                border-right: 0;
+                border-bottom: 1px solid var(--border);
+                padding: 12px;
+            }
+            .brand {
+                margin: 0 0 8px;
+            }
+            nav {
+                display: flex;
+                overflow-x: auto;
+            }
+            nav a {
+                white-space: nowrap;
+            }
+        }
+    </style>
+    <div class="shell">
+        <aside>
+            <div class="brand">
+                <span class="mark" aria-hidden="true">+</span>
+                <div><strong>CareOne</strong><small>Phòng khám</small></div>
+            </div>
+            <nav aria-label="Chức năng">
+                <a href="#tong-quan">Tổng quan</a>
+                <a href="#kham">Khám bệnh</a>
+                <a href="#ke-don">Kê đơn</a>
+                <a href="#kho">Kho thuốc</a>
+                <a href="#nhap">Nhập thuốc</a>
+                <a href="#danh-muc">Danh mục thuốc</a>
+                <a href="#dang-nhap">Đăng nhập</a>
+            </nav>
+        </aside>
+        <main>
+            <header class="top">
+                <span class="badge">Bản mẫu · dữ liệu giả</span
+                ><a href="THIET-KE-HIS.md">Tài liệu thiết kế</a>
+            </header>
+            <section id="tong-quan" aria-labelledby="title-home">
+                <h1 id="title-home">Tổng quan phòng khám</h1>
+                <p>Hàng chờ và công việc của bộ phận khám bệnh, dược và kho.</p>
+                <div class="grid">
+                    <a class="card metric" href="#kham"
+                        ><strong>02</strong>Chờ khám</a
+                    >
+                    <a class="card metric" href="#kham"
+                        ><strong>01</strong>Đang khám</a
+                    >
+                    <a class="card metric" href="#ke-don"
+                        ><strong>01</strong>Đơn chờ cấp</a
+                    >
+                    <a class="card metric" href="#kho"
+                        ><strong>01</strong>Mặt hàng dưới ngưỡng</a
+                    >
+                </div>
+                <div class="card panel">
+                    <div class="row">
+                        <h2>Hàng chờ khám</h2>
+                        <a href="#kham">Mở màn hình khám</a>
+                    </div>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mã lượt</th>
+                                    <th>Hồ sơ mẫu</th>
+                                    <th>Tiếp nhận</th>
+                                    <th>Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>LK-001</td>
+                                    <td>Bệnh nhân mẫu A</td>
+                                    <td>08:15</td>
+                                    <td>
+                                        <span class="badge">Đang khám</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>LK-002</td>
+                                    <td>Bệnh nhân mẫu B</td>
+                                    <td>08:28</td>
+                                    <td>
+                                        <span class="badge warning"
+                                            >Chờ khám</span
+                                        >
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>LK-003</td>
+                                    <td>Bệnh nhân mẫu C</td>
+                                    <td>08:41</td>
+                                    <td>
+                                        <span class="badge warning"
+                                            >Chờ khám</span
+                                        >
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            <section id="kham" hidden>
+                <h1>Khám bệnh</h1>
+                <p>Ghi nhận thông tin lâm sàng và lập đơn từ lượt đang khám.</p>
+                <form class="card">
+                    <div class="grid">
+                        <label
+                            >Lượt khám<select>
+                                <option>LK-001 · Bệnh nhân mẫu A</option>
+                                <option>LK-002 · Bệnh nhân mẫu B</option>
+                                <option>LK-003 · Bệnh nhân mẫu C</option>
+                            </select></label
+                        >
+                        <label
+                            >Trạng thái<select>
+                                <option>Đang khám</option>
+                                <option>Hoàn tất</option>
+                            </select></label
+                        >
+                        <label
+                            >Mạch (lần/phút)<input type="number" min="1"
+                        /></label>
+                        <label
+                            >Huyết áp (mmHg)<input
+                                placeholder="Tâm thu / tâm trương"
+                        /></label>
+                    </div>
+                    <div class="grid">
+                        <label>Triệu chứng<textarea></textarea></label
+                        ><label>Dị ứng đã ghi nhận<textarea></textarea></label
+                        ><label>Chẩn đoán<textarea required></textarea></label>
+                    </div>
+                    <div class="row">
+                        <button>Lưu phiếu khám</button
+                        ><a href="#ke-don">Mở kê đơn</a>
+                    </div>
+                    <p class="status" role="status"></p>
+                </form>
+            </section>
+            <section id="ke-don" hidden>
+                <h1>Kê đơn</h1>
+                <p>Lượt LK-001 · Bệnh nhân mẫu A</p>
+                <form class="card">
+                    <h2>Đơn nháp</h2>
+                    <div class="grid">
+                        <label
+                            >Thuốc<select required>
+                                <option value="">Chọn thuốc</option>
+                                <option>Thuốc mẫu A · DEMO-001</option>
+                                <option>Thuốc mẫu B · DEMO-002</option>
+                            </select></label
+                        >
+                        <label>Liều mỗi lần<input required /></label
+                        ><label>Đường dùng<input required /></label>
+                        <label>Tần suất<input required /></label
+                        ><label
+                            >Số ngày<input type="number" min="1" required
+                        /></label>
+                        <label
+                            >Số lượng cấp<input type="number" min="1" required
+                        /></label>
+                    </div>
+                    <label>Hướng dẫn sử dụng<textarea></textarea></label>
+                    <div class="row panel">
+                        <button>Xác nhận đơn</button
+                        ><a href="#danh-muc">Tra cứu danh mục</a>
+                    </div>
+                    <p class="status" role="status"></p>
+                </form>
+            </section>
+            <section id="kho" hidden>
+                <h1>Kho thuốc</h1>
+                <p>Kho chính · Số lượng theo đơn vị tồn cơ sở.</p>
+                <div class="card">
+                    <div class="row">
+                        <h2>Tồn theo lô</h2>
+                        <a class="button" href="#nhap">Lập phiếu nhập</a>
+                    </div>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Thuốc</th>
+                                    <th>Số lô</th>
+                                    <th>Hạn dùng</th>
+                                    <th>Tồn</th>
+                                    <th>Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Thuốc mẫu A</td>
+                                    <td>LO-A01</td>
+                                    <td>30/06/2028</td>
+                                    <td>120 viên</td>
+                                    <td><span class="badge">Có tồn</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Thuốc mẫu B</td>
+                                    <td>LO-B02</td>
+                                    <td>31/12/2027</td>
+                                    <td>8 chai</td>
+                                    <td>
+                                        <span class="badge warning"
+                                            >Dưới ngưỡng</span
+                                        >
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            <section id="nhap" hidden>
+                <h1>Nhập thuốc vào kho</h1>
+                <p>
+                    Nhập chứng từ và thông tin lô. Tồn kho tăng sau khi phiếu
+                    được ghi sổ.
+                </p>
+                <form class="card">
+                    <div class="grid">
+                        <label
+                            >Kho nhận<select>
+                                <option>Kho chính</option>
+                            </select></label
+                        >
+                        <label>Nhà cung cấp<input required /></label
+                        ><label>Số chứng từ<input required /></label>
+                    </div>
+                    <h2>Chi tiết nhập</h2>
+                    <div class="grid">
+                        <label
+                            >Thuốc<select>
+                                <option>Thuốc mẫu A</option>
+                                <option>Thuốc mẫu B</option>
+                            </select></label
+                        >
+                        <label>Số lô<input required /></label
+                        ><label>Hạn dùng<input type="date" required /></label>
+                        <label
+                            >Đơn vị<select>
+                                <option>Viên</option>
+                                <option>Chai</option>
+                            </select></label
+                        >
+                        <label
+                            >Số lượng<input
+                                type="number"
+                                min="1"
+                                required /></label
+                        ><label
+                            >Đơn giá (đồng)<input
+                                type="number"
+                                min="0"
+                                required
+                        /></label>
+                    </div>
+                    <button>Xác nhận phiếu nhập</button>
+                    <p class="status" role="status"></p>
+                </form>
+            </section>
+            <section id="danh-muc" hidden>
+                <h1>Danh mục thuốc</h1>
+                <p>
+                    <a href="https://dichvucong.dav.gov.vn/congbothuoc/index"
+                        >Tra cứu trên cổng Cục Quản lý Dược</a
+                    >
+                    · Chưa đồng bộ trong bản mẫu.
+                </p>
+                <div class="card">
+                    <label
+                        >Tìm theo tên hoặc số GPLH<input
+                            id="drug-search"
+                            type="search"
+                    /></label>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tên thuốc</th>
+                                    <th>Số GPLH mẫu</th>
+                                    <th>Dạng bào chế</th>
+                                    <th>Nguồn</th>
+                                </tr>
+                            </thead>
+                            <tbody id="drug-results">
+                                <tr>
+                                    <td>Thuốc mẫu A</td>
+                                    <td>DEMO-001</td>
+                                    <td>Viên</td>
+                                    <td>Dữ liệu giả</td>
+                                </tr>
+                                <tr>
+                                    <td>Thuốc mẫu B</td>
+                                    <td>DEMO-002</td>
+                                    <td>Dung dịch</td>
+                                    <td>Dữ liệu giả</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="status" id="drug-empty" role="status"></p>
+                </div>
+            </section>
+            <section id="dang-nhap" hidden>
+                <h1>Đăng nhập</h1>
+                <p>Màn hình dành cho nhân viên phòng khám.</p>
+                <div class="card narrow">
+                    <label
+                        >Email nhân viên<input
+                            type="email"
+                            value="nhanvien@example.invalid"
+                            readonly
+                    /></label>
+                    <label class="panel"
+                        >Mật khẩu mẫu<input
+                            type="password"
+                            value="demo-only"
+                            readonly
+                    /></label>
+                    <p>
+                        Phiên xem thử dùng tài khoản mẫu và không gửi thông tin
+                        đăng nhập.
+                    </p>
+                    <a class="button" href="#tong-quan">Mở phiên mẫu</a>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script>
+        const pages = [...document.querySelectorAll('main section')];
+        const links = [...document.querySelectorAll('nav a')];
 
-  function showPage(moveFocus) {
-    const page = pages.find((item) => '#' + item.id === location.hash) ?? pages[0];
-    for (const item of pages) item.hidden = item !== page;
-    for (const link of links) {
-      if (link.hash === '#' + page.id) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    }
-    if (moveFocus) {
-      const title = page.querySelector('h1');
-      title.tabIndex = -1;
-      title.focus();
-    }
-  }
+        function showPage(moveFocus) {
+            const page =
+                pages.find((item) => '#' + item.id === location.hash) ??
+                pages[0];
+            for (const item of pages) item.hidden = item !== page;
+            for (const link of links) {
+                if (link.hash === '#' + page.id)
+                    link.setAttribute('aria-current', 'page');
+                else link.removeAttribute('aria-current');
+            }
+            if (moveFocus) {
+                const title = page.querySelector('h1');
+                title.tabIndex = -1;
+                title.focus();
+            }
+        }
 
-  addEventListener('hashchange', () => showPage(true));
-  showPage(false);
+        addEventListener('hashchange', () => showPage(true));
+        showPage(false);
 
-  for (const form of document.querySelectorAll('form')) {
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      form.querySelector('[role="status"]').textContent =
-        'Biểu mẫu mẫu đã qua kiểm tra đầu vào. Dữ liệu chỉ hiển thị trên trang này.';
-    });
-  }
+        for (const form of document.querySelectorAll('form')) {
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+                form.querySelector('[role="status"]').textContent =
+                    'Biểu mẫu mẫu đã qua kiểm tra đầu vào. Dữ liệu chỉ hiển thị trên trang này.';
+            });
+        }
 
-  document.querySelector('#drug-search').addEventListener('input', (event) => {
-    const query = event.target.value.trim().toLocaleLowerCase('vi');
-    const rows = [...document.querySelectorAll('#drug-results tr')];
-    for (const row of rows) {
-      row.hidden = !row.textContent.toLocaleLowerCase('vi').includes(query);
-    }
-    document.querySelector('#drug-empty').textContent =
-      rows.every((row) => row.hidden) ? 'Không tìm thấy thuốc mẫu.' : '';
-  });
-</script>
+        document
+            .querySelector('#drug-search')
+            .addEventListener('input', (event) => {
+                const query = event.target.value.trim().toLocaleLowerCase('vi');
+                const rows = [...document.querySelectorAll('#drug-results tr')];
+                for (const row of rows) {
+                    row.hidden = !row.textContent
+                        .toLocaleLowerCase('vi')
+                        .includes(query);
+                }
+                document.querySelector('#drug-empty').textContent = rows.every(
+                    (row) => row.hidden,
+                )
+                    ? 'Không tìm thấy thuốc mẫu.'
+                    : '';
+            });
+    </script>
 </html>

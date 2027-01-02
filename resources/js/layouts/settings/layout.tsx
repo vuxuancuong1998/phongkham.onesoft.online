@@ -30,13 +30,26 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
                     </Link>
                     <h1>Cài đặt tài khoản</h1>
                     <div className="his-settings-layout">
-                        <nav className="his-settings-nav" aria-label="Cài đặt tài khoản">
-                            {settingsLinks.map(({ title, href, icon: Icon }) => (
-                                <Link key={title} href={href}
-                                    aria-current={isCurrentOrParentUrl(href) ? 'page' : undefined}>
-                                    <Icon size={18} aria-hidden="true" /> {title}
-                                </Link>
-                            ))}
+                        <nav
+                            className="his-settings-nav"
+                            aria-label="Cài đặt tài khoản"
+                        >
+                            {settingsLinks.map(
+                                ({ title, href, icon: Icon }) => (
+                                    <Link
+                                        key={title}
+                                        href={href}
+                                        aria-current={
+                                            isCurrentOrParentUrl(href)
+                                                ? 'page'
+                                                : undefined
+                                        }
+                                    >
+                                        <Icon size={18} aria-hidden="true" />{' '}
+                                        {title}
+                                    </Link>
+                                ),
+                            )}
                         </nav>
                         <div className="his-settings-panels">{children}</div>
                     </div>

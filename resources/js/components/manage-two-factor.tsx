@@ -54,7 +54,8 @@ export default function ManageTwoFactor(props: Props) {
             {twoFactorEnabled ? (
                 <div className="flex flex-col items-start justify-start space-y-4">
                     <p className="text-sm text-muted-foreground">
-                        Đang bật. Khi đăng nhập, hãy lấy mã xác thực từ ứng dụng trên điện thoại.
+                        Đang bật. Khi đăng nhập, hãy lấy mã xác thực từ ứng dụng
+                        trên điện thoại.
                     </p>
 
                     <div className="relative inline">
@@ -80,7 +81,8 @@ export default function ManageTwoFactor(props: Props) {
             ) : (
                 <div className="flex flex-col items-start justify-start space-y-4">
                     <p className="text-sm text-muted-foreground">
-                        Chưa bật. Bạn có thể thiết lập ứng dụng xác thực trên điện thoại để lấy mã đăng nhập.
+                        Chưa bật. Bạn có thể thiết lập ứng dụng xác thực trên
+                        điện thoại để lấy mã đăng nhập.
                     </p>
 
                     <div>

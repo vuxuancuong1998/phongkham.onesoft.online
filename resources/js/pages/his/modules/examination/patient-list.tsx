@@ -6,14 +6,21 @@ import { formatBirthDate, vietnamToday } from './patient';
 import type { ExamPatient } from './patient';
 
 type PatientPage = {
-    data: (ExamPatient & { examDate: string | null; examStatus: string | null; medicalRecordCode: string | null })[];
+    data: (ExamPatient & {
+        examDate: string | null;
+        examStatus: string | null;
+        medicalRecordCode: string | null;
+    })[];
     current_page: number;
     last_page: number;
     total: number;
     trangthai: { id: number; ten_trangthai: string }[];
 };
 
-export function PatientList({ onSelect, disabled }: {
+export function PatientList({
+    onSelect,
+    disabled,
+}: {
     onSelect: (patient: ExamPatient) => void;
     disabled: boolean;
 }) {
@@ -29,9 +36,12 @@ export function PatientList({ onSelect, disabled }: {
     const [error, setError] = useState('');
     const { from, to } = range;
     const allDates = !from && !to;
-    const rangeError = !allDates && (!from || !to)
-        ? 'Vui lòng chọn đủ từ ngày và đến ngày.'
-        : from > to ? 'Đến ngày phải bằng hoặc sau từ ngày.' : '';
+    const rangeError =
+        !allDates && (!from || !to)
+            ? 'Vui lòng chọn đủ từ ngày và đến ngày.'
+            : from > to
+              ? 'Đến ngày phải bằng hoặc sau từ ngày.'
+              : '';
 
     useEffect(() => {
         if (rangeError) return;
@@ -44,7 +54,9 @@ export function PatientList({ onSelect, disabled }: {
             filters.set('den_ngay', to);
         }
         if (status) filters.set('trangthai_id', status);
-        examRequest<PatientPage>(`benh-nhan?${filters}`, { signal: request.signal })
+        examRequest<PatientPage>(`benh-nhan?${filters}`, {
+            signal: request.signal,
+        })
             .then((data) => {
                 if (request.signal.aborted) return;
                 if (data.current_page > data.last_page) {
@@ -77,51 +89,107 @@ export function PatientList({ onSelect, disabled }: {
     }
 
     return (
-        <section className="kb-content his-patient-list" aria-labelledby="his-patient-list-title">
+        <section
+            className="kb-content his-patient-list"
+            aria-labelledby="his-patient-list-title"
+        >
             <div className="his-section-bar">
-                <h2 id="his-patient-list-title" className="his-section-bar__title">Danh sách bệnh nhân</h2>
+                <h2
+                    id="his-patient-list-title"
+                    className="his-section-bar__title"
+                >
+                    Danh sách bệnh nhân
+                </h2>
             </div>
             <div className="kb-panel-body">
-                <p>Bấm đúp vào dòng bệnh nhân hoặc bấm Chọn để mở Khám lâm sàng.</p>
+                <p>
+                    Bấm đúp vào dòng bệnh nhân hoặc bấm Chọn để mở Khám lâm
+                    sàng.
+                </p>
                 <div className="his-patient-list-filters">
-                    <label className="his-field">Từ ngày
-                        <input className="his-input" type="date" value={from} aria-invalid={Boolean(rangeError)}
-                            onChange={(event) => changeRange(event.target.value, to)} />
+                    <label className="his-field">
+                        Từ ngày
+                        <input
+                            className="his-input"
+                            type="date"
+                            value={from}
+                            aria-invalid={Boolean(rangeError)}
+                            onChange={(event) =>
+                                changeRange(event.target.value, to)
+                            }
+                        />
                     </label>
-                    <label className="his-field">Đến ngày
-                        <input className="his-input" type="date" value={to} aria-invalid={Boolean(rangeError)}
-                            onChange={(event) => changeRange(from, event.target.value)} />
+                    <label className="his-field">
+                        Đến ngày
+                        <input
+                            className="his-input"
+                            type="date"
+                            value={to}
+                            aria-invalid={Boolean(rangeError)}
+                            onChange={(event) =>
+                                changeRange(from, event.target.value)
+                            }
+                        />
                     </label>
-                    <label className="his-field">Trạng thái khám
-                        <select className="his-select" value={status} onChange={(event) => {
-                            setStatus(event.target.value);
-                            goTo(1);
-                        }}>
+                    <label className="his-field">
+                        Trạng thái khám
+                        <select
+                            className="his-select"
+                            value={status}
+                            onChange={(event) => {
+                                setStatus(event.target.value);
+                                goTo(1);
+                            }}
+                        >
                             <option value="">Tất cả trạng thái</option>
                             {statuses.map(({ id, ten_trangthai }) => (
-                                <option key={id} value={id}>{ten_trangthai}</option>
+                                <option key={id} value={id}>
+                                    {ten_trangthai}
+                                </option>
                             ))}
                         </select>
                     </label>
-                    <button type="button" className="his-btn his-btn--dashed" onClick={() => {
-                        const today = vietnamToday();
-                        changeRange(today, today);
-                    }}>Hôm nay</button>
-                    <button type="button" className="his-btn his-btn--dashed" onClick={() => changeRange('', '')}>Tất cả ngày</button>
+                    <button
+                        type="button"
+                        className="his-btn his-btn--dashed"
+                        onClick={() => {
+                            const today = vietnamToday();
+                            changeRange(today, today);
+                        }}
+                    >
+                        Hôm nay
+                    </button>
+                    <button
+                        type="button"
+                        className="his-btn his-btn--dashed"
+                        onClick={() => changeRange('', '')}
+                    >
+                        Tất cả ngày
+                    </button>
                 </div>
                 {rangeError && <p role="alert">{rangeError}</p>}
                 {error && (
                     <div className="his-form-actions">
                         <p role="alert">{error}</p>
-                        <button type="button" className="his-btn his-btn--dashed" onClick={() => {
-                            setError('');
-                            setAttempt((current) => current + 1);
-                        }}>Thử lại</button>
+                        <button
+                            type="button"
+                            className="his-btn his-btn--dashed"
+                            onClick={() => {
+                                setError('');
+                                setAttempt((current) => current + 1);
+                            }}
+                        >
+                            Thử lại
+                        </button>
                     </div>
                 )}
                 {!result && !error && !rangeError && (
                     <div aria-busy="true">
-                        <p className="his-loading-inline" role="status" aria-live="polite">
+                        <p
+                            className="his-loading-inline"
+                            role="status"
+                            aria-live="polite"
+                        >
                             <Spinner aria-hidden="true" />
                             <span>Đang tải danh sách bệnh nhân…</span>
                         </p>
@@ -130,15 +198,33 @@ export function PatientList({ onSelect, disabled }: {
                                 <tbody>
                                     {[1, 2, 3, 4, 5].map((row) => (
                                         <tr key={row}>
-                                            <td><Skeleton className="h-4 w-20" /></td>
-                                            <td><Skeleton className="h-4 w-20" /></td>
-                                            <td><Skeleton className="h-4 w-36" /></td>
-                                            <td><Skeleton className="h-4 w-24" /></td>
-                                            <td><Skeleton className="h-4 w-12" /></td>
-                                            <td><Skeleton className="h-4 w-40" /></td>
-                                            <td><Skeleton className="h-4 w-28" /></td>
-                                            <td><Skeleton className="h-4 w-24" /></td>
-                                            <td><Skeleton className="h-7 w-14" /></td>
+                                            <td>
+                                                <Skeleton className="h-4 w-20" />
+                                            </td>
+                                            <td>
+                                                <Skeleton className="h-4 w-20" />
+                                            </td>
+                                            <td>
+                                                <Skeleton className="h-4 w-36" />
+                                            </td>
+                                            <td>
+                                                <Skeleton className="h-4 w-24" />
+                                            </td>
+                                            <td>
+                                                <Skeleton className="h-4 w-12" />
+                                            </td>
+                                            <td>
+                                                <Skeleton className="h-4 w-40" />
+                                            </td>
+                                            <td>
+                                                <Skeleton className="h-4 w-28" />
+                                            </td>
+                                            <td>
+                                                <Skeleton className="h-4 w-24" />
+                                            </td>
+                                            <td>
+                                                <Skeleton className="h-7 w-14" />
+                                            </td>
                                         </tr>
                                     ))}
                                 </tbody>
@@ -165,34 +251,92 @@ export function PatientList({ onSelect, disabled }: {
                                 </thead>
                                 <tbody>
                                     {result.data.map((patient) => (
-                                        <tr key={patient.id} onDoubleClick={() => openPatient(patient)}>
+                                        <tr
+                                            key={patient.id}
+                                            onDoubleClick={() =>
+                                                openPatient(patient)
+                                            }
+                                        >
                                             <td>{patient.code}</td>
-                                            <td>{patient.medicalRecordCode ?? '—'}</td>
+                                            <td>
+                                                {patient.medicalRecordCode ??
+                                                    '—'}
+                                            </td>
                                             <td>{patient.name}</td>
-                                            <td>{formatBirthDate(patient.birthDate)}</td>
+                                            <td>
+                                                {formatBirthDate(
+                                                    patient.birthDate,
+                                                )}
+                                            </td>
                                             <td>{patient.gender || '—'}</td>
                                             <td>{patient.address || '—'}</td>
-                                            <td>{patient.examDate ? examDateFormat.format(new Date(patient.examDate)) : '—'}</td>
-                                            <td>{patient.examStatus ?? 'Chưa có lượt khám'}</td>
                                             <td>
-                                                <button type="button" className="his-btn his-btn--dashed" disabled={disabled}
-                                                    aria-label={`Chọn ${patient.name}`} onClick={() => openPatient(patient)}>Chọn</button>
+                                                {patient.examDate
+                                                    ? examDateFormat.format(
+                                                          new Date(
+                                                              patient.examDate,
+                                                          ),
+                                                      )
+                                                    : '—'}
+                                            </td>
+                                            <td>
+                                                {patient.examStatus ??
+                                                    'Chưa có lượt khám'}
+                                            </td>
+                                            <td>
+                                                <button
+                                                    type="button"
+                                                    className="his-btn his-btn--dashed"
+                                                    disabled={disabled}
+                                                    aria-label={`Chọn ${patient.name}`}
+                                                    onClick={() =>
+                                                        openPatient(patient)
+                                                    }
+                                                >
+                                                    Chọn
+                                                </button>
                                             </td>
                                         </tr>
                                     ))}
                                     {result.total === 0 && (
-                                        <tr><td colSpan={9} className="his-table-empty">Không có bệnh nhân phù hợp với bộ lọc.</td></tr>
+                                        <tr>
+                                            <td
+                                                colSpan={9}
+                                                className="his-table-empty"
+                                            >
+                                                Không có bệnh nhân phù hợp với
+                                                bộ lọc.
+                                            </td>
+                                        </tr>
                                     )}
                                 </tbody>
                             </table>
                         </div>
                         {result.total > 0 && (
-                            <div className="his-form-actions" aria-label="Phân trang bệnh nhân">
-                                <button type="button" className="his-btn" disabled={page <= 1}
-                                    onClick={() => goTo(page - 1)}>Trang trước</button>
-                                <span>Trang {page}/{result.last_page} · {result.total} hồ sơ</span>
-                                <button type="button" className="his-btn" disabled={page >= result.last_page}
-                                    onClick={() => goTo(page + 1)}>Trang sau</button>
+                            <div
+                                className="his-form-actions"
+                                aria-label="Phân trang bệnh nhân"
+                            >
+                                <button
+                                    type="button"
+                                    className="his-btn"
+                                    disabled={page <= 1}
+                                    onClick={() => goTo(page - 1)}
+                                >
+                                    Trang trước
+                                </button>
+                                <span>
+                                    Trang {page}/{result.last_page} ·{' '}
+                                    {result.total} hồ sơ
+                                </span>
+                                <button
+                                    type="button"
+                                    className="his-btn"
+                                    disabled={page >= result.last_page}
+                                    onClick={() => goTo(page + 1)}
+                                >
+                                    Trang sau
+                                </button>
                             </div>
                         )}
                     </>

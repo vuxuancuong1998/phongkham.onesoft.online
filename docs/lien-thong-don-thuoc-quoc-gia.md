@@ -7,13 +7,13 @@
 
 Bản công khai mô tả xác thực cơ sở, xác thực bác sĩ, thêm/gỡ bác sĩ, gửi đơn và truy vấn theo mã đơn. HIS triển khai các hợp đồng này theo tài liệu 808. Chưa có thông tin kiểm thử được cấp quyền để xác nhận phiên bản vận hành, định dạng chữ ký và phản hồi thực tế.
 
-| Nghiệp vụ | Đường dẫn trong tài liệu |
-| --- | --- |
-| Đăng nhập cơ sở | POST `/api/auth/dang-nhap-co-so-kham-chua-benh` |
-| Đăng nhập bác sĩ | POST `/api/auth/dang-nhap-bac-si` |
+| Nghiệp vụ               | Đường dẫn trong tài liệu                         |
+| ----------------------- | ------------------------------------------------ |
+| Đăng nhập cơ sở         | POST `/api/auth/dang-nhap-co-so-kham-chua-benh`  |
+| Đăng nhập bác sĩ        | POST `/api/auth/dang-nhap-bac-si`                |
 | Thêm/gỡ liên kết bác sĩ | POST `/api/v1/them-bac-si`, `/api/v1/xoa-bac-si` |
-| Gửi đơn | POST `/api/v1/gui-don-thuoc` |
-| Đối soát theo mã | GET `/api/v1/thong-tin-don-thuoc/{ma_don_thuoc}` |
+| Gửi đơn                 | POST `/api/v1/gui-don-thuoc`                     |
+| Đối soát theo mã        | GET `/api/v1/thong-tin-don-thuoc/{ma_don_thuoc}` |
 
 Tra cứu theo mã dùng quyền `app-name` và `app-key` do đơn vị vận hành cấp. Xác nhận quyền sử dụng API tra cứu cho quy trình đối soát HIS trước khi triển khai.
 

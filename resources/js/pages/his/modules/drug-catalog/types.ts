@@ -35,7 +35,13 @@ export type DrugLogEntry = {
 
 export type DrugGroup = { value: string; name: string };
 
-export const DRUG_ROUTES = ['Uống', 'Tiêm', 'Tiêm truyền', 'Dùng ngoài', 'Khác'] as const;
+export const DRUG_ROUTES = [
+    'Uống',
+    'Tiêm',
+    'Tiêm truyền',
+    'Dùng ngoài',
+    'Khác',
+] as const;
 
 export const emptyDrugItem = (): Omit<DrugCatalogItem, 'id'> => ({
     maTvt: '',
@@ -62,13 +68,17 @@ export const emptyDrugItem = (): Omit<DrugCatalogItem, 'id'> => ({
     sdk: '',
 });
 
-export const moneyFormat = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 });
+export const moneyFormat = new Intl.NumberFormat('vi-VN', {
+    maximumFractionDigits: 2,
+});
 
 export function formatPrice(value: number | null): string {
     return value === null ? '—' : `${moneyFormat.format(value)}đ`;
 }
 
-export const quantityFormat = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 3 });
+export const quantityFormat = new Intl.NumberFormat('vi-VN', {
+    maximumFractionDigits: 3,
+});
 export function parseStockQuantity(input: string): number | null {
     const value = input.trim().replace(',', '.');
     if (!/^(?:\d+(?:\.\d{1,3})?|\.\d{1,3})$/.test(value)) return null;

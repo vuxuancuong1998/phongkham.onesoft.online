@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Unique;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -96,7 +97,7 @@ class DanhMucDichVuController extends Controller
         }
     }
 
-    private function codeRule(string $table, string $column, int $facility, ?int $id): \Illuminate\Validation\Rules\Unique
+    private function codeRule(string $table, string $column, int $facility, ?int $id): Unique
     {
         $rule = Rule::unique($table, $column)->where('csytid', $facility);
         if ($id !== null) {

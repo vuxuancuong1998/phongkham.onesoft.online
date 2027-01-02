@@ -33,7 +33,7 @@ export default function PasskeyItem({ passkey, onDelete }: Props) {
                 </div>
                 <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2.5">
-                        <p className="break-all font-medium tracking-tight">
+                        <p className="font-medium tracking-tight break-all">
                             {passkey.name}
                         </p>
                         {passkey.authenticator && (
@@ -70,7 +70,8 @@ export default function PasskeyItem({ passkey, onDelete }: Props) {
                 <DialogContent className="his-settings-dialog">
                     <DialogTitle>Xóa khóa đăng nhập</DialogTitle>
                     <DialogDescription>
-                        Bạn sẽ không thể dùng khóa “{passkey.name}” để đăng nhập sau khi xóa.
+                        Bạn sẽ không thể dùng khóa “{passkey.name}” để đăng nhập
+                        sau khi xóa.
                     </DialogDescription>
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>

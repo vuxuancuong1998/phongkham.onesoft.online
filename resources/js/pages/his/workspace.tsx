@@ -34,9 +34,21 @@ export default function Workspace({ section }: { section: HisSection }) {
 
     return (
         <HisLayout section={section}>
-            {section !== 'overview' && section !== 'kham-benh' && section !== 'cau-hinh-danh-muc' && section !== 'danh-muc-dich-vu' 
-                && section !== 'danh-muc-thuoc' && section !== 'nhap-kho' && section !== 'ton-kho' && section !== 'thanh-toan' && section !== 'lien-thong-don-thuoc' && section !== 'cau-hinh-tham-so' && section !== 'don-ban-hang'
-                && <p className="his-demo-note">Chế độ xem thử · Dữ liệu minh họa</p>}
+            {section !== 'overview' &&
+                section !== 'kham-benh' &&
+                section !== 'cau-hinh-danh-muc' &&
+                section !== 'danh-muc-dich-vu' &&
+                section !== 'danh-muc-thuoc' &&
+                section !== 'nhap-kho' &&
+                section !== 'ton-kho' &&
+                section !== 'thanh-toan' &&
+                section !== 'lien-thong-don-thuoc' &&
+                section !== 'cau-hinh-tham-so' &&
+                section !== 'don-ban-hang' && (
+                    <p className="his-demo-note">
+                        Chế độ xem thử · Dữ liệu minh họa
+                    </p>
+                )}
             <ModuleView />
         </HisLayout>
     );

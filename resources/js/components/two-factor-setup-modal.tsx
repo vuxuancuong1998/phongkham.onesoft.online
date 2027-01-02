@@ -276,8 +276,7 @@ export default function TwoFactorSetupModal({
         if (showVerificationStep) {
             return {
                 title: 'Xác minh mã xác thực',
-                description:
-                    'Nhập mã 6 chữ số từ ứng dụng xác thực.',
+                description: 'Nhập mã 6 chữ số từ ứng dụng xác thực.',
                 buttonText: 'Tiếp tục',
             };
         }

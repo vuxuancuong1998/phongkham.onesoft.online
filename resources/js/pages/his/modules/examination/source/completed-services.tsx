@@ -13,16 +13,29 @@ export function CompletedServices({ orders }: { orders: ServiceOrder[] }) {
                 </tr>
             </thead>
             <tbody>
-                {!orders.length && <tr>
-                    <td colSpan={4} className="his-table-empty">Không có dữ liệu</td>
-                </tr>}
-                {orders.flatMap((order) => order.rows.map((row) => (
-                    <tr key={row.id}>
-                        <td>{row.madichvu}</td><td className="service-order-name">{row.tendichvu}</td>
-                        <td>{examDateFormat.format(new Date(order.createdAt))}</td>
-                       <td>{row.phongthuchien}</td>
+                {!orders.length && (
+                    <tr>
+                        <td colSpan={4} className="his-table-empty">
+                            Không có dữ liệu
+                        </td>
                     </tr>
-                )))}
+                )}
+                {orders.flatMap((order) =>
+                    order.rows.map((row) => (
+                        <tr key={row.id}>
+                            <td>{row.madichvu}</td>
+                            <td className="service-order-name">
+                                {row.tendichvu}
+                            </td>
+                            <td>
+                                {examDateFormat.format(
+                                    new Date(order.createdAt),
+                                )}
+                            </td>
+                            <td>{row.phongthuchien}</td>
+                        </tr>
+                    )),
+                )}
             </tbody>
         </table>
     );

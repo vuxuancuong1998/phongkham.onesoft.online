@@ -19,7 +19,6 @@ return new class extends Migration
             $table->string('sodienthoai', 20)->nullable();
             $table->string('email', 255)->nullable();
 
-             
         });
     }
 

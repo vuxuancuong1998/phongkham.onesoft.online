@@ -37,11 +37,10 @@ export default function DeleteUser() {
                         </Button>
                     </DialogTrigger>
                     <DialogContent className="his-settings-dialog">
-                        <DialogTitle>
-                            Xác nhận xóa tài khoản
-                        </DialogTitle>
+                        <DialogTitle>Xác nhận xóa tài khoản</DialogTitle>
                         <DialogDescription>
-                            Thao tác này không thể hoàn tác. Nhập mật khẩu hiện tại để xác nhận.
+                            Thao tác này không thể hoàn tác. Nhập mật khẩu hiện
+                            tại để xác nhận.
                         </DialogDescription>
 
                         <Form
@@ -56,9 +55,7 @@ export default function DeleteUser() {
                             {({ resetAndClearErrors, processing, errors }) => (
                                 <>
                                     <div className="grid gap-2">
-                                        <Label
-                                            htmlFor="delete-account-password"
-                                        >
+                                        <Label htmlFor="delete-account-password">
                                             Mật khẩu hiện tại
                                         </Label>
 
@@ -66,7 +63,8 @@ export default function DeleteUser() {
                                             id="delete-account-password"
                                             name="password"
                                             ref={passwordInput}
-                                            placeholder="Nhập mật khẩu hiện tại" required
+                                            placeholder="Nhập mật khẩu hiện tại"
+                                            required
                                             autoComplete="current-password"
                                         />
 

@@ -6,7 +6,13 @@ import { Spinner } from '@/components/ui/spinner';
 import type { HisSection } from '@/pages/his/sections';
 import type { Auth } from '@/types/auth';
 
-export function HisHeader({ name, active }: { name: string; active?: HisSection }) {
+export function HisHeader({
+    name,
+    active,
+}: {
+    name: string;
+    active?: HisSection;
+}) {
     const [mobileOpen, setMobileOpen] = useState(false);
     const headerRef = useRef<HTMLElement>(null);
     const { auth, adminClinic } = usePage<{
@@ -30,7 +36,10 @@ export function HisHeader({ name, active }: { name: string; active?: HisSection 
         };
 
         const handlePointerDown = (event: MouseEvent) => {
-            if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
+            if (
+                headerRef.current &&
+                !headerRef.current.contains(event.target as Node)
+            ) {
                 setMobileOpen(false);
             }
         };
@@ -48,7 +57,9 @@ export function HisHeader({ name, active }: { name: string; active?: HisSection 
         <>
             <header
                 ref={headerRef}
-                className={mobileOpen ? 'his-account is-mobile-open' : 'his-account'}
+                className={
+                    mobileOpen ? 'his-account is-mobile-open' : 'his-account'
+                }
             >
                 <HisSidebar
                     active={active}
@@ -56,10 +67,17 @@ export function HisHeader({ name, active }: { name: string; active?: HisSection 
                     onMobileOpenChange={setMobileOpen}
                 />
                 <div className="his-account-actions">
-                    {auth.user.is_admin && <Link href="/admin" className="his-account-user" aria-label="Quản trị CareOne" title="Quản trị CareOne">
-                        <ShieldCheck size={16} aria-hidden="true" />
-                        <span>Quản trị</span>
-                    </Link>}
+                    {auth.user.is_admin && (
+                        <Link
+                            href="/admin"
+                            className="his-account-user"
+                            aria-label="Quản trị CareOne"
+                            title="Quản trị CareOne"
+                        >
+                            <ShieldCheck size={16} aria-hidden="true" />
+                            <span>Quản trị</span>
+                        </Link>
+                    )}
                     <Link
                         href="/settings/profile"
                         className="his-account-user"
@@ -71,9 +89,22 @@ export function HisHeader({ name, active }: { name: string; active?: HisSection 
                     </Link>
                     <Form action="/logout" method="post">
                         {({ processing }) => (
-                            <button type="submit" disabled={processing} aria-busy={processing} className="his-logout-btn">
-                                {processing ? <Spinner aria-hidden="true" /> : <LogOut size={16} aria-hidden="true" />}
-                                <span>{processing ? 'Đang đăng xuất…' : 'Đăng xuất'}</span>
+                            <button
+                                type="submit"
+                                disabled={processing}
+                                aria-busy={processing}
+                                className="his-logout-btn"
+                            >
+                                {processing ? (
+                                    <Spinner aria-hidden="true" />
+                                ) : (
+                                    <LogOut size={16} aria-hidden="true" />
+                                )}
+                                <span>
+                                    {processing
+                                        ? 'Đang đăng xuất…'
+                                        : 'Đăng xuất'}
+                                </span>
                             </button>
                         )}
                     </Form>
@@ -81,9 +112,23 @@ export function HisHeader({ name, active }: { name: string; active?: HisSection 
             </header>
             {adminClinic && (
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sky-200 bg-sky-50 px-4 py-2 text-sm text-sky-950">
-                    <span className="min-w-0 break-words">Đang truy cập <strong>{adminClinic.tencsyt || 'Phòng khám #' + adminClinic.id}</strong></span>
+                    <span className="min-w-0 break-words">
+                        Đang truy cập{' '}
+                        <strong>
+                            {adminClinic.tencsyt ||
+                                'Phòng khám #' + adminClinic.id}
+                        </strong>
+                    </span>
                     <Form action="/admin/clinic-context" method="delete">
-                        {({ processing }) => <button type="submit" disabled={processing} className="his-btn">Thoát phòng khám</button>}
+                        {({ processing }) => (
+                            <button
+                                type="submit"
+                                disabled={processing}
+                                className="his-btn"
+                            >
+                                Thoát phòng khám
+                            </button>
+                        )}
                     </Form>
                 </div>
             )}

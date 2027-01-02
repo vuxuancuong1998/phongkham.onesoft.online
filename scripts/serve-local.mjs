@@ -18,8 +18,12 @@ function viteBlockedByWindows() {
         require('@voidzero-dev/vite-plus-win32-x64-msvc/vite-plus.win32-x64-msvc.node');
         return false;
     } catch (error) {
-        return error.code === 'ERR_DLOPEN_FAILED' &&
-            error.message.includes('An Application Control policy has blocked this file');
+        return (
+            error.code === 'ERR_DLOPEN_FAILED' &&
+            error.message.includes(
+                'An Application Control policy has blocked this file',
+            )
+        );
     }
 }
 
@@ -33,7 +37,10 @@ function runArtisan(args) {
 
 function viteIsRunning(url) {
     return new Promise((resolve) => {
-        const socket = connect(Number(url.port), url.hostname.replace(/^\[|\]$/g, ''));
+        const socket = connect(
+            Number(url.port),
+            url.hostname.replace(/^\[|\]$/g, ''),
+        );
         const finish = (running) => {
             socket.destroy();
             resolve(running);
@@ -50,19 +57,28 @@ async function main() {
             runArtisan(['dev']);
             return;
         }
-        console.log('Windows blocked Vite Plus. Starting Laravel at http://localhost:8000/ with prebuilt assets.');
+        console.log(
+            'Windows blocked Vite Plus. Starting Laravel at http://localhost:8000/ with prebuilt assets.',
+        );
     }
 
     if (!existsSync('public/build/manifest.json')) {
-        throw new Error('Required local file is missing: public/build/manifest.json');
+        throw new Error(
+            'Required local file is missing: public/build/manifest.json',
+        );
     }
 
     if (existsSync('public/hot')) {
         const hotUrl = new URL(readFileSync('public/hot', 'utf8').trim());
         if (await viteIsRunning(hotUrl)) {
-            throw new Error('Stop the running Vite server before using prebuilt assets.');
+            throw new Error(
+                'Stop the running Vite server before using prebuilt assets.',
+            );
         }
-        renameSync('public/hot', `storage/framework/vite-hot-${randomUUID()}.txt`);
+        renameSync(
+            'public/hot',
+            `storage/framework/vite-hot-${randomUUID()}.txt`,
+        );
     }
 
     const host = process.platform === 'win32' ? '[::1]' : '127.0.0.1';

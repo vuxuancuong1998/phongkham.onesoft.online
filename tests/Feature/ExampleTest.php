@@ -11,9 +11,16 @@ class ExampleTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_guests_can_open_the_public_home_page(): void
+    {
+        $this->withoutVite();
+
+        $this->get(route('home'))->assertOk();
+    }
+
     public function test_guests_are_redirected_to_login_before_opening_his(): void
     {
-        foreach (['home', 'dashboard', 'his.kham-benh', 'his.nhap-kho'] as $route) {
+        foreach (['dashboard', 'his.kham-benh', 'his.nhap-kho'] as $route) {
             $this->get(route($route))->assertRedirect(route('login'));
         }
     }
@@ -22,7 +29,7 @@ class ExampleTest extends TestCase
     {
         $this->withoutVite();
 
-        $this->actingAs(User::factory()->create())
+        $this->actingAs(User::factory()->create(['csytid' => 1]))
             ->get(route('his.kham-benh'))
             ->assertOk()
             ->assertInertia(fn (AssertableInertia $page) => $page
